@@ -7,7 +7,7 @@ export interface LightboxImage {
   id: string;
 }
 
-export type CalendarEvent = {
+export type Workshop = {
   id: string;
   date: string;
   start: string;

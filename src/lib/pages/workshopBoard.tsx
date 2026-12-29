@@ -1,8 +1,7 @@
 import { type FC } from "react";
 import { DatePicker, WorkshopGrid } from "@/lib/components";
-import type { CalendarEvent } from "@/lib/types";
 
-const WorkshopBoard: FC<Props> = ({ events, initialDate }) => {
+const WorkshopBoard: FC = () => {
   return (
     <section aria-labelledby="event-calendar-title" className="px-4 py-12 sm:px-8 sm:py-16 lg:px-12">
       <header className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
@@ -13,15 +12,10 @@ const WorkshopBoard: FC<Props> = ({ events, initialDate }) => {
         <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#bdbdbd] sm:text-lg">{"subtitle"}</p>
       </header>
 
-      <DatePicker events={events}></DatePicker>
-      <WorkshopGrid events={events} />
+      <DatePicker />
+      <WorkshopGrid />
     </section>
   );
 };
 
 export default WorkshopBoard;
-
-type Props = {
-  events: CalendarEvent[];
-  initialDate?: string;
-};

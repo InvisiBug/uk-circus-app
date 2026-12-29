@@ -1,4 +1,5 @@
 import { createContext, useContext as useReactContext, type Dispatch, type SetStateAction } from "react";
+import { type Workshop } from "@/lib/types";
 
 export const WorkshopContext = createContext<WorkshopContextValue | null>(null);
 
@@ -15,4 +16,6 @@ export const useWorkshopContext = () => {
 interface WorkshopContextValue {
   activeDate: string;
   setActiveDate: Dispatch<SetStateAction<string>>;
+  workshops: Workshop[];
+  initialDate: string;
 }
