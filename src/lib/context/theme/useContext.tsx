@@ -3,7 +3,7 @@ import type { Theme } from "@/lib/types";
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export const useContext = () => {
+export const useThemeContext = () => {
   const contextValue = useReactContext(ThemeContext);
 
   if (!contextValue) {
