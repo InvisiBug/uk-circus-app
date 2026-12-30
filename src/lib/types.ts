@@ -9,7 +9,7 @@ export interface LightboxImage {
 
 export type Workshop = {
   id: string;
-  date: string;
+  date: Date;
   start: string;
   end: string;
   title: string;
@@ -27,9 +27,9 @@ export type EventWorkshop = {
   name: string;
   prop: string;
   instructor: string;
-  date: string;
-  startTime: string;
-  endTime: string;
+  date: Date;
+  startTime: Date;
+  endTime: Date;
   level: string;
   location: string;
   description: string;
@@ -51,8 +51,8 @@ export type Event = {
   name: string;
   description: string;
   dates: {
-    start: string;
-    finish: string;
+    start: Date | null;
+    finish: Date | null;
   };
   vendors?: EventVendor[];
 };

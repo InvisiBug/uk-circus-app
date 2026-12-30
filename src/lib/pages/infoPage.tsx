@@ -17,7 +17,7 @@ const InfoPage = () => {
         <article className="rounded-2xl border border-[#d8deeb] bg-white/80 p-5 dark:border-[#353535] dark:bg-[#1a1a1a]/80">
           <h2 className="text-lg font-extrabold text-[#14213d] dark:text-[#f5f5f5]">Event dates</h2>
           <ul className="mt-3 grid gap-2 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">
-            {dates.map((date) => <li key={date}>{formatDate(date)}</li>)}
+            {dates.map((date) => <li key={date.getTime()}>{formatDate(date)}</li>)}
           </ul>
         </article>
         <article className="rounded-2xl border border-[#d8deeb] bg-white/80 p-5 dark:border-[#353535] dark:bg-[#1a1a1a]/80">

@@ -1,5 +1,5 @@
 import { type FC } from "react";
-import { formatDayNumber, formatWeekday, formatDate } from "@/lib/helpers";
+import { dateKey, formatDayNumber, formatWeekday, formatDate } from "@/lib/helpers";
 import { useWorkshopContext } from "@/lib/context";
 
 const DatePicker: FC = () => {
@@ -9,12 +9,12 @@ const DatePicker: FC = () => {
     <>
       <nav aria-label="Choose a festival day" className="mx-auto mb-8 flex w-full max-w-4xl flex-nowrap gap-1 rounded-2xl border border-[#d8deeb] bg-white p-1.5 shadow-sm dark:border-[#353535] dark:bg-[#1a1a1a] sm:gap-3 sm:p-2">
         {dates.map((date) => {
-          const count = allWorkshops.filter((event) => event.date === date).length;
-          const isActive = date === selectedDate;
+          const count = allWorkshops.filter((event) => dateKey(event.date) === dateKey(date)).length;
+          const isActive = selectedDate !== null && dateKey(date) === dateKey(selectedDate);
 
           return (
             <button
-              key={date}
+              key={dateKey(date)}
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveDate(date)}

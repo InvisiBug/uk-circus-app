@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AppMenu, NavigationBar, ScrollToTop, ThemePersister } from "@/lib/components";
 import { AppContextProvider, WorkshopContextProvider } from "@/lib/context";
-import { HomePage, InfoPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
+import { AdminPage, HomePage, InfoPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
 
 function App() {
   return (
@@ -24,6 +24,7 @@ function App() {
                     <Route path="/info" element={<InfoPage />} />
                     <Route path="/workshops" element={<WorkshopBoard />} />
                     <Route path="/stores" element={<StoresPage />} />
+                    <Route path="/admin" element={<AdminPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </WorkshopContextProvider>

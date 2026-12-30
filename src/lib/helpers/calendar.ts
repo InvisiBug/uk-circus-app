@@ -1,17 +1,26 @@
-export function dateFromKey(date: string) {
-  return new Date(`${date}T12:00:00Z`);
+export function dateKey(date: Date) {
+  return date.toISOString().slice(0, 10);
 }
 
-export function formatDate(date: string) {
-  return dateFormatter.format(dateFromKey(date));
+export function dateFromInput(value: string): Date | null {
+  return value ? new Date(`${value}T00:00:00.000Z`) : null;
 }
 
-export function formatWeekday(date: string) {
-  return weekdayFormatter.format(dateFromKey(date));
+export function dateToInputValue(date: Date | null) {
+  return date ? dateKey(date) : "";
 }
 
-export function formatDayNumber(date: string) {
-  return dateFromKey(date).getUTCDate();
+export function formatDate(date: Date | null | undefined) {
+  if (!date || Number.isNaN(date.getTime())) return "Date to be announced";
+  return dateFormatter.format(date);
+}
+
+export function formatWeekday(date: Date) {
+  return weekdayFormatter.format(date);
+}
+
+export function formatDayNumber(date: Date) {
+  return date.getUTCDate();
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {

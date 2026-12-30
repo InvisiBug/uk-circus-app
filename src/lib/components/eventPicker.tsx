@@ -9,7 +9,11 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
   return (
     <div className={compact ? "grid gap-1" : "grid gap-4"}>
       {events.map((option) => {
-        const dateSummary = option.dates.from === option.dates.to ? formatDate(option.dates.from) : `${formatDate(option.dates.from)} – ${formatDate(option.dates.to)}`;
+        const start = option.dates.start;
+        const finish = option.dates.finish;
+        const dateSummary = start && finish
+          ? start.getTime() === finish.getTime() ? formatDate(start) : `${formatDate(start)} – ${formatDate(finish)}`
+          : start ? formatDate(start) : finish ? formatDate(finish) : "Dates to be announced";
         const isSelected = option.name === event.name;
 
         return (

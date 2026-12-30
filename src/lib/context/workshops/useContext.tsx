@@ -14,14 +14,14 @@ export const useWorkshopContext = () => {
 };
 
 interface WorkshopContextValue {
-  activeDate: string;
-  setActiveDate: Dispatch<SetStateAction<string>>;
+  activeDate: Date | null;
+  setActiveDate: Dispatch<SetStateAction<Date | null>>;
   allWorkshops: Workshop[];
-  initialDate: string;
+  initialDate: Date;
   rooms: string[];
-  dates: string[];
+  dates: Date[];
   timeSlots: timeslot[];
-  selectedDate: string;
+  selectedDate: Date | null;
   dailyWorkshops: Workshop[];
   selectedWorkshop: Workshop | null;
   setSelectedWorkshop: Dispatch<SetStateAction<Workshop | null>>;

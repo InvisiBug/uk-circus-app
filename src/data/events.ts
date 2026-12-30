@@ -4,7 +4,7 @@ export const eventOptions: Event[] = [
   {
     name: "BJC 2026",
     description: "Six days of workshops, shows and circus activities.",
-    dates: { start: "2026-04-04", finish: "2026-04-09" },
+    dates: { start: new Date("2026-04-04T00:00:00.000Z"), finish: new Date("2026-04-09T00:00:00.000Z") },
     vendors: [
       {
         name: "Oddballs",
@@ -23,11 +23,11 @@ export const eventOptions: Event[] = [
   {
     name: "Slackfest",
     description: "Explore the Slackfest workshop timetable and activities.",
-    dates: { start: "2025-01-24", finish: "2025-01-26" },
+    dates: { start: new Date("2025-01-24T00:00:00.000Z"), finish: new Date("2025-01-26T00:00:00.000Z") },
   },
   {
     name: "Workshop Demo",
     description: "A sample programme to preview the workshop board.",
-    dates: { start: "2026-08-14", finish: "2026-08-16" },
+    dates: { start: new Date("2026-08-14T00:00:00.000Z"), finish: new Date("2026-08-16T00:00:00.000Z") },
   },
 ];
