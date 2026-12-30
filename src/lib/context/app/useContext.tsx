@@ -1,5 +1,5 @@
 import { createContext, useContext as useReactContext, type Dispatch, type SetStateAction } from "react";
-import type { Theme } from "@/lib/types";
+import type { Event, Theme } from "@/lib/types";
 
 export const AppContext = createContext<AppContextValue | null>(null);
 
@@ -16,6 +16,7 @@ export const useAppContext = () => {
 interface AppContextValue {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
-  event: string;
-  setEvent: Dispatch<SetStateAction<string>>;
+  event: Event;
+  setEvent: (eventName: string) => void;
+  events: Event[];
 }

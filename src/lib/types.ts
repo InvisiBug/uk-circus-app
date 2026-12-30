@@ -21,3 +21,35 @@ export type Workshop = {
   cancelled?: boolean;
   cancelledNotes?: string;
 };
+
+export type EventWorkshop = {
+  day?: string;
+  name: string;
+  prop: string;
+  instructor: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  level: string;
+  location: string;
+  description: string;
+  cancelled?: boolean;
+  cancelledNotes?: string;
+};
+
+export type EventVendor = {
+  id?: string;
+  number?: number;
+  name: string;
+  description?: string;
+  offerings?: string[];
+  availableOnSite: boolean;
+};
+
+export type Event = {
+  id: string;
+  name: string;
+  description: string;
+  workshops: EventWorkshop[];
+  vendors?: EventVendor[];
+};

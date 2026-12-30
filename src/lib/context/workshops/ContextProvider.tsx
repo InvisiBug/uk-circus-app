@@ -1,6 +1,5 @@
 import { useState, type FC, type PropsWithChildren } from "react";
 import type { Workshop } from "@/lib/types";
-import { eventOptions } from "@/data/events";
 import { useAppContext } from "../app/useContext";
 import { WorkshopContext } from "./useContext";
 import WorkshopDetailsModal from "@/lib/components/calendar/workshopDetailsModal";
@@ -16,9 +15,8 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
   const [activeDate, setActiveDate] = useState("");
   const [selectedWorkshop, setSelectedWorkshop] = useState<Workshop | null>(null);
   const { event } = useAppContext();
-  const selectedEvent = eventOptions.find((option) => option.id === event) ?? eventOptions[0];
 
-  const allWorkshops: Workshop[] = selectedEvent.workshops.map((event) => ({
+  const allWorkshops: Workshop[] = event.workshops.map((event) => ({
     id: `${event.date}-${event.startTime}-${event.location}-${event.name}`,
     date: event.date,
     start: event.startTime,
