@@ -13,7 +13,7 @@ const WorkshopGrid: FC = () => {
   }
 
   return (
-    <div className="overflow-x-auto ">
+    <div className="max-h-[70vh] overflow-auto overscroll-contain scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[75vh]">
       <div
         role="table"
         aria-label="Workshop timetable"
@@ -23,12 +23,12 @@ const WorkshopGrid: FC = () => {
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-3 flex items-center bg-[#eef2ff] px-1 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[#14213d] sm:px-2 sm:py-3 sm:text-sm sm:tracking-[0.12em] dark:bg-[#242424] dark:text-[#f5f5f5]"
+            className="sticky top-0 left-0 z-30 flex items-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-1 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[#14213d] sm:px-2 sm:py-3 sm:text-sm sm:tracking-[0.12em] dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]"
           >
             Time
           </div>
           {rooms.map((room) => (
-            <div key={room} role="columnheader" className="flex items-center justify-center bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:bg-[#242424] dark:text-[#f5f5f5]">
+            <div key={room} role="columnheader" className="sticky top-0 z-20 flex items-center justify-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]">
               {room}
             </div>
           ))}
@@ -38,7 +38,7 @@ const WorkshopGrid: FC = () => {
           <div key={`${start}-${end}`} role="row" className="contents">
             <div
               role="rowheader"
-              className="sticky left-0 z-2 my-1 flex min-w-0 flex-col items-center justify-center bg-white px-1 py-2 text-center text-xs font-bold tabular-nums text-[#14213d] sm:py-3 sm:text-sm dark:bg-[#1a1a1a] dark:text-[#f5f5f5]"
+              className="sticky left-0 z-2 my-1 flex min-w-0 flex-col items-center justify-center border-b border-r border-[#14213d]/10 bg-white px-1 py-2 text-center text-xs font-bold tabular-nums text-[#14213d] sm:py-3 sm:text-sm dark:border-white/10 dark:bg-[#1a1a1a] dark:text-[#f5f5f5]"
             >
               <time dateTime={start}>{start}</time>
               <span aria-hidden="true" className="text-[#4f5d75] dark:text-[#bdbdbd] sm:mx-1.5">
@@ -50,7 +50,7 @@ const WorkshopGrid: FC = () => {
               const workshop = dailyWorkshops.find((item) => item.start === start && item.end === end && (item.location ?? "Room TBA") === room);
 
               return (
-                <div key={`${start}-${end}-${room}`} role="cell" className="min-h-20 p-1 sm:min-h-24 sm:p-2">
+                <div key={`${start}-${end}-${room}`} role="cell" className="min-h-20 border-b border-r border-[#14213d]/10 p-1 dark:border-white/10 sm:min-h-24 sm:p-2">
                   {workshop ? <EventCard workshop={workshop} compact={isMobile} /> : <div aria-hidden="true" className="h-full min-h-16 rounded-xl sm:min-h-20" />}
                 </div>
               );
