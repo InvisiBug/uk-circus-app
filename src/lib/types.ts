@@ -47,9 +47,12 @@ export type EventVendor = {
 };
 
 export type Event = {
-  id: string;
+  id?: string;
   name: string;
   description: string;
-  workshops: EventWorkshop[];
+  dates: {
+    start: string;
+    finish: string;
+  };
   vendors?: EventVendor[];
 };

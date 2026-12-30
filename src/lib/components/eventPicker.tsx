@@ -9,8 +9,7 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
   return (
     <div className={compact ? "grid gap-1" : "grid gap-4"}>
       {events.map((option) => {
-        const dates = [...new Set(option.workshops.map((workshop) => workshop.date).filter(Boolean))].sort();
-        const dateSummary = dates.length === 0 ? "Dates to be announced" : dates.length === 1 ? formatDate(dates[0]) : `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`;
+        const dateSummary = option.dates.from === option.dates.to ? formatDate(option.dates.from) : `${formatDate(option.dates.from)} – ${formatDate(option.dates.to)}`;
         const isSelected = option.name === event.name;
 
         return (
@@ -37,7 +36,9 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
                 </span>
               )}
             </span>
-            <span className={`block ${compact ? "mt-0.5 text-xs text-white/65" : "mt-2 text-sm leading-6 text-[#4f5d75] dark:text-[#bdbdbd]"}`}>{compact ? `${option.workshops.length} sessions · ${dates.length} days` : option.description}</span>
+            <span className={`block ${compact ? "mt-0.5 text-xs text-white/65" : "mt-2 text-sm leading-6 text-[#4f5d75] dark:text-[#bdbdbd]"}`}>
+              {compact ? dateSummary : option.description}
+            </span>
             {!compact && <span className="mt-3 block text-xs font-bold text-[#80649a] dark:text-[#c5a9dc]">{dateSummary}</span>}
           </button>
         );

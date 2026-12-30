@@ -11,7 +11,7 @@ const HomePage = () => {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16" aria-labelledby="home-title">
-      <div className="overflow-hidden rounded-[2rem] border border-white/60 bg-white/75 p-6 shadow-[0_20px_60px_rgba(20,33,61,0.10)] backdrop-blur sm:p-12 dark:border-white/10 dark:bg-[#1a1a1a]/80">
+      <div className="overflow-hidden rounded-2 border border-white/60 bg-white/75 p-6 shadow-[0_20px_60px_rgba(20,33,61,0.10)] backdrop-blur sm:p-12 dark:border-white/10 dark:bg-[#1a1a1a]/80">
         <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-[#d96800] dark:text-[#ff9d2f]">Welcome to</p>
         <h1 id="home-title" className="mt-3 max-w-3xl text-4xl font-black tracking-[-0.055em] text-[#14213d] sm:text-6xl dark:text-[#f5f5f5]">
           {event.name}

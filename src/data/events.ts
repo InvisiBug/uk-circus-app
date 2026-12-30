@@ -1,13 +1,10 @@
-import { eventWorkshops as bjcWorkshops } from "./bjc";
-import { eventWorkshops as slackfestWorkshops } from "./slackfest";
-import { eventWorkshops as sampleWorkshops } from "./workshops";
 import type { Event } from "@/lib/types";
 
 export const eventOptions: Event[] = [
   {
-    id: "BJC 2026",
     name: "BJC 2026",
     description: "Six days of workshops, shows and circus activities.",
+    dates: { start: "2026-04-04", finish: "2026-04-09" },
     vendors: [
       {
         name: "Oddballs",
@@ -22,18 +19,15 @@ export const eventOptions: Event[] = [
         availableOnSite: true,
       },
     ],
-    workshops: bjcWorkshops,
   },
   {
-    id: "Slackfest",
     name: "Slackfest",
     description: "Explore the Slackfest workshop timetable and activities.",
-    workshops: slackfestWorkshops,
+    dates: { start: "2025-01-24", finish: "2025-01-26" },
   },
   {
-    id: "Workshop Demo",
     name: "Workshop Demo",
     description: "A sample programme to preview the workshop board.",
-    workshops: sampleWorkshops,
+    dates: { start: "2026-08-14", finish: "2026-08-16" },
   },
 ];

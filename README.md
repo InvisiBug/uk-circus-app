@@ -14,3 +14,13 @@ An app for the uk circus festival scene
 ![Argo](https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm)
 ![Github Actions](https://img.shields.io/badge/GithubActions-20232a?&logo=githubactions&logoColor=2088FF)
+
+## Loading static data into MongoDB
+
+The MongoDB import scripts read the event and workshop datasets in `src/data`. Events go into the `events` collection in `MONGO_DB`; workshops go into the separate `MONGO_WORKSHOPS_DB` database, in one collection per event named after the event. Set `MONGO` and optionally `MONGO_DB` / `MONGO_WORKSHOPS_DB` in the environment (or in `.env`), then run:
+
+```sh
+yarn db:load
+```
+
+This loads events first, followed by workshops. MongoDB generates each public `_id`; a static id (or event name when the source has no id) is stored as a private upsert key so rerunning the scripts updates the same records. Run either step separately with `yarn db:load:events` or `yarn db:load:workshops`. The loader does not delete database records that are no longer present in the source files.

@@ -1,33 +1,36 @@
 import { useState, type FC, type PropsWithChildren } from "react";
-import type { Workshop } from "@/lib/types";
+import type { EventWorkshop, Workshop } from "@/lib/types";
 import { useAppContext } from "../app/useContext";
 import { WorkshopContext } from "./useContext";
 import WorkshopDetailsModal from "@/lib/components/calendar/workshopDetailsModal";
-
-const roomOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
-const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-};
-const fromMinutes = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+import { eventWorkshops as bjcWorkshops } from "@/data/bjc";
+import { eventWorkshops as slackfestWorkshops } from "@/data/slackfest";
+import { eventWorkshops as sampleWorkshops } from "@/data/workshops";
 
 export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [activeDate, setActiveDate] = useState("");
   const [selectedWorkshop, setSelectedWorkshop] = useState<Workshop | null>(null);
   const { event } = useAppContext();
 
-  const allWorkshops: Workshop[] = event.workshops.map((event) => ({
-    id: `${event.date}-${event.startTime}-${event.location}-${event.name}`,
-    date: event.date,
-    start: event.startTime,
-    end: event.endTime,
-    title: event.name,
-    host: event.instructor,
-    category: event.prop,
-    description: event.description.trim() || undefined,
-    location: event.location,
-    cancelled: event.cancelled,
-    cancelledNotes: event.cancelledNotes,
+  const workshopsByEventName: Record<string, EventWorkshop[]> = {
+    "BJC 2026": bjcWorkshops,
+    Slackfest: slackfestWorkshops,
+    "Workshop Demo": sampleWorkshops,
+  };
+  const workshops = workshopsByEventName[event.name] ?? [];
+
+  const allWorkshops: Workshop[] = workshops.map((workshop) => ({
+    id: `${workshop.date}-${workshop.startTime}-${workshop.location}-${workshop.name}`,
+    date: workshop.date,
+    start: workshop.startTime,
+    end: workshop.endTime,
+    title: workshop.name,
+    host: workshop.instructor,
+    category: workshop.prop,
+    description: workshop.description.trim() || undefined,
+    location: workshop.location,
+    cancelled: workshop.cancelled,
+    cancelledNotes: workshop.cancelledNotes,
   }));
 
   const dates = [...new Set(allWorkshops.map((workshop) => workshop.date))].sort();
@@ -59,3 +62,12 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
     </WorkshopContext.Provider>
   );
 };
+
+const roomOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+const toMinutes = (time: string) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+const fromMinutes = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;

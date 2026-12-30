@@ -9,6 +9,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [event, setSelectedEvent] = useState<Event>(() => eventOptions.find((option) => option.name === "BJC 2026") ?? eventOptions[0]);
 
   const events = eventOptions;
+
   const setEvent = (eventName: string) => {
     const selectedEvent = events.find((option) => option.name === eventName);
     if (selectedEvent) setSelectedEvent(selectedEvent);
