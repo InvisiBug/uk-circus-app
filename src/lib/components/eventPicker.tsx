@@ -5,20 +5,19 @@ import { formatDate } from "@/lib/helpers";
 const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelect?: () => void }) => {
   const { event, setEvent, events } = useAppContext();
   const navigate = useNavigate();
+  const test = new Date("2026-12-30T23:05:56.188Z");
 
   return (
     <div className={compact ? "grid gap-1" : "grid gap-4"}>
       {events.map((option) => {
         const start = option.dates.start;
         const finish = option.dates.finish;
-        const dateSummary = start && finish
-          ? start.getTime() === finish.getTime() ? formatDate(start) : `${formatDate(start)} – ${formatDate(finish)}`
-          : start ? formatDate(start) : finish ? formatDate(finish) : "Dates to be announced";
+        const dateSummary = start && finish ? (start.getTime() === finish.getTime() ? formatDate(start) : `${formatDate(start)} – ${formatDate(finish)}`) : start ? formatDate(start) : finish ? formatDate(finish) : "Dates to be announced";
         const isSelected = option.name === event.name;
 
         return (
           <button
-            key={option.id}
+            key={option._id}
             type="button"
             aria-pressed={isSelected}
             onClick={() => {
@@ -40,9 +39,7 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
                 </span>
               )}
             </span>
-            <span className={`block ${compact ? "mt-0.5 text-xs text-white/65" : "mt-2 text-sm leading-6 text-[#4f5d75] dark:text-[#bdbdbd]"}`}>
-              {compact ? dateSummary : option.description}
-            </span>
+            <span className={`block ${compact ? "mt-0.5 text-xs text-white/65" : "mt-2 text-sm leading-6 text-[#4f5d75] dark:text-[#bdbdbd]"}`}>{compact ? dateSummary : option.description}</span>
             {!compact && <span className="mt-3 block text-xs font-bold text-[#80649a] dark:text-[#c5a9dc]">{dateSummary}</span>}
           </button>
         );

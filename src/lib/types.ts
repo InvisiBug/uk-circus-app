@@ -47,8 +47,10 @@ export type EventVendor = {
 };
 
 export type Event = {
-  id?: string;
+  _id?: string;
   name: string;
+  createdAt?: Date;
+  updatedAt?: Date;
   description: string;
   dates: {
     start: Date | null;
