@@ -1,9 +1,9 @@
 import { useEffect, type FC, type PropsWithChildren } from "react";
-import { useThemeContext } from "@/lib/context";
+import { useAppContext } from "@/lib/context";
 import { persistTheme } from "@/lib/helpers";
 
-const AppConfig: FC<PropsWithChildren> = ({ children }) => {
-  const { theme } = useThemeContext();
+const ThemePersister: FC<PropsWithChildren> = ({ children }) => {
+  const { theme } = useAppContext();
 
   useEffect(() => {
     persistTheme(theme);
@@ -12,4 +12,4 @@ const AppConfig: FC<PropsWithChildren> = ({ children }) => {
   return <>{children}</>;
 };
 
-export default AppConfig;
+export default ThemePersister;

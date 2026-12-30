@@ -7,7 +7,10 @@
   --text: #14213d;
   --text-muted: #4f5d75;
   --line: #d8deeb;
-  --accent: #f77f00;
+  --accent: #d96800;
+  --accent-contrast: #ffffff;
+  --accent-soft: #fff0df;
+  --accent-text: #713600;
   --header-bg: rgba(255, 255, 255, 0.82);
   --header-line: rgba(216, 222, 235, 0.8);
   --page-bg: radial-gradient(circle at 88% 2%, #ffe9c7 0%, transparent 34%),
@@ -29,6 +32,9 @@
   --text-muted: #bdbdbd;
   --line: #353535;
   --accent: #ff9d2f;
+  --accent-contrast: #17120d;
+  --accent-soft: #2a211a;
+  --accent-text: #ffbd78;
   --header-bg: rgba(26, 26, 26, 0.82);
   --header-line: rgba(53, 53, 53, 0.9);
   --page-bg: radial-gradient(circle at 88% 2%, rgba(255, 255, 255, 0.025) 0%, transparent 34%),
@@ -58,7 +64,111 @@ body {
   background-size: 56px 48px, auto;
 }
 
+.theme-surface {
+  background-color: var(--surface);
+}
+
+.theme-text {
+  color: var(--text);
+}
+
+.theme-border {
+  border-color: var(--line);
+}
+
+.theme-muted {
+  color: var(--text-muted);
+}
+
+.theme-accent-text {
+  color: var(--accent);
+}
+
+.theme-hover-soft:hover {
+  background-color: var(--surface-soft);
+}
+
+.theme-active-day {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.theme-active-day-label {
+  color: var(--accent-contrast);
+}
+
+.theme-chip,
+.theme-workshop-chip {
+  border-color: var(--line);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.theme-toggle {
+  border-color: var(--line);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.theme-toggle:hover {
+  background-color: var(--surface-soft);
+}
+
+.theme-toggle:focus-visible {
+  outline-color: var(--accent);
+}
+
+.theme-table {
+  background-color: transparent;
+}
+
+.theme-workshop-grid {
+  --time-column-width: 3rem;
+  --room-column-min: 6.5rem;
+  --room-column-max: 8rem;
+}
+
+@media (min-width: 640px) {
+  .theme-workshop-grid {
+    --time-column-width: 4rem;
+    --room-column-min: 11rem;
+    --room-column-max: 1fr;
+  }
+}
+
+.theme-table-heading,
+.theme-room-heading {
+  background-color: var(--surface-soft);
+  color: var(--text);
+}
+
+.theme-sticky-time {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.theme-sticky-time-header {
+  z-index: 3;
+}
+
+.theme-table-row-heading {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.theme-empty-cell {
+  background-color: transparent;
+}
+
+.theme-workshop {
+  border-color: var(--line);
+}
+
+.theme-workshop:hover {
+  border-color: var(--accent);
+}
+
 .lightbox-enabled img:not([data-no-lightbox="true"]):hover {
   cursor: pointer;
 }
-

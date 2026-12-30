@@ -1,8 +1,8 @@
-import { useMemo, useState, type FC } from "react";
+import { useMemo, type FC } from "react";
 import { formatDayNumber, formatWeekday, formatDate } from "@/lib/helpers";
 import { useWorkshopContext } from "@/lib/context";
 
-const DatePicker: FC<EventCalendarProps> = ({ title = "Workshop schedule", subtitle = "Pick a day and find your next thing to try." }) => {
+const DatePicker: FC = () => {
   const { activeDate, setActiveDate, workshops, initialDate } = useWorkshopContext();
 
   const dates = useMemo(() => [...new Set(workshops.map((event) => event.date))].sort(), [workshops]);
@@ -12,7 +12,7 @@ const DatePicker: FC<EventCalendarProps> = ({ title = "Workshop schedule", subti
 
   return (
     <>
-      <nav aria-label="Choose a festival day" className="mx-auto mb-8 flex max-w-4xl flex-wrap gap-2 rounded-2xl border border-[#353535] bg-[#1a1a1a] p-2 shadow-sm sm:gap-3">
+      <nav aria-label="Choose a festival day" className="theme-surface theme-border mx-auto mb-8 flex w-full max-w-4xl flex-nowrap gap-1 rounded-2xl border p-1.5 shadow-sm sm:gap-3 sm:p-2">
         {dates.map((date) => {
           const count = workshops.filter((event) => event.date === date).length;
           const isActive = date === selectedDate;
@@ -23,11 +23,11 @@ const DatePicker: FC<EventCalendarProps> = ({ title = "Workshop schedule", subti
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveDate(date)}
-              className={`min-w-36 flex-1 rounded-xl px-3 py-3 text-left transition sm:px-4 ${isActive ? "bg-[#ff9d2f] text-[#17120d] shadow-md" : "text-[#e7e7e7] hover:bg-[#242424]"}`}
+              className={`min-w-0 flex-1 basis-0 rounded-xl px-1.5 py-2 text-center transition sm:px-4 sm:py-3 ${isActive ? "theme-active-day shadow-md" : "theme-text theme-hover-soft"}`}
             >
-              <span className={`block text-xs font-bold uppercase tracking-[0.14em] ${isActive ? "text-[#4a2a0c]" : "text-[#ffbd78]"}`}>{formatWeekday(date)}</span>
-              <span className="mt-1 block text-xl font-extrabold">{formatDayNumber(date)}</span>
-              <span className={`mt-1 block text-xs ${isActive ? "text-[#4a2a0c]/80" : "text-[#9e9e9e]"}`}>
+              <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.14em] ${isActive ? "theme-active-day-label" : "theme-accent-text"}`}>{formatWeekday(date)}</span>
+              <span className="mt-1 block text-lg font-extrabold sm:text-xl">{formatDayNumber(date)}</span>
+              <span className={`mt-1 block text-[0.65rem] sm:text-xs ${isActive ? "opacity-80" : "theme-muted"}`}>
                 {count} {count === 1 ? "workshop" : "workshops"}
               </span>
             </button>
@@ -37,19 +37,12 @@ const DatePicker: FC<EventCalendarProps> = ({ title = "Workshop schedule", subti
 
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#f5f5f5]">{formatDate(selectedDate)}</h2>
-          <p className="mt-1 text-sm text-[#bdbdbd]">{dayEvents.length} workshops scheduled</p>
+          <h2 className="theme-text text-2xl font-extrabold tracking-tight">{formatDate(selectedDate)}</h2>
+          <p className="theme-muted mt-1 text-sm">{dayEvents.length} workshops scheduled</p>
         </div>
-        <span className="rounded-full border border-[#4a392b] bg-[#211b16] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#ffbd78]">All levels welcome</span>
       </div>
     </>
   );
 };
 
 export default DatePicker;
-
-type EventCalendarProps = {
-  initialDate?: string;
-  title?: string;
-  subtitle?: string;
-};

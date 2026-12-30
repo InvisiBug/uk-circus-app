@@ -17,5 +17,5 @@ export type Workshop = {
   category: string;
   icon?: string;
   description?: string;
-  location?: string;
+  location: string;
 };

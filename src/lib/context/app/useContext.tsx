@@ -1,10 +1,10 @@
 import { createContext, useContext as useReactContext, type Dispatch, type SetStateAction } from "react";
 import type { Theme } from "@/lib/types";
 
-export const ThemeContext = createContext<ThemeContextValue | null>(null);
+export const AppContext = createContext<AppContextValue | null>(null);
 
-export const useThemeContext = () => {
-  const contextValue = useReactContext(ThemeContext);
+export const useAppContext = () => {
+  const contextValue = useReactContext(AppContext);
 
   if (!contextValue) {
     throw new Error("useContext must be used within a ContextProvider");
@@ -13,7 +13,7 @@ export const useThemeContext = () => {
   return contextValue;
 };
 
-interface ThemeContextValue {
+interface AppContextValue {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
 }

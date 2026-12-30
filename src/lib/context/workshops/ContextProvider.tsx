@@ -1,8 +1,9 @@
 import { useState, type FC, type PropsWithChildren } from "react";
-// import { eventWorkshops } from "@/data/workshops";
-import { eventWorkshops } from "@/data/slacklineCircusSchedule";
 import type { Workshop } from "@/lib/types";
 import { WorkshopContext } from "./useContext";
+
+import { eventWorkshops } from "@/data/workshops";
+// import { eventWorkshops } from "@/data/slackfest";
 
 export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [activeDate, setActiveDate] = useState("");
