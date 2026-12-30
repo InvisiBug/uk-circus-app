@@ -1,7 +1,7 @@
-# Kavanet.io
-This is my personal website I'm using as a form of CV / project showcase
+# UK Circus App
+An app for the uk circus festival scene
 
-[![wakatime](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/3f6d7368-3b30-4c93-b5ad-8a6d3c49c634.svg)](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/3f6d7368-3b30-4c93-b5ad-8a6d3c49c634)
+[![wakatime](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/50f30c39-f1d3-431b-bf5a-3b1c3d1867d5.svg)](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/50f30c39-f1d3-431b-bf5a-3b1c3d1867d5)
 
 
 ## Tech used
@@ -14,5 +14,3 @@ This is my personal website I'm using as a form of CV / project showcase
 ![Argo](https://img.shields.io/badge/Argo-EF7B4D?logo=argo&logoColor=white)
 ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm)
 ![Github Actions](https://img.shields.io/badge/GithubActions-20232a?&logo=githubactions&logoColor=2088FF)
-
-![Site](/src/lib/images/site.jpg)

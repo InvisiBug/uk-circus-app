@@ -1,4 +1,4 @@
-export const workshopEvents = [
+export const eventWorkshops = [
   {
     name: "Intro to staff",
     prop: "staff",
