@@ -23,6 +23,8 @@ interface WorkshopContextValue {
   timeSlots: timeslot[];
   selectedDate: string;
   dailyWorkshops: Workshop[];
+  selectedWorkshop: Workshop | null;
+  setSelectedWorkshop: Dispatch<SetStateAction<Workshop | null>>;
 }
 
 type timeslot = {

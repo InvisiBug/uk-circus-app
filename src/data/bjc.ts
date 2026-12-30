@@ -9,6 +9,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "A family circus area with colouring, circus books, puppets and drop-in ground-based circus props.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - tech",
@@ -20,6 +22,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -31,6 +35,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Balloon Beginners (1) - We all start somewhere!",
@@ -42,6 +48,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Craft - Kids only!",
@@ -53,6 +61,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Interesting 3 Ball Trick",
@@ -64,6 +74,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "One trick per day",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -75,6 +87,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Gala Ticket Swap in the Bar",
@@ -86,6 +100,8 @@ export const eventWorkshops = [
     level: "",
     location: "Bar",
     description: "Exchange gala show tickets with other attendees.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Swords! Swords! Swords!",
@@ -97,6 +113,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Spin it mate. staff",
@@ -108,6 +126,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Aerial - Trapeze",
@@ -119,6 +139,8 @@ export const eventWorkshops = [
     level: "youth and beginners",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 Diabolo Tricks",
@@ -130,6 +152,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lunch and Jam (Build 3' exploding balloons)",
@@ -141,6 +165,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Crochet for everyone",
@@ -152,6 +178,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners 3 Ball First Tricks and Combo",
@@ -163,6 +191,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -174,6 +204,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Palm torches -dancing with fire",
@@ -185,6 +217,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Outdoors",
     description: "Explore movement with palm torches and create a routine before practising improvisation.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Partner Poi - from Zero to Hero",
@@ -196,6 +230,8 @@ export const eventWorkshops = [
     level: "beginner to intermediate",
     location: "Space 1",
     description: "Introduction to partner poi with opportunities to explore more complex concepts.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Florals & Foliage (beginner)",
@@ -207,6 +243,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Getting 5 balls solid",
@@ -218,6 +256,8 @@ export const eventWorkshops = [
     level: "advanced",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Dance fusion",
@@ -229,6 +269,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 3",
     description: "Learn a short choreography blending modern dance, jazz and vogue.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Juggling Combat (friendly)",
@@ -240,6 +282,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 1",
     description: "An introduction to juggling combat and safe group practice.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Clean up and Jam (start show build)",
@@ -251,6 +295,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Skate Jam for beginners (Roller and inline)",
@@ -262,6 +308,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Card Magic",
@@ -273,6 +321,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Table room",
     description: "Learn beginner card handling, shuffles and tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Connecting with Circles",
@@ -284,6 +334,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "Explore collective patterns, shapes and images using bodies and hula hoops.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Power of music in performance with Harriet",
@@ -295,6 +347,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Multiball Contact Juggling",
@@ -306,6 +360,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Gala Show",
@@ -317,6 +373,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Big Show build (Extended session till 17:00)",
@@ -328,6 +386,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -339,6 +399,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Body bounce with balls",
@@ -350,6 +412,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - break between Gala shows",
@@ -361,6 +425,8 @@ export const eventWorkshops = [
     level: "n/a - break between gala shows",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "LED Space",
@@ -372,6 +438,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Gala Show",
@@ -383,6 +451,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fire Jam",
@@ -394,6 +464,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fire Space",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fiery Jacks Family Circus Area",
@@ -405,6 +477,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "A family circus area with colouring, circus books, puppets and drop-in ground-based circus props.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Bodyrolls fundamentals (Hoops and rings)",
@@ -416,6 +490,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 1",
     description: "Explore shoulder and down-the-back rolls, from introductory technique to refining existing skills.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing - canncelled today so they can rebuild# will be back tomrrow",
@@ -427,6 +503,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - tech",
@@ -438,6 +516,8 @@ export const eventWorkshops = [
     level: "n/a - tech",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Balloon Beginners (2)- We all start somewhere!",
@@ -449,6 +529,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Multiplex throws with clubs",
@@ -460,6 +542,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 2",
     description: "Explore movement, improvisation, throw and catch variations, and partner passing exercises.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Music Jam",
@@ -471,6 +555,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Table room",
     description: "Bring instruments or join in with music and singing.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Interesting 3 Ball Trick",
@@ -482,6 +568,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "One trick per day",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -493,6 +581,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing - canncelled today so they can rebuild# will be back tomrrow",
@@ -504,6 +594,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Bracelet making",
@@ -515,6 +607,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Table room",
     description: "Make a bracelet to take home using provided materials.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Party decor for all occasions",
@@ -526,6 +620,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 balls",
@@ -537,6 +633,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 5",
     description: "Learn three-ball juggling and beginner-friendly tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "4 hoop juggling all levels",
@@ -548,6 +646,8 @@ export const eventWorkshops = [
     level: "beginner and intermediate",
     location: "Space 1",
     description: "Practise four-hoop fountain patterns and more advanced transitions for intermediate attendees.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 Diabalo Tricks",
@@ -559,9 +659,11 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
-    name: "cancelled: Aerial - Hammock",
+    name: "Aerial - Hammock",
     prop: "Other",
     instructor: "",
     date: "2026-04-05",
@@ -570,6 +672,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: true,
+    cancelledNotes: "Listed as cancelled in the source schedule.",
   },
   {
     name: "1 Diabolo Tricks",
@@ -581,6 +685,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 club stacks",
@@ -592,6 +698,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 3",
     description: "Learn to make stacks, lines and shapes with clubs.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lunch and Jam (additional venue decor)",
@@ -603,6 +711,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Body bounce",
@@ -614,6 +724,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 4",
     description: "Explore how to change the direction of poi using different body parts.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Joggling - basic technique to tricks and flicks",
@@ -625,6 +737,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 2",
     description: "Explore joggling technique and rhythm, then experiment with timing, height, speed and throws.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Begginers Lasso",
@@ -636,6 +750,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "Limited to 12 people; bring a rope if available.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Partner Poi - from Zero to Hero Part 2",
@@ -647,6 +763,8 @@ export const eventWorkshops = [
     level: "beginner to intermediate",
     location: "Space 1",
     description: "Continuation of the Saturday workshop.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Tech Workshop",
@@ -658,6 +776,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Body rolls variations",
@@ -669,6 +789,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 1",
     description: "Explore variations on shoulder and down-the-back rolls.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Balloon Hat Magic: Cool Caps & Fancy Hats!",
@@ -680,6 +802,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Makeup: An extension to self-expression.",
@@ -691,6 +815,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "Explore circus makeup history, performance artistry and self-expression.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Double staff - Contact and throws",
@@ -702,6 +828,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "Combine contact staff and juggling techniques as an introduction to triple staff.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Sensory workshop",
@@ -713,9 +841,11 @@ export const eventWorkshops = [
     level: "all",
     location: "Other",
     description: "Crafts and music in the sensory room.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
-    name: "Axe throwing  - canncelled today so they can rebuild# will be back tomrrow",
+    name: "Axe throwing  ",
     prop: "Western Skills",
     instructor: "",
     date: "2026-04-05",
@@ -724,6 +854,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: true,
+    cancelledNotes: "Cancelled today so they can rebuild, will be back tomorow",
   },
   {
     name: "Advanced Hoop Flow",
@@ -735,6 +867,8 @@ export const eventWorkshops = [
     level: "advanced",
     location: "Space 2",
     description: "Explore complex transitions and creative hoop movement.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Clean up and Competitions",
@@ -746,6 +880,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Introduction to Vertax",
@@ -757,6 +893,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 1",
     description: "Learn horizontal-plane diabolo acceleration, entries and tricks; Chinese acceleration is a prerequisite.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Levitation Stick - from short to long string",
@@ -768,6 +906,8 @@ export const eventWorkshops = [
     level: "beginner to intermediate",
     location: "Space 3",
     description: "Short-string basics followed by an introduction to the long-string levitation stick.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The Sociocultural Role of Women in Juggling",
@@ -779,6 +919,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "Erin Stephens discusses how social and cultural expectations affect participation by women in juggling.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "How to teach 3 ball juggling with Peter Duncan",
@@ -790,6 +932,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing  - canncelled today so they can rebuild# will be back tomrrow",
@@ -801,6 +945,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - tech",
@@ -812,6 +958,8 @@ export const eventWorkshops = [
     level: "n/a - tech",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Basic Hoop Juggling",
@@ -823,6 +971,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Bunnies & Butterflies",
@@ -834,6 +984,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Taking your first steps into slacklining",
@@ -845,6 +997,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Body Bounce Juggling",
@@ -856,6 +1010,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Isolations with clubs",
@@ -867,6 +1023,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Drawing a juggling club! (And other props)",
@@ -878,6 +1036,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - balloons shut",
@@ -889,6 +1049,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginner short veil fan technique session 1",
@@ -900,6 +1062,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi Isotosses",
@@ -911,6 +1075,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "LED Space",
@@ -922,6 +1088,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "BYJOTY",
@@ -933,6 +1101,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fire Jam",
@@ -944,6 +1114,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fire Space",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fiery Jacks Family Circus Area",
@@ -955,6 +1127,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "A family circus area with colouring, circus books, puppets and drop-in ground-based circus props.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Tiny Twisty Critters",
@@ -966,6 +1140,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -977,6 +1153,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Let's make some ribbon poi!",
@@ -988,6 +1166,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "StoryDella's Interactive Storytelling",
@@ -999,6 +1179,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Interesting 3 Ball Trick",
@@ -1010,6 +1192,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "One trick per day",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Breakfast Go",
@@ -1021,6 +1205,8 @@ export const eventWorkshops = [
     level: "begginers welcome",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Breakfast Go",
@@ -1032,6 +1218,8 @@ export const eventWorkshops = [
     level: "beginners welcome",
     location: "Bar",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -1043,6 +1231,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Shake# Rattle and Roll!",
@@ -1054,6 +1244,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Open Stage Meeting",
@@ -1065,6 +1257,8 @@ export const eventWorkshops = [
     level: "",
     location: "Bar",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -1076,6 +1270,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Temple Placements and Variations",
@@ -1087,6 +1283,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "IJA 101 - How the IJA Renders Assistance to Fellow Jugglers",
@@ -1098,6 +1296,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "5 hoop cascade all levels",
@@ -1109,6 +1309,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Taking your first steps into slacklining",
@@ -1120,6 +1322,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Aerial - Trapeze",
@@ -1131,6 +1335,8 @@ export const eventWorkshops = [
     level: "youth and beginners",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 Diabolo Tricks",
@@ -1142,6 +1348,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Club swining",
@@ -1153,6 +1361,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 diablo tricks",
@@ -1164,6 +1374,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fight Night Qualifiers",
@@ -1175,6 +1387,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lunch and Competitions",
@@ -1186,6 +1400,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Hoop Balancing",
@@ -1197,6 +1413,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "Explore hoop placement, focus, stillness and body awareness.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The Curious Cat Colouring Parlour",
@@ -1208,6 +1426,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "A relaxed, drop-in creative colouring session.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Club Swinging",
@@ -1219,6 +1439,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 diablo transitions",
@@ -1230,6 +1452,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Music Jam",
@@ -1241,6 +1465,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "Bring instruments or join in with music and singing.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "How to play crokinole",
@@ -1252,6 +1478,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Florals & Foliage (Intermediate)",
@@ -1263,6 +1491,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi Whipcatch",
@@ -1274,6 +1504,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Crochet a plant together",
@@ -1285,6 +1517,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Slack whips (Diabolo)",
@@ -1296,6 +1530,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Blood on the clocktowers",
@@ -1307,6 +1543,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "BloomTastic Balloon Columns",
@@ -1318,6 +1556,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -1329,6 +1569,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi Jam",
@@ -1340,6 +1582,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Show Venue",
     description: "Share poi tricks and practise together, including beginner support.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Triple Staff - Contact and throws",
@@ -1351,6 +1595,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 1",
     description: "Build on double staff contact and juggling techniques to explore triple staff.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Ball Passing for Absolute Beginners",
@@ -1362,6 +1608,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginner club juggling with Magical Morgan",
@@ -1373,6 +1621,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Manipulation and anti-spin with clubs",
@@ -1384,6 +1634,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Story telling workshop",
@@ -1395,6 +1647,8 @@ export const eventWorkshops = [
     level: "all",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Plate workshop (spining)",
@@ -1406,6 +1660,8 @@ export const eventWorkshops = [
     level: "all",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Storytelling workshop",
@@ -1417,6 +1673,8 @@ export const eventWorkshops = [
     level: "all",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "We've got you covered!",
@@ -1428,6 +1686,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -1439,6 +1699,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: 'How to be a "good" performer - Session 1',
@@ -1450,6 +1712,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 balls",
@@ -1461,6 +1725,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 5",
     description: "Learn three-ball juggling and beginner-friendly tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 hoop toss juggling tricks - Tomahawks (over head throws) and Lazies (AKA penguins)",
@@ -1472,6 +1738,8 @@ export const eventWorkshops = [
     level: "beginner/intermediate",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Hat Manipulation",
@@ -1483,6 +1751,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Intermediate Movement on the line",
@@ -1494,6 +1764,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Slackline",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Body Bounce with Balls",
@@ -1505,6 +1777,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The Spanish Gentleman Juggler",
@@ -1516,6 +1790,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - balloons shut",
@@ -1527,6 +1803,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Pops in 4-count",
@@ -1538,6 +1816,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Juggle spin star (Dapo)",
@@ -1549,6 +1829,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "New equipment jam",
@@ -1560,6 +1842,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Getting your act together",
@@ -1571,6 +1855,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Sexy Poi",
@@ -1582,6 +1868,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Diabolo silly tricks",
@@ -1593,6 +1881,8 @@ export const eventWorkshops = [
     level: "some experience prefered",
     location: "Space 2",
     description: "A group session sharing accessible diabolo tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fire Open Stage",
@@ -1604,6 +1894,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fire Space",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fight Night",
@@ -1615,6 +1907,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fiery Jacks Family Circus Area",
@@ -1626,6 +1920,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "A family circus area with colouring, circus books, puppets and drop-in ground-based circus props.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Jam (Make your own designs)",
@@ -1637,6 +1933,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Hugging and Breathwork",
@@ -1648,6 +1946,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -1659,6 +1959,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 balls",
@@ -1670,6 +1972,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 5",
     description: "Learn three-ball juggling and beginner-friendly tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Interesting 3 Ball Trick",
@@ -1681,6 +1985,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "One trick per day",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Crokinole tournament",
@@ -1692,6 +1998,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -1703,6 +2011,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "One Trick Wonder",
@@ -1714,6 +2024,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "Progressive sessions exploring personality and stage presentation through tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - Tech",
@@ -1725,6 +2037,8 @@ export const eventWorkshops = [
     level: "n/a - tech",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Get Stuffed!",
@@ -1736,6 +2050,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Ring Manipulations",
@@ -1747,6 +2063,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -1758,6 +2076,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Hair Tinsel",
@@ -1769,6 +2089,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Intro to multiple hat manipulation",
@@ -1780,6 +2102,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 Diabolo Tricks",
@@ -1791,6 +2115,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Brendan The fool",
@@ -1802,6 +2128,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Slacklining for children",
@@ -1813,6 +2141,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Club flourished",
@@ -1824,6 +2154,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lego Challenge with Lego Prizes! - Kids only!",
@@ -1835,6 +2167,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lunch and Jam (one handed dog)",
@@ -1846,6 +2180,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Card Throwing",
@@ -1857,6 +2193,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginner short veil fan technique session 2",
@@ -1868,6 +2206,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Aerial - Hammock",
@@ -1879,6 +2219,8 @@ export const eventWorkshops = [
     level: "youth and beginners",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Diabolo First Tricks and Combos",
@@ -1890,6 +2232,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Learning the basics of Qi Gong & Breathwork",
@@ -1901,6 +2245,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "British Sign Language meet",
@@ -1912,6 +2258,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Lasso",
@@ -1923,6 +2271,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Slackline Music and Vibes",
@@ -1934,6 +2284,8 @@ export const eventWorkshops = [
     level: "",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "No Pressure...",
@@ -1945,6 +2297,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Go with the flow!",
@@ -1956,6 +2310,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Multi Hooping",
@@ -1967,6 +2323,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "Learn to move with multiple hoops, exploring coordination, rhythm and transitions.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Intermediate Card Magic",
@@ -1978,6 +2336,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Taking your first steps into slacklining",
@@ -1989,6 +2349,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Introduction to Body Moves - Ball Juggling",
@@ -2000,6 +2362,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "2 Diabolos getting started",
@@ -2011,6 +2375,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi Throws",
@@ -2022,6 +2388,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "How to speak managment waffle",
@@ -2033,6 +2401,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Staff stalls",
@@ -2044,6 +2414,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Clean up and Jam (What do you want to learn?)",
@@ -2055,6 +2427,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -2066,6 +2440,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Creating stage presence for performance",
@@ -2077,6 +2453,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 5",
     description: "Explore comfort on stage, presence, breathing and audience engagement.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Tech Workshop",
@@ -2088,6 +2466,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Let's learn an impossible sequence!",
@@ -2099,6 +2479,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Hat Manipulation with Ania Mazing - Adults welcome!",
@@ -2110,6 +2492,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Clubs manipulations and Multiplex",
@@ -2121,6 +2505,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Social Media for performers",
@@ -2132,6 +2518,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Juggling Kindness",
@@ -2143,6 +2531,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Slackline Music and Vibes",
@@ -2154,6 +2544,8 @@ export const eventWorkshops = [
     level: "",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Round table on A.I",
@@ -2165,6 +2557,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Make It and Wear it!",
@@ -2176,6 +2570,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -2187,6 +2583,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: 'How to be a "good" performer - Session 2',
@@ -2198,6 +2596,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Silks fans workshop",
@@ -2209,6 +2609,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "Explore movement, create a short routine and practise improvisation.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Juggling on a slackline",
@@ -2220,6 +2622,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Ball-passing weaves",
@@ -2231,6 +2635,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "Workshop led by Owen Reynolds with support from two Circomedia students.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poiheads podcast with Rob Thorburn",
@@ -2242,6 +2648,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Contact juggling jam. Single and multiple",
@@ -2253,6 +2661,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Radical candor",
@@ -2264,6 +2674,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - closed",
@@ -2275,6 +2687,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: 'How to be a "good" performer  - Session 3',
@@ -2286,6 +2700,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Why go to a circus school?",
@@ -2297,6 +2713,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Learn a beginner 3 hoop seqence",
@@ -2308,6 +2726,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Lasso Jam and Skill Swap",
@@ -2319,6 +2739,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Embody Language",
@@ -2330,6 +2752,8 @@ export const eventWorkshops = [
     level: "all",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Slackline Music and Vibes",
@@ -2341,6 +2765,8 @@ export const eventWorkshops = [
     level: "",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Freindly Juggling combat Part 2- zombies",
@@ -2352,6 +2778,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Diabolo silly tricks",
@@ -2363,6 +2791,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "A group session sharing accessible diabolo tricks.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "EJC Punter planning",
@@ -2374,6 +2804,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi flowers",
@@ -2385,6 +2817,8 @@ export const eventWorkshops = [
     level: "beginner to intermediate",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Relaxed drama games. Silly and fun and nerdy",
@@ -2396,6 +2830,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "LED Space",
@@ -2407,6 +2843,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fire Jam",
@@ -2418,6 +2856,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fire Space",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Battle Night",
@@ -2429,6 +2869,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fiery Jacks Family Circus Area",
@@ -2440,6 +2882,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "A family circus area with colouring, circus books, puppets and drop-in ground-based circus props.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Basic Hoop Flow",
@@ -2451,6 +2895,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "Practise foundational on- and off-body hoop moves and flowing transitions.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Open Room",
@@ -2462,6 +2908,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -2473,6 +2921,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Trains - Kids only!",
@@ -2484,6 +2934,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Interesting 3 Ball Trick",
@@ -2495,6 +2947,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "One trick per day",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -2506,6 +2960,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Russell's Favourite things   (All welcome)",
@@ -2517,6 +2973,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Knife throwing",
@@ -2528,6 +2986,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Skate games",
@@ -2539,6 +2999,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Sit starts and mounts",
@@ -2550,6 +3012,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "1 Diabolo Tricks",
@@ -2561,6 +3025,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Music Jam",
@@ -2572,6 +3038,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "Bring instruments or join in with music and singing.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "How to read siteswap",
@@ -2583,6 +3051,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "An introduction to understanding siteswap notation.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Aerial Trapeze",
@@ -2594,6 +3064,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 poi between 2 people",
@@ -2605,6 +3077,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Creative writing (circus  themed)",
@@ -2616,6 +3090,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "BJC Meeting",
@@ -2627,6 +3103,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "A convention meeting covering the next year's event and feedback.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2638,6 +3116,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2649,6 +3129,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2660,6 +3142,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2671,6 +3155,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2682,6 +3168,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2693,6 +3181,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - BJC meeting on",
@@ -2704,6 +3194,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Doubles (Intermediate - Advanced)",
@@ -2715,6 +3207,8 @@ export const eventWorkshops = [
     level: "(intermediate - advanced)",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The Curious Cat Colouring Parlour",
@@ -2726,6 +3220,8 @@ export const eventWorkshops = [
     level: "",
     location: "Table room",
     description: "A relaxed, drop-in creative colouring session.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "BJC meeting - over run time contingency",
@@ -2737,6 +3233,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Surfing",
@@ -2748,6 +3246,8 @@ export const eventWorkshops = [
     level: "intermediate",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 Club Swinging Patterns",
@@ -2759,6 +3259,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Sunshine dragon jam",
@@ -2770,6 +3272,8 @@ export const eventWorkshops = [
     level: "",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Plate spinning and juggling",
@@ -2781,6 +3285,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Beginners Lasso",
@@ -2792,6 +3298,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Sunshiny Acro Jam",
@@ -2803,6 +3311,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi taps slaps and flicks",
@@ -2814,6 +3324,8 @@ export const eventWorkshops = [
     level: "all levels",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -2825,6 +3337,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Ultimate Balloon Play Party!",
@@ -2836,6 +3350,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -2847,6 +3363,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "How to Start Star Spinning with Amber Genie",
@@ -2858,6 +3376,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fiery Jack's",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Starts# middles and ends.",
@@ -2869,6 +3389,8 @@ export const eventWorkshops = [
     level: "beginner to advanced.",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Claymotion Creativity - Ball Juggling",
@@ -2880,6 +3402,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Taking your first steps into slacklining",
@@ -2891,6 +3415,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Long string levi stick",
@@ -2902,6 +3428,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The Games!",
@@ -2913,6 +3441,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "3 Ball Factory Tricks",
@@ -2924,6 +3454,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Competitions.",
@@ -2935,6 +3467,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Axe throwing",
@@ -2946,6 +3480,8 @@ export const eventWorkshops = [
     level: "",
     location: "Axe/Knife throwing",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Advance diabolo trick share",
@@ -2957,6 +3493,8 @@ export const eventWorkshops = [
     level: "intermediate to advanced",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - tech",
@@ -2968,6 +3506,8 @@ export const eventWorkshops = [
     level: "n/a - tech",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Juggling at the end of the world",
@@ -2979,6 +3519,8 @@ export const eventWorkshops = [
     level: "any level",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Breaking down tricks to comonent parts",
@@ -2990,6 +3532,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "5 ball juggling",
@@ -3001,6 +3545,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Rope Dart Jam",
@@ -3012,6 +3558,8 @@ export const eventWorkshops = [
     level: "",
     location: "Outdoors",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Intro to Poiggling",
@@ -3023,6 +3571,8 @@ export const eventWorkshops = [
     level: "",
     location: "Other",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A  - closed",
@@ -3034,6 +3584,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Exploration with 3 hoops",
@@ -3045,6 +3597,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 5",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Hula Hoolympics",
@@ -3056,6 +3610,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Poi switchbacks",
@@ -3067,6 +3623,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "New equipment jam",
@@ -3078,6 +3636,8 @@ export const eventWorkshops = [
     level: "beginner",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Balls# Rhythm and movement",
@@ -3089,6 +3649,8 @@ export const eventWorkshops = [
     level: "all levels welcome",
     location: "Space 3",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "The BJCIC Raffle - Buy your tickets!!!",
@@ -3100,6 +3662,8 @@ export const eventWorkshops = [
     level: "",
     location: "Bar",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Contact Staff foot foot and leg spin",
@@ -3111,6 +3675,8 @@ export const eventWorkshops = [
     level: "beginner to intermediate",
     location: "Space 2",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fist bump variations",
@@ -3122,6 +3688,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Fire Jam",
@@ -3133,6 +3701,8 @@ export const eventWorkshops = [
     level: "",
     location: "Fire Space",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Regional Convention Organisers Meeting",
@@ -3144,6 +3714,8 @@ export const eventWorkshops = [
     level: "convention organisers",
     location: "Table room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Open Stage",
@@ -3155,6 +3727,8 @@ export const eventWorkshops = [
     level: "",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Blood on the clocktowers",
@@ -3166,6 +3740,8 @@ export const eventWorkshops = [
     level: "",
     location: "Space 4",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "N/A - tech",
@@ -3177,6 +3753,8 @@ export const eventWorkshops = [
     level: "n/a - tech",
     location: "Show Venue",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Late Night Roller Derby Training",
@@ -3188,6 +3766,8 @@ export const eventWorkshops = [
     level: "experienced only. mins passed skaters only.",
     location: "Space 1",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Open Room",
@@ -3199,6 +3779,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Book swap",
@@ -3210,6 +3792,8 @@ export const eventWorkshops = [
     level: "everyone!",
     location: "Other",
     description: "Swap books at the table opposite the workshop boards and optionally leave a review.",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Final Jam session and pack up",
@@ -3221,6 +3805,8 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
   {
     name: "Balloon room closes @12:00",
@@ -3232,5 +3818,7 @@ export const eventWorkshops = [
     level: "",
     location: "Balloon Room",
     description: "",
+    cancelled: false,
+    cancelledNotes: "",
   },
 ];

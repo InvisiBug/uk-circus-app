@@ -3,6 +3,11 @@ import EventCard from "./workshopCard";
 import { useAppContext, useWorkshopContext } from "@/lib/context";
 import { useIsMobile } from "@/lib/hooks";
 
+const toMinutes = (time: string) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
 const WorkshopGrid: FC = () => {
   const { dailyWorkshops, rooms, timeSlots } = useWorkshopContext();
   const { event } = useAppContext();
@@ -24,21 +29,23 @@ const WorkshopGrid: FC = () => {
           <div
             role="columnheader"
             className="sticky top-0 left-0 z-30 flex items-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-1 py-2 text-xs font-extrabold uppercase tracking-[0.08em] text-[#14213d] sm:px-2 sm:py-3 sm:text-sm sm:tracking-[0.12em] dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]"
+            style={{ gridRow: 1, gridColumn: 1 }}
           >
             Time
           </div>
-          {rooms.map((room) => (
-            <div key={room} role="columnheader" className="sticky top-0 z-20 flex items-center justify-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]">
+          {rooms.map((room, roomIndex) => (
+            <div key={room} role="columnheader" style={{ gridRow: 1, gridColumn: roomIndex + 2 }} className="sticky top-0 z-20 flex items-center justify-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]">
               {room}
             </div>
           ))}
         </div>
 
-        {timeSlots.map(({ start, end }) => (
+        {timeSlots.map(({ start, end }, slotIndex) => (
           <div key={`${start}-${end}`} role="row" className="contents">
             <div
               role="rowheader"
               className="sticky left-0 z-2 my-1 flex min-w-0 flex-col items-center justify-center border-b border-r border-[#14213d]/10 bg-white px-1 py-2 text-center text-xs font-bold tabular-nums text-[#14213d] sm:py-3 sm:text-sm dark:border-white/10 dark:bg-[#1a1a1a] dark:text-[#f5f5f5]"
+              style={{ gridRow: slotIndex + 2, gridColumn: 1 }}
             >
               <time dateTime={start}>{start}</time>
               <span aria-hidden="true" className="text-[#4f5d75] dark:text-[#bdbdbd] sm:mx-1.5">
@@ -46,11 +53,23 @@ const WorkshopGrid: FC = () => {
               </span>
               <time dateTime={end}>{end}</time>
             </div>
-            {rooms.map((room) => {
-              const workshop = dailyWorkshops.find((item) => item.start === start && item.end === end && (item.location ?? "Room TBA") === room);
+            {rooms.map((room, roomIndex) => {
+              const slotStart = toMinutes(start);
+              const slotEnd = toMinutes(end);
+              const workshop = dailyWorkshops.find((item) => (item.location ?? "Room TBA") === room && toMinutes(item.start) >= slotStart && toMinutes(item.start) < slotEnd);
+              const occupiedByEarlierWorkshop = dailyWorkshops.some((item) => (item.location ?? "Room TBA") === room && toMinutes(item.start) < slotStart && toMinutes(item.end) > slotStart);
+
+              if (!workshop && occupiedByEarlierWorkshop) return null;
+
+              const rowSpan = workshop ? Math.max(1, Math.ceil((toMinutes(workshop.end) - slotStart) / 60)) : 1;
 
               return (
-                <div key={`${start}-${end}-${room}`} role="cell" className="min-h-20 border-b border-r border-[#14213d]/10 p-1 dark:border-white/10 sm:min-h-24 sm:p-2">
+                <div
+                  key={`${start}-${end}-${room}`}
+                  role="cell"
+                  style={{ gridRow: `${slotIndex + 2} / span ${rowSpan}`, gridColumn: roomIndex + 2 }}
+                  className="min-h-20 border-b border-r border-[#14213d]/10 p-1 dark:border-white/10 sm:min-h-24 sm:p-2"
+                >
                   {workshop ? <EventCard workshop={workshop} compact={isMobile} /> : <div aria-hidden="true" className="h-full min-h-16 rounded-xl sm:min-h-20" />}
                 </div>
               );

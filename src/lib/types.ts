@@ -18,4 +18,6 @@ export type Workshop = {
   icon?: string;
   description?: string;
   location: string;
+  cancelled?: boolean;
+  cancelledNotes?: string;
 };

@@ -1,5 +1,5 @@
 import type { Workshop } from "@/lib/types";
-import { useAppContext } from "@/lib/context";
+import { useAppContext, useWorkshopContext } from "@/lib/context";
 
 const categoryColours: Record<string, string> = {
   poi: "#80649a",
@@ -60,6 +60,7 @@ const DESCRIPTION_LIMIT = 50;
 
 const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?: boolean }) => {
   const { theme } = useAppContext();
+  const { setSelectedWorkshop } = useWorkshopContext();
 
   const icon = workshop.icon ?? categoryIcons[workshop.category.toLowerCase()] ?? "🎪";
   const categoryColour = categoryColours[workshop.category.trim().toLowerCase()] ?? "#a87950";
@@ -74,7 +75,7 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
 
   if (compact) {
     return (
-      <article className={`border border-[#d8deeb] ${backgroundClass} flex h-full min-h-12 flex-col items-start gap-1 rounded-md p-1 transition hover:border-[#d96800] dark:border-[#353535] dark:hover:border-[#ff9d2f] sm:min-h-20 sm:flex-row sm:items-center sm:gap-3 sm:rounded-lg sm:p-3`}>
+      <button type="button" onClick={() => setSelectedWorkshop(workshop)} className={`cursor-pointer border border-[#d8deeb] ${backgroundClass} flex h-full min-h-12 w-full flex-col items-start gap-1 rounded-md p-1 text-left transition hover:border-[#d96800] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d96800] dark:border-[#353535] dark:hover:border-[#ff9d2f] dark:focus-visible:outline-[#ff9d2f] sm:min-h-20 sm:flex-row sm:items-center sm:gap-3 sm:rounded-lg sm:p-3`}>
         <span aria-hidden="true" className="shrink-0 text-lg leading-none sm:text-2xl">
           {icon}
         </span>
@@ -85,13 +86,15 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
         <span style={categoryStyle} className="max-w-full shrink rounded-full border px-1.5 py-0.5 text-[0.6rem] font-bold sm:px-2 sm:py-1 sm:text-[0.65rem]">
           {workshop.category}
         </span>
-      </article>
+      </button>
     );
   }
 
   return (
-    <article
-      className={`group relative flex min-h-48 flex-col overflow-hidden rounded-lg border border-[#d8deeb] ${backgroundClass} p-4 text-[#14213d] shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition duration-200 hover:-translate-y-1 hover:border-[#d96800] hover:shadow-[0_14px_34px_rgba(0,0,0,0.18)] dark:border-[#353535] dark:text-[#f5f5f5] dark:hover:border-[#ff9d2f]`}
+    <button
+      type="button"
+      onClick={() => setSelectedWorkshop(workshop)}
+      className={`group relative flex h-full min-h-48 w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-[#d8deeb] ${backgroundClass} p-4 text-left text-[#14213d] shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition duration-200 hover:-translate-y-1 hover:border-[#d96800] hover:shadow-[0_14px_34px_rgba(0,0,0,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d96800] dark:border-[#353535] dark:text-[#f5f5f5] dark:hover:border-[#ff9d2f] dark:focus-visible:outline-[#ff9d2f]`}
     >
       <div style={{ backgroundColor: categoryColour }} className="absolute inset-x-0 top-0 h-1" />
 
@@ -122,7 +125,7 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
           Led by <span className="font-bold text-[#14213d] dark:text-[#f5f5f5]">{workshop.host}</span>
         </p>
       </div>
-    </article>
+    </button>
   );
 };
 
