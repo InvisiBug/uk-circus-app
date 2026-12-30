@@ -11,7 +11,7 @@ const WorkshopBoard: FC = () => {
         <h1 id="event-calendar-title" className="text-4xl font-black tracking-[-0.055em] text-[#14213d] dark:text-[#f5f5f5] sm:text-5xl">
           {"Workshops"}
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#4f5d75] dark:text-[#bdbdbd] sm:text-lg">{"subtitle"}</p>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#4f5d75] dark:text-[#bdbdbd] sm:text-lg">Browse sessions by day, time and space.</p>
       </header>
 
       <DatePicker />

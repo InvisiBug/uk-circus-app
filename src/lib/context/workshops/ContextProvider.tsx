@@ -1,11 +1,9 @@
 import { useState, type FC, type PropsWithChildren } from "react";
 import type { Workshop } from "@/lib/types";
+import { eventOptions } from "@/data/events";
+import { useAppContext } from "../app/useContext";
 import { WorkshopContext } from "./useContext";
 import WorkshopDetailsModal from "@/lib/components/calendar/workshopDetailsModal";
-
-// import { eventWorkshops } from "@/data/workshops";
-import { eventWorkshops } from "@/data/bjc";
-// import { eventWorkshops } from "@/data/slackfest";
 
 const roomOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 const toMinutes = (time: string) => {
@@ -17,8 +15,10 @@ const fromMinutes = (minutes: number) => `${String(Math.floor(minutes / 60)).pad
 export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [activeDate, setActiveDate] = useState("");
   const [selectedWorkshop, setSelectedWorkshop] = useState<Workshop | null>(null);
+  const { event } = useAppContext();
+  const selectedEvent = eventOptions.find((option) => option.id === event) ?? eventOptions[0];
 
-  const allWorkshops: Workshop[] = eventWorkshops.map((event) => ({
+  const allWorkshops: Workshop[] = selectedEvent.workshops.map((event) => ({
     id: `${event.date}-${event.startTime}-${event.location}-${event.name}`,
     date: event.date,
     start: event.startTime,
