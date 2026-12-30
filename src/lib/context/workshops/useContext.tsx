@@ -16,6 +16,16 @@ export const useWorkshopContext = () => {
 interface WorkshopContextValue {
   activeDate: string;
   setActiveDate: Dispatch<SetStateAction<string>>;
-  workshops: Workshop[];
+  allWorkshops: Workshop[];
   initialDate: string;
+  rooms: string[];
+  dates: string[];
+  timeSlots: timeslot[];
+  selectedDate: string;
+  dailyWorkshops: Workshop[];
 }
+
+type timeslot = {
+  start: string;
+  end: string;
+};

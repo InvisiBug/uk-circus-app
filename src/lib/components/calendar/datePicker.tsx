@@ -1,20 +1,15 @@
-import { useMemo, type FC } from "react";
+import { type FC } from "react";
 import { formatDayNumber, formatWeekday, formatDate } from "@/lib/helpers";
 import { useWorkshopContext } from "@/lib/context";
 
 const DatePicker: FC = () => {
-  const { activeDate, setActiveDate, workshops, initialDate } = useWorkshopContext();
-
-  const dates = useMemo(() => [...new Set(workshops.map((event) => event.date))].sort(), [workshops]);
-
-  const selectedDate = dates.includes(activeDate) ? activeDate : dates.includes(initialDate ?? "") ? initialDate! : (dates[0] ?? "");
-  const dayEvents = workshops.filter((event) => event.date === selectedDate).sort((a, b) => a.start.localeCompare(b.start));
+  const { setActiveDate, allWorkshops, dates, selectedDate, dailyWorkshops } = useWorkshopContext();
 
   return (
     <>
-      <nav aria-label="Choose a festival day" className="theme-surface theme-border mx-auto mb-8 flex w-full max-w-4xl flex-nowrap gap-1 rounded-2xl border p-1.5 shadow-sm sm:gap-3 sm:p-2">
+      <nav aria-label="Choose a festival day" className="mx-auto mb-8 flex w-full max-w-4xl flex-nowrap gap-1 rounded-2xl border border-[#d8deeb] bg-white p-1.5 shadow-sm dark:border-[#353535] dark:bg-[#1a1a1a] sm:gap-3 sm:p-2">
         {dates.map((date) => {
-          const count = workshops.filter((event) => event.date === date).length;
+          const count = allWorkshops.filter((event) => event.date === date).length;
           const isActive = date === selectedDate;
 
           return (
@@ -23,11 +18,15 @@ const DatePicker: FC = () => {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveDate(date)}
-              className={`min-w-0 flex-1 basis-0 rounded-xl px-1.5 py-2 text-center transition sm:px-4 sm:py-3 ${isActive ? "theme-active-day shadow-md" : "theme-text theme-hover-soft"}`}
+              className={`min-w-0 flex-1 basis-0 rounded-xl px-1.5 py-2 text-center transition sm:px-4 sm:py-3 ${isActive ? "bg-[#d96800] text-white shadow-md dark:bg-[#ff9d2f] dark:text-[#17120d]" : "text-[#14213d] hover:bg-[#eef2ff] dark:text-[#f5f5f5] dark:hover:bg-[#242424]"}`}
             >
-              <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.14em] ${isActive ? "theme-active-day-label" : "theme-accent-text"}`}>{formatWeekday(date)}</span>
-              <span className="mt-1 block text-lg font-extrabold sm:text-xl">{formatDayNumber(date)}</span>
-              <span className={`mt-1 block text-[0.65rem] sm:text-xs ${isActive ? "opacity-80" : "theme-muted"}`}>
+              {/* <span className="mt-1 block text-lg font-extrabold sm:text-xl">{formatDayNumber(date)}</span> */}
+              {/* <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.14em] ${isActive ? "" : "text-[#d96800] dark:text-[#ff9d2f]"}`}>{formatWeekday(date)}</span> */}
+
+              <span className={`block text-[0.65rem] font-bold uppercase tracking-[0.06em] sm:text-xs sm:tracking-[0.14em] ${isActive ? "" : "text-[#d96800] dark:text-[#ff9d2f]"}`}>{formatDayNumber(date)}</span>
+              <span className={"mt-1 block text-lg font-extrabold sm:text-xl"}>{formatWeekday(date)}</span>
+
+              <span className={`mt-1 block text-[0.65rem] sm:text-xs ${isActive ? "opacity-80" : "text-[#4f5d75] dark:text-[#bdbdbd]"}`}>
                 {count} {count === 1 ? "workshop" : "workshops"}
               </span>
             </button>
@@ -37,8 +36,8 @@ const DatePicker: FC = () => {
 
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="theme-text text-2xl font-extrabold tracking-tight">{formatDate(selectedDate)}</h2>
-          <p className="theme-muted mt-1 text-sm">{dayEvents.length} workshops scheduled</p>
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#14213d] dark:text-[#f5f5f5]">{formatDate(selectedDate)}</h2>
+          <p className="mt-1 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">{dailyWorkshops.length} all Workshops scheduled</p>
         </div>
       </div>
     </>

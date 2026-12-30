@@ -23,6 +23,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 });
 
 const weekdayFormatter = new Intl.DateTimeFormat("en-GB", {
-  weekday: "short",
+  weekday: "long",
   timeZone: "UTC",
 });

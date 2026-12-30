@@ -5,6 +5,7 @@ import { AppContext } from "./useContext";
 
 export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [event, setEvent] = useState("Slackfest");
 
-  return <AppContext.Provider value={{ theme, setTheme }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ theme, setTheme, event, setEvent }}>{children}</AppContext.Provider>;
 };

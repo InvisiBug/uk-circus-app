@@ -16,4 +16,6 @@ export const useAppContext = () => {
 interface AppContextValue {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
+  event: string;
+  setEvent: Dispatch<SetStateAction<string>>;
 }

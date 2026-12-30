@@ -74,15 +74,15 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
 
   if (compact) {
     return (
-      <article className={`theme-workshop ${backgroundClass} theme-border flex h-full min-h-12 flex-col items-start gap-1 rounded-md border p-1 transition sm:min-h-20 sm:flex-row sm:items-center sm:gap-3 sm:rounded-lg sm:p-3`}>
+      <article className={`border border-[#d8deeb] ${backgroundClass} flex h-full min-h-12 flex-col items-start gap-1 rounded-md p-1 transition hover:border-[#d96800] dark:border-[#353535] dark:hover:border-[#ff9d2f] sm:min-h-20 sm:flex-row sm:items-center sm:gap-3 sm:rounded-lg sm:p-3`}>
         <span aria-hidden="true" className="shrink-0 text-lg leading-none sm:text-2xl">
           {icon}
         </span>
         <div className="min-w-0 w-full flex-1">
-          <h3 className="theme-text wrap-break-word text-xs font-extrabold leading-tight sm:text-sm">{workshop.title}</h3>
-          <p className="theme-muted mt-1 wrap-break-word text-[0.65rem] sm:text-xs">{workshop.host}</p>
+          <h3 className="wrap-break-word text-xs font-extrabold leading-tight text-[#14213d] dark:text-[#f5f5f5] sm:text-sm">{workshop.title}</h3>
+          <p className="mt-1 wrap-break-word text-[0.65rem] text-[#4f5d75] dark:text-[#bdbdbd] sm:text-xs">{workshop.host}</p>
         </div>
-        <span style={categoryStyle} className="theme-workshop-chip max-w-full shrink rounded-full border px-1.5 py-0.5 text-[0.6rem] font-bold sm:px-2 sm:py-1 sm:text-[0.65rem]">
+        <span style={categoryStyle} className="max-w-full shrink rounded-full border px-1.5 py-0.5 text-[0.6rem] font-bold sm:px-2 sm:py-1 sm:text-[0.65rem]">
           {workshop.category}
         </span>
       </article>
@@ -91,12 +91,12 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
 
   return (
     <article
-      className={`theme-workshop ${backgroundClass} theme-border group relative flex min-h-48 flex-col overflow-hidden rounded-lg border p-4 shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(0,0,0,0.18)]`}
+      className={`group relative flex min-h-48 flex-col overflow-hidden rounded-lg border border-[#d8deeb] ${backgroundClass} p-4 text-[#14213d] shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition duration-200 hover:-translate-y-1 hover:border-[#d96800] hover:shadow-[0_14px_34px_rgba(0,0,0,0.18)] dark:border-[#353535] dark:text-[#f5f5f5] dark:hover:border-[#ff9d2f]`}
     >
       <div style={{ backgroundColor: categoryColour }} className="absolute inset-x-0 top-0 h-1" />
 
       <div className="mb-3 flex items-start justify-between gap-3">
-        <span style={categoryStyle} className="theme-workshop-chip inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]">
+        <span style={categoryStyle} className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]">
           {workshop.category}
         </span>
         <span aria-hidden="true" className="text-3xl leading-none">
@@ -104,22 +104,22 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
         </span>
       </div>
 
-      <h3 className="theme-text text-lg font-extrabold leading-tight tracking-[-0.03em] sm:text-xl">{workshop.title}</h3>
-      {description && <p className="theme-muted mt-2 text-sm leading-5">{description}</p>}
+      <h3 className="text-lg font-extrabold leading-tight tracking-[-0.03em] sm:text-xl">{workshop.title}</h3>
+      {description && <p className="mt-2 text-sm leading-5 text-[#4f5d75] dark:text-[#bdbdbd]">{description}</p>}
 
       <div className="mt-auto pt-3">
-        <div className="theme-border theme-text flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-4 text-sm font-semibold">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#d8deeb] pt-4 text-sm font-semibold dark:border-[#353535]">
           {workshop.location && (
-            <span className="theme-muted inline-flex items-center gap-2">
-              <span aria-hidden="true" className="theme-accent-text">
+            <span className="inline-flex items-center gap-2 text-[#4f5d75] dark:text-[#bdbdbd]">
+              <span aria-hidden="true" className="text-[#d96800] dark:text-[#ff9d2f]">
                 ⌖
               </span>
               {workshop.location}
             </span>
           )}
         </div>
-        <p className="theme-muted mt-2 text-sm">
-          Led by <span className="theme-text font-bold">{workshop.host}</span>
+        <p className="mt-2 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">
+          Led by <span className="font-bold text-[#14213d] dark:text-[#f5f5f5]">{workshop.host}</span>
         </p>
       </div>
     </article>
