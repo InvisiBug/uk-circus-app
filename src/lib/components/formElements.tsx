@@ -1,7 +1,7 @@
 import { useEffect, useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type LabelHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
-const labelBaseClass = "text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]";
-const controlBaseClass = "mt-2 block w-full rounded-xl border border-[#cbd5e1] bg-white px-3 py-2.5 text-sm font-medium text-[#14213d] outline-none focus:border-[#d96800] focus:ring-2 focus:ring-[#d96800]/20 dark:border-[#454545] dark:bg-[#111] dark:text-[#f5f5f5]";
+const labelBaseClass = "text-sm font-bold text-ink dark:text-ink";
+const controlBaseClass = "mt-2 block w-full rounded-xl border border-control-line bg-surface px-3 py-2.5 text-sm font-medium text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-control-line dark:bg-surface-inset dark:text-ink";
 
 export function FormLabel({ className = "", ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
   return <label {...props} className={`${labelBaseClass} ${className}`.trim()} />;
@@ -20,17 +20,17 @@ export function FormSelect({ className = "", ...props }: SelectHTMLAttributes<HT
 }
 
 export function FormCheckbox({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} type="checkbox" className={`h-4 w-4 accent-[#d96800] ${className}`.trim()} />;
+  return <input {...props} type="checkbox" className={`h-4 w-4 accent-brand ${className}`.trim()} />;
 }
 
 export function FormSection({ className = "", ...props }: HTMLAttributes<HTMLElement>) {
-  return <section {...props} className={`rounded-2xl border border-[#d8deeb] bg-white/85 p-5 sm:p-7 dark:border-[#353535] dark:bg-[#1a1a1a]/85 ${className}`.trim()} />;
+  return <section {...props} className={`rounded-2xl border border-line bg-surface/85 p-5 sm:p-7 dark:border-line dark:bg-surface/85 ${className}`.trim()} />;
 }
 
 export function FormButton({ variant = "secondary", className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" }) {
   const variantClass = variant === "primary"
-    ? "rounded-xl bg-[#d96800] px-5 py-3 text-sm font-extrabold text-white transition hover:bg-[#b45309] disabled:cursor-wait disabled:opacity-60 dark:bg-[#ff9d2f] dark:text-[#17120d] dark:hover:bg-[#ffb45e]"
-    : "rounded-xl border border-[#cbd5e1] px-4 py-2.5 text-sm font-extrabold text-[#14213d] transition hover:bg-[#eef2ff] disabled:opacity-50 dark:border-[#454545] dark:text-[#f5f5f5] dark:hover:bg-[#242424]";
+    ? "rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-inverse transition hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60 dark:bg-brand dark:text-brand-foreground dark:hover:bg-brand-hover"
+    : "rounded-xl border border-control-line px-4 py-2.5 text-sm font-extrabold text-ink transition hover:bg-surface-hover disabled:opacity-50 dark:border-control-line dark:text-ink dark:hover:bg-surface-hover";
   return <button {...props} className={`${variantClass} ${className}`.trim()} />;
 }
 
@@ -62,7 +62,7 @@ export function FormMessage({ kind, children, className = "" }: { kind: "error" 
     <p
       role={isError ? "alert" : "status"}
       aria-hidden={!isError && !isVisible}
-      className={`${isError ? "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" : `rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900 transition-opacity duration-1000 ease-in-out dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300 ${isVisible ? "opacity-100" : "opacity-0"}`} ${className}`.trim()}
+      className={`${isError ? "rounded-xl border border-danger-line bg-danger-surface px-4 py-3 text-sm font-semibold text-danger dark:border-danger-line dark:bg-danger-surface/40 dark:text-danger" : `rounded-xl border border-success-line bg-success-surface px-4 py-3 text-sm font-semibold text-success transition-opacity duration-1000 ease-in-out dark:border-success-line dark:bg-success-surface/40 dark:text-success ${isVisible ? "opacity-100" : "opacity-0"}`} ${className}`.trim()}
     >
       {children}
     </p>

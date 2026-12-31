@@ -8,8 +8,13 @@ const ThemePersister: FC<PropsWithChildren> = ({ children }) => {
   useEffect(() => {
     persistTheme(theme);
 
-    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === "dark" ? "#171717" : "#f8fafc";
+    let themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!themeColor) {
+      themeColor = document.createElement("meta");
+      themeColor.name = "theme-color";
+      document.head.append(themeColor);
+    }
+    themeColor.content = getComputedStyle(document.documentElement).getPropertyValue("--browser-theme-color").trim();
   }, [theme]);
 
   return <>{children}</>;

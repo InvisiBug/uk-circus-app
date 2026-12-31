@@ -68,14 +68,14 @@ const AdminMessagesPage = () => {
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="admin-messages-title">
       <header className="mb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">Admin messaging</p>
-        <h1 id="admin-messages-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">Messages</h1>
-        <p className="mt-3 leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">Save a message for the currently selected event. Push delivery can be connected later.</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Admin messaging</p>
+        <h1 id="admin-messages-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">Messages</h1>
+        <p className="mt-3 leading-7 text-body dark:text-body">Save a message for the currently selected event. Push delivery can be connected later.</p>
       </header>
 
       <FormSection>
-        <p className="mb-5 text-sm text-[#64748b] dark:text-[#a3a3a3]">
-          Current event: <strong className="text-[#14213d] dark:text-[#f5f5f5]">{event.name || "No event selected"}</strong>
+        <p className="mb-5 text-sm text-subtle dark:text-subtle">
+          Current event: <strong className="text-ink dark:text-ink">{event.name || "No event selected"}</strong>
         </p>
 
         <form onSubmit={sendMessage} className="space-y-5">
@@ -101,23 +101,23 @@ const AdminMessagesPage = () => {
       </FormSection>
 
       <section className="mt-8" aria-labelledby="sent-messages-title">
-        <h2 id="sent-messages-title" className="mb-4 text-2xl font-black text-[#14213d] dark:text-[#f5f5f5]">Sent messages</h2>
+        <h2 id="sent-messages-title" className="mb-4 text-2xl font-black text-ink dark:text-ink">Sent messages</h2>
         {isLoadingMessages ? (
-          <p className="text-sm text-[#64748b] dark:text-[#a3a3a3]">Loading messages…</p>
+          <p className="text-sm text-subtle dark:text-subtle">Loading messages…</p>
         ) : messagesError ? (
           <FormMessage kind="error">{messagesError}</FormMessage>
         ) : messages.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-[#d8deeb] p-6 text-sm text-[#64748b] dark:border-[#353535] dark:text-[#a3a3a3]">No messages have been sent to this event yet.</p>
+          <p className="rounded-2xl border border-dashed border-line p-6 text-sm text-subtle dark:border-line dark:text-subtle">No messages have been sent to this event yet.</p>
         ) : (
           <ul className="space-y-4">
             {messages.map((sentMessage) => {
               const pushNoticeVersion = pushNoticeVersions[sentMessage.id];
 
               return (
-                <li key={sentMessage.id} className="rounded-2xl border border-[#d8deeb] bg-white/85 p-5 dark:border-[#353535] dark:bg-[#1a1a1a]/85">
-                  <p className="whitespace-pre-wrap wrap-break-word text-[#14213d] dark:text-[#f5f5f5]">{sentMessage.message}</p>
+                <li key={sentMessage.id} className="rounded-2xl border border-line bg-surface/85 p-5 dark:border-line dark:bg-surface/85">
+                  <p className="whitespace-pre-wrap wrap-break-word text-ink dark:text-ink">{sentMessage.message}</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <time className="text-xs text-[#64748b] dark:text-[#a3a3a3]" dateTime={sentMessage.createdAt}>
+                    <time className="text-xs text-subtle dark:text-subtle" dateTime={sentMessage.createdAt}>
                       {new Date(sentMessage.createdAt).toLocaleString()}
                     </time>
                     <FormButton

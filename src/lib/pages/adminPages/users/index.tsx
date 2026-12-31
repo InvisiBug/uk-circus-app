@@ -76,28 +76,28 @@ const AdminUsersPage = () => {
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="users-admin-title">
       <header className="mb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">User management</p>
-        <h1 id="users-admin-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">User admin</h1>
-        <p className="mt-3 max-w-2xl leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">View registered users and change their admin access.</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">User management</p>
+        <h1 id="users-admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">User admin</h1>
+        <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">View registered users and change their admin access.</p>
       </header>
 
       {error && <FormMessage kind="error" className="mb-5">{error}</FormMessage>}
       {notice && <FormMessage kind="notice" className="mb-5">{notice}</FormMessage>}
 
       <FormSection aria-labelledby="users-list-title">
-        <h2 id="users-list-title" className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">Users</h2>
-        {isLoading && <p className="mt-4 text-sm text-[#64748b] dark:text-[#a3a3a3]">Loading users…</p>}
-        {!isLoading && users.length === 0 && !error && <p className="mt-4 text-sm text-[#64748b] dark:text-[#a3a3a3]">No users have been created yet.</p>}
+        <h2 id="users-list-title" className="text-xl font-extrabold text-ink dark:text-ink">Users</h2>
+        {isLoading && <p className="mt-4 text-sm text-subtle dark:text-subtle">Loading users…</p>}
+        {!isLoading && users.length === 0 && !error && <p className="mt-4 text-sm text-subtle dark:text-subtle">No users have been created yet.</p>}
 
         <ul className="mt-4 space-y-3">
           {users.map((user) => (
             <li
               key={user.id}
-              className={`flex flex-col gap-4 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${user.isAdmin ? "border-[#d96800] bg-[#fff0df]/70 dark:border-[#ff9d2f] dark:bg-[#2a211a]/70" : "border-[#d8deeb] dark:border-[#353535]"}`}
+              className={`flex flex-col gap-4 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${user.isAdmin ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line dark:border-line"}`}
             >
               <div className="min-w-0">
-                <p className="break-words font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{user.username}</p>
-                <p className="mt-1 text-sm text-[#64748b] dark:text-[#a3a3a3]">{user.favoriteWorkshopIds.length} favourite {user.favoriteWorkshopIds.length === 1 ? "workshop" : "workshops"}</p>
+                <p className="wrap-break-word font-extrabold text-ink dark:text-ink">{user.username}</p>
+                <p className="mt-1 text-sm text-subtle dark:text-subtle">{user.favoriteWorkshopIds.length} favourite {user.favoriteWorkshopIds.length === 1 ? "workshop" : "workshops"}</p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -113,7 +113,7 @@ const AdminUsersPage = () => {
                     <option value="true">Admin</option>
                   </FormSelect>
                 </FormLabel>
-                <FormButton type="button" disabled={deletingUserId === user.id || updatingUserId === user.id} onClick={() => void deleteUser(user)} className="text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40">
+                <FormButton type="button" disabled={deletingUserId === user.id || updatingUserId === user.id} onClick={() => void deleteUser(user)} className="text-danger hover:bg-danger-surface dark:text-danger dark:hover:bg-danger-surface/40">
                   {deletingUserId === user.id ? "Deleting…" : "Delete user"}
                 </FormButton>
               </div>

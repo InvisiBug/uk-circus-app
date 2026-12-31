@@ -46,7 +46,7 @@ const WorkshopGrid: FC = () => {
   }, []);
 
   if (todaysWorkshops.length === 0) {
-    return <p className="rounded-2xl border border-dashed border-[#d8deeb] bg-white px-6 py-12 text-center text-[#4f5d75] dark:border-[#353535] dark:bg-[#1a1a1a] dark:text-[#bdbdbd]">No workshops are scheduled for this day yet.</p>;
+    return <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center text-body dark:border-line dark:bg-surface dark:text-body">No workshops are scheduled for this day yet.</p>;
   }
 
   return (
@@ -62,7 +62,7 @@ const WorkshopGrid: FC = () => {
           <tr>
             <th
               scope="col"
-              className="sticky left-0 top-0 z-30 w-10 min-w-10 max-w-10 border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-0 py-0.5 text-center text-[0.65rem] font-extrabold uppercase text-[#14213d] sm:w-12 sm:min-w-12 sm:max-w-12 sm:py-1 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]"
+              className="sticky left-0 top-0 z-30 w-10 min-w-10 max-w-10 border-b border-r border-ink/10 bg-surface-hover px-0 py-0.5 text-center text-[0.65rem] font-extrabold uppercase text-ink sm:w-12 sm:min-w-12 sm:max-w-12 sm:py-1 dark:border-inverse/10 dark:bg-surface-hover dark:text-ink"
             >
               Time
             </th>
@@ -70,7 +70,7 @@ const WorkshopGrid: FC = () => {
               <th
                 key={room}
                 scope="col"
-                className="sticky top-0 z-20 border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-0.5 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-1 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]"
+                className="sticky top-0 z-20 border-b border-r border-ink/10 bg-surface-hover px-2 py-0.5 text-center text-sm font-extrabold leading-tight tracking-wide text-ink sm:px-3 sm:py-1 dark:border-inverse/10 dark:bg-surface-hover dark:text-ink"
               >
                 {room}
               </th>
@@ -82,10 +82,10 @@ const WorkshopGrid: FC = () => {
             <tr key={`${start}-${end}`}>
               <th
                 scope="row"
-                className="sticky left-0 z-10 w-10 min-w-10 max-w-10 border-b border-r border-[#14213d]/10 bg-white px-0 py-2 text-center text-[0.65rem] font-bold tabular-nums text-[#14213d] sm:w-12 sm:min-w-12 sm:max-w-12 sm:py-3 dark:border-white/10 dark:bg-[#1a1a1a] dark:text-[#f5f5f5]"
+                className="sticky left-0 z-10 w-10 min-w-10 max-w-10 border-b border-r border-ink/10 bg-surface px-0 py-2 text-center text-[0.65rem] font-bold tabular-nums text-ink sm:w-12 sm:min-w-12 sm:max-w-12 sm:py-3 dark:border-inverse/10 dark:bg-surface dark:text-ink"
               >
                 <time dateTime={start}>{start}</time>
-                <span aria-hidden="true" className="block text-[#4f5d75] dark:text-[#bdbdbd]">
+                <span aria-hidden="true" className="block text-body dark:text-body">
                   -
                 </span>
                 <time dateTime={end}>{end}</time>
@@ -102,7 +102,7 @@ const WorkshopGrid: FC = () => {
                 const rowSpan = workshop ? Math.max(1, Math.ceil((toMinutes(workshop.endTime) - slotStart) / 60)) : 1;
 
                 return (
-                  <td key={`${start}-${end}-${room}`} rowSpan={rowSpan} className="h-20 min-w-26 border-b border-r border-[#14213d]/10 p-1 dark:border-white/10 sm:h-24 sm:min-w-44 sm:p-2">
+                  <td key={`${start}-${end}-${room}`} rowSpan={rowSpan} className="h-20 min-w-26 border-b border-r border-ink/10 p-1 dark:border-inverse/10 sm:h-24 sm:min-w-44 sm:p-2">
                     {workshop ? <EventCard workshop={workshop} compact={isMobile} /> : <div aria-hidden="true" className="h-full min-h-16 rounded-xl sm:min-h-20" />}
                   </td>
                 );

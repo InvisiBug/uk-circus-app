@@ -22,7 +22,7 @@ function App() {
         <BrowserRouter>
           <ScrollToTop />
 
-          <main className="min-h-dvh bg-linear-to-br from-orange-50 via-slate-50 to-teal-50 font-['Plus_Jakarta_Sans','Avenir_Next',ui-sans-serif,system-ui,sans-serif] text-[#14213d] dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900 dark:text-[#f5f5f5]">
+          <main className="min-h-dvh bg-linear-to-br from-page-start via-page-middle to-page-end font-['Plus_Jakarta_Sans','Avenir_Next',ui-sans-serif,system-ui,sans-serif] text-ink dark:from-page-start dark:via-page-middle dark:to-page-end dark:text-ink">
             <NavigationBar />
             <div className="mx-auto w-full">
               <div className="flex justify-start px-4 pt-4 sm:px-8 lg:px-12">

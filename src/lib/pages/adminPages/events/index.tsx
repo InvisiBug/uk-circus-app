@@ -17,14 +17,14 @@ const EventPage = () => {
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="admin-title">
       {/* //* Heading */}
       <header className="mb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">Event management</p>
-        <h1 id="admin-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Event management</p>
+        <h1 id="admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
           Admin
         </h1>
-        <p className="mt-3 max-w-2xl leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">Add an event or select an existing event to update it. Changes are sent to the events API.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">Add an event or select an existing event to update it. Changes are sent to the events API.</p>
       </header>
       <div className="mb-6 max-w-xl">
-        <label htmlFor="event-choice" className="mb-2 block text-sm font-extrabold text-[#14213d] dark:text-[#f5f5f5]">
+        <label htmlFor="event-choice" className="mb-2 block text-sm font-extrabold text-ink dark:text-ink">
           Event to edit
         </label>
 
@@ -33,7 +33,7 @@ const EventPage = () => {
           value={selected_Id}
           disabled={isLoadingEvents}
           onChange={(changeEvent) => chooseEvent(changeEvent.target.value, events, setSelected_Id, setForm, setError, setNotice)}
-          className="w-full rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-semibold text-[#14213d] outline-none focus:border-[#d96800] focus:ring-2 focus:ring-[#d96800]/20 disabled:opacity-60 dark:border-[#454545] dark:bg-[#1a1a1a] dark:text-[#f5f5f5]"
+          className="w-full rounded-xl border border-control-line bg-surface px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60 dark:border-control-line dark:bg-surface dark:text-ink"
         >
           <option value="">＋ Add a new event</option>
 
@@ -44,35 +44,35 @@ const EventPage = () => {
           ))}
         </FormSelect>
 
-        {isLoadingEvents && <p className="mt-2 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">Loading events…</p>}
+        {isLoadingEvents && <p className="mt-2 text-sm text-body dark:text-body">Loading events…</p>}
       </div>
 
       {/* //* Event details form */}
       <form onSubmit={(submitEvent) => submit(submitEvent, form, setIsSaving, setError, setNotice, setForm, setSelected_Id, setEvents)} className="space-y-6">
         <FormSection aria-labelledby="event-details-title">
-          <h2 id="event-details-title" className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">
+          <h2 id="event-details-title" className="text-xl font-extrabold text-ink dark:text-ink">
             Event details
           </h2>
 
-          {form._id && <p className="mt-2 break-all text-xs text-[#64748b] dark:text-[#a3a3a3]">Mongo _ID: {form._id}</p>}
+          {form._id && <p className="mt-2 break-all text-xs text-subtle dark:text-subtle">Mongo _ID: {form._id}</p>}
 
           <div className="mt-5 gr_id gap-5 sm:gr_id-cols-2">
-            <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
-              Event name <span className="text-red-600">*</span>
+            <label className="text-sm font-bold text-ink dark:text-ink">
+              Event name <span className="text-danger">*</span>
               <FormInput required value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} />
             </label>
 
-            <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+            <label className="text-sm font-bold text-ink dark:text-ink">
               Starts
               <FormInput type="date" value={dateToInputValue(form.dates.start)} onChange={(event) => setForm((current) => ({ ...current, dates: { ...current.dates, start: dateFromInput(event.target.value) } }))} />
             </label>
 
-            <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+            <label className="text-sm font-bold text-ink dark:text-ink">
               Finishes
               <FormInput type="date" value={dateToInputValue(form.dates.finish)} onChange={(event) => setForm((current) => ({ ...current, dates: { ...current.dates, finish: dateFromInput(event.target.value) } }))} />
             </label>
 
-            <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5] sm:col-span-2">
+            <label className="text-sm font-bold text-ink dark:text-ink sm:col-span-2">
               Description
               <FormTextarea rows={4} value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} />
             </label>
@@ -83,11 +83,11 @@ const EventPage = () => {
         <FormSection aria-labelledby="vendors-title">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 id="vendors-title" className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">
+              <h2 id="vendors-title" className="text-xl font-extrabold text-ink dark:text-ink">
                 Vendors
               </h2>
 
-              <p className="mt-1 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">Optional event vendors and their offerings.</p>
+              <p className="mt-1 text-sm text-body dark:text-body">Optional event vendors and their offerings.</p>
             </div>
 
             <FormButton type="button" onClick={() => setForm((current) => ({ ...current, vendors: [...(current.vendors ?? []), { name: "", availableOnSite: true, offerings: [] }] }))}>
@@ -97,25 +97,25 @@ const EventPage = () => {
 
           <div className="mt-5 space-y-4">
             {(form.vendors ?? []).map((vendor, index) => (
-              <fieldset key={`${"vendor"}-${index}`} className="rounded-xl border border-[#d8deeb] p-4 dark:border-[#353535]">
-                <legend className="px-2 text-sm font-extrabold text-[#14213d] dark:text-[#f5f5f5]">Vendor {index + 1}</legend>
+              <fieldset key={`${"vendor"}-${index}`} className="rounded-xl border border-line p-4 dark:border-line">
+                <legend className="px-2 text-sm font-extrabold text-ink dark:text-ink">Vendor {index + 1}</legend>
                 <div className="gr_id gap-4 sm:gr_id-cols-2">
-                  <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+                  <label className="text-sm font-bold text-ink dark:text-ink">
                     Name
                     <FormInput value={vendor.name} onChange={(event) => updateVendor(index, { name: event.target.value }, setForm)} />
                   </label>
 
-                  <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+                  <label className="text-sm font-bold text-ink dark:text-ink">
                     Vendor _ID (optional)
                     <FormInput value={""} onChange={(event) => updateVendor(index, { id: undefined }, setForm)} />
                   </label>
 
-                  <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+                  <label className="text-sm font-bold text-ink dark:text-ink">
                     Vendor number (optional)
                     <FormInput type="number" min="0" value={vendor.number ?? ""} onChange={(event) => updateVendor(index, { number: event.target.value === "" ? undefined : Number(event.target.value) }, setForm)} />
                   </label>
 
-                  <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]">
+                  <label className="text-sm font-bold text-ink dark:text-ink">
                     Offerings (comma-separated)
                     <FormInput
                       value={(vendor.offerings ?? []).join(", ")}
@@ -134,12 +134,12 @@ const EventPage = () => {
                     />
                   </label>
 
-                  <label className="text-sm font-bold text-[#14213d] dark:text-[#f5f5f5] sm:col-span-2">
+                  <label className="text-sm font-bold text-ink dark:text-ink sm:col-span-2">
                     Description
                     <FormTextarea rows={2} value={vendor.description ?? ""} onChange={(event) => updateVendor(index, { description: event.target.value || undefined }, setForm)} />
                   </label>
 
-                  <label className="flex items-center gap-3 text-sm font-bold text-[#14213d] dark:text-[#f5f5f5] sm:col-span-2">
+                  <label className="flex items-center gap-3 text-sm font-bold text-ink dark:text-ink sm:col-span-2">
                     <FormCheckbox checked={vendor.availableOnSite} onChange={(event) => updateVendor(index, { availableOnSite: event.target.checked }, setForm)} />
                     Available on site
                   </label>
@@ -148,14 +148,14 @@ const EventPage = () => {
                 <button
                   type="button"
                   onClick={() => setForm((current) => ({ ...current, vendors: (current.vendors ?? []).filter((_, vendorIndex) => vendorIndex !== index) }))}
-                  className="mt-4 text-sm font-bold text-red-700 underline decoration-red-300 underline-offset-4 hover:text-red-900 dark:text-red-400"
+                  className="mt-4 text-sm font-bold text-danger underline decoration-danger-decoration underline-offset-4 hover:text-danger dark:text-danger"
                 >
                   Remove vendor
                 </button>
               </fieldset>
             ))}
 
-            {(form.vendors ?? []).length === 0 && <p className="rounded-xl bg-[#f8fafc] p-4 text-sm text-[#64748b] dark:bg-[#242424] dark:text-[#bdbdbd]">No vendors added.</p>}
+            {(form.vendors ?? []).length === 0 && <p className="rounded-xl bg-surface-muted p-4 text-sm text-subtle dark:bg-surface-hover dark:text-body">No vendors added.</p>}
           </div>
         </FormSection>
 
@@ -178,7 +178,7 @@ const EventPage = () => {
               type="button"
               onClick={() => deleteEvent(form, setIsSaving, setError, setNotice, setForm, setSelected_Id, setEvents)}
               disabled={isSaving || isLoadingEvents}
-              className="rounded-xl border border-red-300 px-4 py-2.5 text-sm font-extrabold text-red-700 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
+              className="rounded-xl border border-danger-line px-4 py-2.5 text-sm font-extrabold text-danger transition hover:bg-danger-surface disabled:cursor-wait disabled:opacity-50 dark:border-danger-line dark:text-danger dark:hover:bg-danger-surface/40"
             >
               {isSaving ? "Deleting…" : "Delete event"}
             </button>

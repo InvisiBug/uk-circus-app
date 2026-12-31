@@ -3,6 +3,11 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
+import { readFileSync } from "node:fs";
+
+const colorTokens = readFileSync(path.resolve(__dirname, "src/colors.css"), "utf8");
+const lightThemeColor = colorTokens.match(/--browser-theme-color:\s*([^;]+);/)?.[1]?.trim();
+if (!lightThemeColor) throw new Error("Missing --browser-theme-color in src/colors.css");
 
 //* 🌀:1 Images and markdown can now sudo use this too
 // https://vite.dev/config/
@@ -18,8 +23,8 @@ export default defineConfig({
         description: "Personal projects and experiences by Kavanet.",
         start_url: "/",
         display: "standalone",
-        theme_color: "#ffffff",
-        background_color: "#ffffff",
+        theme_color: lightThemeColor,
+        background_color: lightThemeColor,
         icons: [
           {
             src: "/android-chrome-192x192.png",

@@ -23,13 +23,13 @@ const AdminWorkshopsPage = () => {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="workshop-admin-title">
       <header className="mb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">Workshop management</p>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Workshop management</p>
 
-        <h1 id="workshop-admin-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">
+        <h1 id="workshop-admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
           Workshop admin
         </h1>
 
-        <p className="mt-3 max-w-2xl leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">Select an event to add a workshop or update one of its existing entries.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">Select an event to add a workshop or update one of its existing entries.</p>
       </header>
 
       <div className="mb-6 flex flex-wrap items-end gap-3">
@@ -61,20 +61,20 @@ const AdminWorkshopsPage = () => {
       </div>
 
       {selectedEvent && (
-        <p className="mb-5 text-sm text-[#64748b] dark:text-[#a3a3a3]">
+        <p className="mb-5 text-sm text-subtle dark:text-subtle">
           Editing entries for <strong>{selectedEvent.name}</strong>.
         </p>
       )}
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
         <FormSection className="order-2 p-5 lg:order-1" aria-labelledby="workshop-list-title">
-          <h2 id="workshop-list-title" className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">
+          <h2 id="workshop-list-title" className="text-xl font-extrabold text-ink dark:text-ink">
             Workshop entries
           </h2>
 
-          {isLoadingWorkshops && <p className="mt-4 text-sm text-[#64748b] dark:text-[#a3a3a3]">Loading workshops…</p>}
+          {isLoadingWorkshops && <p className="mt-4 text-sm text-subtle dark:text-subtle">Loading workshops…</p>}
 
-          {!isLoadingWorkshops && workshops.length === 0 && <p className="mt-4 text-sm text-[#64748b] dark:text-[#a3a3a3]">No workshops for this event yet.</p>}
+          {!isLoadingWorkshops && workshops.length === 0 && <p className="mt-4 text-sm text-subtle dark:text-subtle">No workshops for this event yet.</p>}
 
           <ul className="mt-4 space-y-2">
             {workshops.map((workshop) => (
@@ -86,30 +86,30 @@ const AdminWorkshopsPage = () => {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   aria-pressed={editingId === workshop.id}
-                  className={`w-full rounded-xl border px-3 py-3 text-left transition ${editingId === workshop.id ? "border-[#d96800] bg-[#fff0df]/70 dark:border-[#ff9d2f] dark:bg-[#2a211a]/70" : "border-[#d8deeb] hover:bg-[#f8fafc] dark:border-[#353535] dark:hover:bg-[#242424]"}`}
+                  className={`w-full rounded-xl border px-3 py-3 text-left transition ${editingId === workshop.id ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line hover:bg-surface-muted dark:border-line dark:hover:bg-surface-hover"}`}
                 >
-                  <span className="block font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{workshop.name}</span>
+                  <span className="block font-extrabold text-ink dark:text-ink">{workshop.name}</span>
 
-                  <span className="mt-1 block text-xs text-[#64748b] dark:text-[#a3a3a3]">
+                  <span className="mt-1 block text-xs text-subtle dark:text-subtle">
                     {formatDate(new Date(workshop.date))} · {toTimeInput(workshop.startTime)}–{toTimeInput(workshop.endTime)}
                   </span>
 
-                  {workshop.cancelled && <span className="mt-1 inline-block text-xs font-bold text-red-700 dark:text-red-400">Cancelled</span>}
+                  {workshop.cancelled && <span className="mt-1 inline-block text-xs font-bold text-danger dark:text-danger">Cancelled</span>}
                 </button>
               </li>
             ))}
           </ul>
         </FormSection>
 
-        <form onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="order-1 space-y-5 rounded-2xl border border-[#d8deeb] bg-white/85 p-5 sm:p-7 lg:order-2 dark:border-[#353535] dark:bg-[#1a1a1a]/85">
+        <form onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="order-1 space-y-5 rounded-2xl border border-line bg-surface/85 p-5 sm:p-7 lg:order-2 dark:border-line dark:bg-surface/85">
           <div>
-            <h2 className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{editingId ? "Update workshop" : "Add workshop"}</h2>
-            {editingId && <p className="mt-1 break-all text-xs text-[#64748b] dark:text-[#a3a3a3]">Workshop ID: {editingId}</p>}
+            <h2 className="text-xl font-extrabold text-ink dark:text-ink">{editingId ? "Update workshop" : "Add workshop"}</h2>
+            {editingId && <p className="mt-1 break-all text-xs text-subtle dark:text-subtle">Workshop ID: {editingId}</p>}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <FormLabel>
-              Workshop name <span className="text-red-600">*</span>
+              Workshop name <span className="text-danger">*</span>
               <FormInput required value={form.name} onChange={change("name", setForm)} />
             </FormLabel>
 
@@ -129,12 +129,12 @@ const AdminWorkshopsPage = () => {
             </FormLabel>
 
             <FormLabel>
-              Date <span className="text-red-600">*</span>
+              Date <span className="text-danger">*</span>
               <FormInput required type="date" value={form.date} onChange={change("date", setForm)} />
             </FormLabel>
 
             <FormLabel>
-              Level <span className="text-red-600">*</span>
+              Level <span className="text-danger">*</span>
               <FormSelect required value={form.level} onChange={change("level", setForm)}>
                 <option value="">Select a level</option>
                 <option value="beginner">Beginner</option>
@@ -144,12 +144,12 @@ const AdminWorkshopsPage = () => {
             </FormLabel>
 
             <FormLabel>
-              Starts <span className="text-red-600">*</span>
+              Starts <span className="text-danger">*</span>
               <FormInput required type="time" value={form.startTime} onChange={change("startTime", setForm)} />
             </FormLabel>
 
             <FormLabel>
-              Ends <span className="text-red-600">*</span>
+              Ends <span className="text-danger">*</span>
               <FormInput required type="time" value={form.endTime} onChange={change("endTime", setForm)} />
             </FormLabel>
 
@@ -163,7 +163,7 @@ const AdminWorkshopsPage = () => {
               <FormTextarea rows={4} value={form.description} onChange={change("description", setForm)} />
             </FormLabel>
 
-            <label className="flex items-center gap-3 text-sm font-bold text-[#14213d] dark:text-[#f5f5f5] sm:col-span-2">
+            <label className="flex items-center gap-3 text-sm font-bold text-ink dark:text-ink sm:col-span-2">
               <FormCheckbox checked={form.cancelled} onChange={(event) => setForm((current) => ({ ...current, cancelled: event.target.checked }))} />
               Cancelled
             </label>
@@ -191,7 +191,7 @@ const AdminWorkshopsPage = () => {
                 type="button"
                 onClick={() => deleteWorkshop({ ...workshopActionState, selectedEvent })}
                 disabled={isSaving || isLoadingWorkshops}
-                className="rounded-xl border border-red-300 px-4 py-2.5 text-sm font-extrabold text-red-700 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
+                className="rounded-xl border border-danger-line px-4 py-2.5 text-sm font-extrabold text-danger transition hover:bg-danger-surface disabled:cursor-wait disabled:opacity-50 dark:border-danger-line dark:text-danger dark:hover:bg-danger-surface/40"
               >
                 {isSaving ? "Deleting…" : "Delete workshop"}
               </button>

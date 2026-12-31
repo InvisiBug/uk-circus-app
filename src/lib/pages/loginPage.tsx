@@ -55,13 +55,13 @@ const LoginPage = () => {
     return (
       <section className="mx-auto max-w-xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="login-title">
         <header className="mb-8">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">Welcome</p>
-          <h1 id="login-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Welcome</p>
+          <h1 id="login-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
             Account
           </h1>
         </header>
         <FormSection>
-          <p className="font-bold text-[#14213d] dark:text-[#f5f5f5]">
+          <p className="font-bold text-ink dark:text-ink">
             You are logged in as <strong>{username}</strong>.
           </p>
           <FormButton type="button" variant="primary" className="mx-auto mt-5 block" onClick={logout}>
@@ -75,12 +75,12 @@ const LoginPage = () => {
   return (
     <section className="mx-auto max-w-xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="login-title">
       <header className="mb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#d96800] dark:text-[#ff9d2f]">Welcome</p>
-        <h1 id="login-title" className="mt-2 text-4xl font-black tracking-tight text-[#14213d] dark:text-[#f5f5f5]">
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Welcome</p>
+        <h1 id="login-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
           Log in
         </h1>
-        <p className="mt-3 leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">Choose a username to create your account.</p>
-        <p className="mt-3 leading-7 text-[#4f5d75] dark:text-[#bdbdbd]">As this is a simple app we use usernames instead of full logins. Please create a unique username.</p>
+        <p className="mt-3 leading-7 text-body dark:text-body">Choose a username to create your account.</p>
+        <p className="mt-3 leading-7 text-body dark:text-body">As this is a simple app we use usernames instead of full logins. Please create a unique username.</p>
       </header>
 
       <FormSection>
