@@ -1,13 +1,18 @@
 import { useEffect, useState, type FC, type PropsWithChildren } from "react";
 import { deleteCookie, getCookie, getInitialTheme, setCookie, generateEventDays } from "@/lib/helpers";
 import type { Event, Theme } from "@/lib/types";
-import { eventsApi } from "@/lib/api";
-import { AppContext } from "./useContext";
+import { eventsApi, usersApi } from "@/lib/api";
+import { AppContext, USERNAME_COOKIE_NAME } from "./useContext";
 
 const SELECTED_EVENT_COOKIE = "uk-circus-selected-event";
 
 export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+
+  const [username, setUsername] = useState<string | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+
   const [event, setSelectedEvent] = useState<Event>(() => ({ name: "", description: "", dates: { start: null, finish: null }, vendors: [] }));
   const [events, setEvents] = useState<Event[]>([]);
   const [isLoadingEvents, setIsLoadingEvents] = useState(true);
@@ -42,6 +47,28 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    let isMounted = true;
+    const savedUsername = getCookie(USERNAME_COOKIE_NAME);
+    if (!savedUsername) return;
+
+    usersApi
+      .getUserByUsername(savedUsername)
+      .then((user) => {
+        if (!isMounted) return;
+        setUsername(user.username);
+        setIsAdmin(user.isAdmin);
+        setIsLoggedIn(true);
+      })
+      .catch(() => {
+        if (isMounted) deleteCookie(USERNAME_COOKIE_NAME);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
     setEventDays(generateEventDays(event.dates.start, event.dates.finish));
   }, [event.dates.finish, event.dates.start]);
 
@@ -68,7 +95,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
     }
   };
 
-  return <AppContext.Provider value={{ theme, setTheme, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ theme, setTheme, username, setUsername, isLoggedIn, setIsLoggedIn, isAdmin, setIsAdmin, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
 };
 
 function parseEvent(event: Event): Event {

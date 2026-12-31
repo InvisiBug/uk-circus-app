@@ -1,5 +1,19 @@
 export type Theme = "light" | "dark";
 
+export type User = {
+  id: string;
+  username: string;
+  isAdmin: boolean;
+  favoriteWorkshopIds: string[];
+};
+
+export type AdminMessage = {
+  id: string;
+  eventId: string;
+  message: string;
+  createdAt: string;
+};
+
 export interface LightboxImage {
   src: string;
   alt: string;

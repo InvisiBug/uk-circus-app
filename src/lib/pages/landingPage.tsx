@@ -1,7 +1,4 @@
-import { Link } from "react-router-dom";
-import { useAppContext, useWorkshopContext } from "@/lib/context";
 import EventPicker from "@/lib/components/eventPicker";
-import { formatDate } from "@/lib/helpers";
 
 const LandingPage = () => {
   return (
@@ -15,7 +12,7 @@ const LandingPage = () => {
           <p className="mt-1 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">Select an event to open its workshop timetable.</p>
         </div>
 
-        <EventPicker />
+        <EventPicker navigateOnSelect showSelected={false} />
       </section>
     </section>
   );

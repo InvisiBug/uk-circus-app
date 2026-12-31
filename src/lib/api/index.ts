@@ -1,4 +1,4 @@
-import type { ApiWorkshop, Event, EventWorkshop } from "@/lib/types";
+import type { AdminMessage, ApiWorkshop, Event, EventWorkshop, User } from "@/lib/types";
 
 function resolveApiBaseUrl() {
   const configuredUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
@@ -31,7 +31,7 @@ async function readError(response: Response): Promise<string> {
   }
 }
 
-function jsonRequest(method: "POST" | "PUT", body: unknown): RequestInit {
+function jsonRequest(method: "POST" | "PUT" | "PATCH", body: unknown): RequestInit {
   return {
     method,
     headers: { "Content-Type": "application/json" },
@@ -63,5 +63,33 @@ export const workshopsApi = {
 
   deleteWorkshop: async (eventId: string, workshopId: string) => {
     await request(`/api/events/${eventId}/workshops/${workshopId}`, { method: "DELETE" });
+  },
+};
+
+export const usersApi = {
+  createUser: async (username: string) => {
+    const response = await request("/api/users", jsonRequest("POST", { username }));
+    return { user: (await response.json()) as User, created: response.status === 201 };
+  },
+
+  getUsers: async () => (await request("/api/users")).json() as Promise<User[]>,
+
+  getUserByUsername: async (username: string) => (await request(`/api/users/by-username/${encodeURIComponent(username)}`)).json() as Promise<User>,
+
+  setAdminStatus: async (userId: string, isAdmin: boolean) => {
+    const response = await request(`/api/users/${userId}`, jsonRequest("PATCH", { isAdmin }));
+    return (await response.json()) as User;
+  },
+  deleteUser: async (userId: string) => {
+    await request(`/api/users/${userId}`, { method: "DELETE" });
+  },
+};
+
+export const adminMessagesApi = {
+  getMessages: async (eventId: string) => (await request(`/api/events/${eventId}/messages`)).json() as Promise<AdminMessage[]>,
+
+  createMessage: async (eventId: string, message: string) => {
+    const response = await request(`/api/events/${eventId}/messages`, jsonRequest("POST", { message }));
+    return (await response.json()) as AdminMessage;
   },
 };

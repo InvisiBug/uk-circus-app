@@ -1,5 +1,6 @@
 import { useAppContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
+import { useNavigate } from "react-router-dom";
 import type { Event } from "@/lib/types";
 
 type EventGroup = "Past" | "Current" | "Upcoming";
@@ -20,8 +21,9 @@ function getEventGroup(option: Event, today: number): EventGroup {
   return "Upcoming";
 }
 
-const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelect?: () => void }) => {
+const EventPicker = ({ compact = false, onSelect, navigateOnSelect = false, showSelected = true }: { compact?: boolean; onSelect?: () => void; navigateOnSelect?: boolean; showSelected?: boolean }) => {
   const { event, setEvent, events } = useAppContext();
+  const navigate = useNavigate();
   const today = calendarDay(new Date());
   const groupedEvents = eventGroupOrder
     .map((group) => ({
@@ -43,6 +45,7 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
         const finish = option.dates.finish;
         const dateSummary = start && finish ? (start.getTime() === finish.getTime() ? formatDate(start) : `${formatDate(start)} – ${formatDate(finish)}`) : start ? formatDate(start) : finish ? formatDate(finish) : "Dates to be announced";
         const isSelected = Boolean(optionId && optionId === event._id);
+        const showSelectedState = isSelected && showSelected;
 
         return (
           <button
@@ -52,16 +55,17 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
             onClick={() => {
               if (optionId) setEvent(optionId);
               onSelect?.();
+              if (optionId && navigateOnSelect) navigate("/home");
             }}
             className={
               compact
-                ? `w-full rounded-xl border px-3 py-2 text-left transition ${isSelected ? "border-[#ffbd78]/50 bg-white/10" : "border-white/10 hover:border-[#ffbd78]/30 hover:bg-white/10"}`
-                : `group rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg ${isSelected ? "border-[#d96800] bg-[#fff0df]/70 dark:border-[#ff9d2f] dark:bg-[#2a211a]/70" : "border-[#d8deeb] bg-white/75 hover:bg-white dark:border-[#353535] dark:bg-[#1a1a1a]/75 dark:hover:bg-[#242424]"}`
+                ? `w-full rounded-xl border px-3 py-2 text-left transition ${showSelectedState ? "border-[#ffbd78]/50 bg-white/10" : "border-white/10 hover:border-[#ffbd78]/30 hover:bg-white/10"}`
+                : `group rounded-2xl border p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg ${showSelectedState ? "border-[#d96800] bg-[#fff0df]/70 dark:border-[#ff9d2f] dark:bg-[#2a211a]/70" : "border-[#d8deeb] bg-white/75 hover:bg-white dark:border-[#353535] dark:bg-[#1a1a1a]/75 dark:hover:bg-[#242424]"}`
             }
           >
             <span className="flex items-center justify-between gap-3">
               <span className={compact ? "text-sm font-extrabold text-white" : "text-lg font-extrabold text-[#14213d] dark:text-[#f5f5f5]"}>{option.name}</span>
-              {isSelected && (
+              {showSelectedState && (
                 <span className={`shrink-0 rounded-full px-2 py-1 text-[0.6rem] font-extrabold uppercase tracking-wide ${compact ? "bg-[#ffbd78]/15 text-[#ffbd78]" : "bg-[#d96800]/10 text-[#a34d00] dark:bg-[#ff9d2f]/10 dark:text-[#ffbd78]"}`}>
                   Selected
                 </span>

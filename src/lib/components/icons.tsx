@@ -29,3 +29,7 @@ export function StoresIcon(props: IconProps) {
 export function AdminIcon(props: IconProps) {
   return <Icon {...props}><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="5" rx="1.5" /><rect x="13" y="10" width="8" height="11" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /></Icon>;
 }
+
+export function UserIcon(props: IconProps) {
+  return <Icon {...props}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></Icon>;
+}

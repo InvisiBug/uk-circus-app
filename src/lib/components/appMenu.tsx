@@ -1,11 +1,13 @@
 import { useEffect, useState, type FC } from "react";
+import { Link } from "react-router-dom";
 import { useAppContext } from "@/lib/context";
 import { getToggledTheme } from "@/lib/helpers";
+import { UserIcon } from "./icons";
 import EventPicker from "./eventPicker";
 
 const AppMenu: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { event, theme, setTheme } = useAppContext();
+  const { event, theme, setTheme, username, isLoggedIn } = useAppContext();
   const nextTheme = getToggledTheme(theme);
 
   useEffect(() => {
@@ -65,7 +67,7 @@ const AppMenu: FC = () => {
       >
         <header className="mb-5 border-b border-white/15 pb-4">
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-xl font-black tracking-tight">Event guide</h2>
+            <h2 className="text-xl font-black tracking-tight">UK Circus</h2>
             <button
               type="button"
               aria-label="Close app menu"
@@ -75,8 +77,14 @@ const AppMenu: FC = () => {
               ×
             </button>
           </div>
-          <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-white/60">Currently selected</p>
-          <p className="mt-1 font-extrabold text-[#ffbd78]">{event.name}</p>
+          <Link
+            to="/login"
+            onClick={() => setIsOpen(false)}
+            className="mt-3 flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffbd78]"
+          >
+            <UserIcon />
+            {isLoggedIn && username ? username : "Log in"}
+          </Link>
         </header>
 
         <section aria-labelledby="menu-events-title" className="flex-1">

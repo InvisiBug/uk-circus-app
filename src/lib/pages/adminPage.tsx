@@ -11,6 +11,16 @@ const adminSections = [
     title: "Workshops",
     description: "Add and manage workshops for your events.",
   },
+  {
+    to: "/admin/users",
+    title: "Users",
+    description: "View registered users and manage admin access.",
+  },
+  {
+    to: "/admin/messages",
+    title: "Messages",
+    description: "Write and save messages for the selected event.",
+  },
 ];
 
 const AdminHomePage = () => (

@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, LabelHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { useEffect, useState, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type LabelHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 
 const labelBaseClass = "text-sm font-bold text-[#14213d] dark:text-[#f5f5f5]";
 const controlBaseClass = "mt-2 block w-full rounded-xl border border-[#cbd5e1] bg-white px-3 py-2.5 text-sm font-medium text-[#14213d] outline-none focus:border-[#d96800] focus:ring-2 focus:ring-[#d96800]/20 dark:border-[#454545] dark:bg-[#111] dark:text-[#f5f5f5]";
@@ -36,5 +36,35 @@ export function FormButton({ variant = "secondary", className = "", ...props }: 
 
 export function FormMessage({ kind, children, className = "" }: { kind: "error" | "notice"; children: ReactNode; className?: string }) {
   const isError = kind === "error";
-  return <p role={isError ? "alert" : "status"} className={`${isError ? "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" : "rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"} ${className}`.trim()}>{children}</p>;
+  const [isVisible, setIsVisible] = useState(true);
+  const [isRendered, setIsRendered] = useState(true);
+
+  useEffect(() => {
+    if (isError) {
+      setIsVisible(true);
+      setIsRendered(true);
+      return;
+    }
+
+    setIsVisible(true);
+    setIsRendered(true);
+    const fadeTimeoutId = window.setTimeout(() => setIsVisible(false), 2000);
+    const removeTimeoutId = window.setTimeout(() => setIsRendered(false), 3000);
+    return () => {
+      window.clearTimeout(fadeTimeoutId);
+      window.clearTimeout(removeTimeoutId);
+    };
+  }, [isError, children]);
+
+  if (!isError && !isRendered) return null;
+
+  return (
+    <p
+      role={isError ? "alert" : "status"}
+      aria-hidden={!isError && !isVisible}
+      className={`${isError ? "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" : `rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900 transition-opacity duration-1000 ease-in-out dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300 ${isVisible ? "opacity-100" : "opacity-0"}`} ${className}`.trim()}
+    >
+      {children}
+    </p>
+  );
 }

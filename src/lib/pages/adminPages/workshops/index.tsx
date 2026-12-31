@@ -67,7 +67,7 @@ const AdminWorkshopsPage = () => {
       )}
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
-        <FormSection className="p-5" aria-labelledby="workshop-list-title">
+        <FormSection className="order-2 p-5 lg:order-1" aria-labelledby="workshop-list-title">
           <h2 id="workshop-list-title" className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">
             Workshop entries
           </h2>
@@ -101,7 +101,7 @@ const AdminWorkshopsPage = () => {
           </ul>
         </FormSection>
 
-        <form onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="space-y-5 rounded-2xl border border-[#d8deeb] bg-white/85 p-5 sm:p-7 dark:border-[#353535] dark:bg-[#1a1a1a]/85">
+        <form onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="order-1 space-y-5 rounded-2xl border border-[#d8deeb] bg-white/85 p-5 sm:p-7 lg:order-2 dark:border-[#353535] dark:bg-[#1a1a1a]/85">
           <div>
             <h2 className="text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{editingId ? "Update workshop" : "Add workshop"}</h2>
             {editingId && <p className="mt-1 break-all text-xs text-[#64748b] dark:text-[#a3a3a3]">Workshop ID: {editingId}</p>}
