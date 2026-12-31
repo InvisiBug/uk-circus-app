@@ -1,4 +1,4 @@
-import type { Event, EventWorkshop } from "@/lib/types";
+import type { ApiWorkshop, Event, EventWorkshop } from "@/lib/types";
 
 function resolveApiBaseUrl() {
   const configuredUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
@@ -53,12 +53,12 @@ export const eventsApi = {
 };
 
 export const workshopsApi = {
-  getWorkshops: async (eventId: string) => (await request(`/api/events/${eventId}/workshops`)).json() as Promise<Array<EventWorkshop & { id: string; eventId: string }>>,
+  getWorkshops: async (eventId: string) => (await request(`/api/events/${eventId}/workshops`)).json() as Promise<ApiWorkshop[]>,
 
   saveWorkshop: async (eventId: string, workshopId: string | undefined, workshop: EventWorkshop) => {
     const path = `/api/events/${eventId}/workshops${workshopId ? `/${workshopId}` : ""}`;
     const response = await request(path, jsonRequest(workshopId ? "PUT" : "POST", workshop));
-    return (await response.json()) as EventWorkshop & { id: string; eventId: string };
+    return (await response.json()) as ApiWorkshop;
   },
 
   deleteWorkshop: async (eventId: string, workshopId: string) => {

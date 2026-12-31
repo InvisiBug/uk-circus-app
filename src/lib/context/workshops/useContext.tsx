@@ -1,5 +1,5 @@
 import { createContext, useContext as useReactContext, type Dispatch, type SetStateAction } from "react";
-import { type Workshop } from "@/lib/types";
+import type { ApiWorkshop } from "@/lib/types";
 
 export const WorkshopContext = createContext<WorkshopContextValue | null>(null);
 
@@ -16,15 +16,17 @@ export const useWorkshopContext = () => {
 interface WorkshopContextValue {
   activeDate: Date | null;
   setActiveDate: Dispatch<SetStateAction<Date | null>>;
-  allWorkshops: Workshop[];
-  initialDate: Date;
+  workshops: ApiWorkshop[];
+  setWorkshops: Dispatch<SetStateAction<ApiWorkshop[]>>;
+  isLoadingWorkshops: boolean;
   rooms: string[];
   dates: Date[];
   timeSlots: timeslot[];
   selectedDate: Date | null;
-  dailyWorkshops: Workshop[];
-  selectedWorkshop: Workshop | null;
-  setSelectedWorkshop: Dispatch<SetStateAction<Workshop | null>>;
+  dailyWorkshops: ApiWorkshop[];
+  selectedWorkshop: ApiWorkshop | null;
+  setSelectedWorkshop: Dispatch<SetStateAction<ApiWorkshop | null>>;
+  refreshWorkshops: () => void;
 }
 
 type timeslot = {

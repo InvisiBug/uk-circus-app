@@ -4,8 +4,12 @@ import { useAppContext, useWorkshopContext } from "@/lib/context";
 import { useIsMobile } from "@/lib/hooks";
 
 const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
+  const clockTime = /^(\d{2}):(\d{2})$/.exec(time);
+  if (clockTime) return Number(clockTime[1]) * 60 + Number(clockTime[2]);
+
+  const date = new Date(time);
+  if (Number.isNaN(date.getTime())) return 0;
+  return date.getUTCHours() * 60 + date.getUTCMinutes();
 };
 
 const WorkshopGrid: FC = () => {
@@ -61,12 +65,12 @@ const WorkshopGrid: FC = () => {
             {rooms.map((room, roomIndex) => {
               const slotStart = toMinutes(start);
               const slotEnd = toMinutes(end);
-              const workshop = dailyWorkshops.find((item) => (item.location ?? "Room TBA") === room && toMinutes(item.start) >= slotStart && toMinutes(item.start) < slotEnd);
-              const occupiedByEarlierWorkshop = dailyWorkshops.some((item) => (item.location ?? "Room TBA") === room && toMinutes(item.start) < slotStart && toMinutes(item.end) > slotStart);
+              const workshop = dailyWorkshops.find((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) >= slotStart && toMinutes(item.startTime) < slotEnd);
+              const occupiedByEarlierWorkshop = dailyWorkshops.some((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) < slotStart && toMinutes(item.endTime) > slotStart);
 
               if (!workshop && occupiedByEarlierWorkshop) return null;
 
-              const rowSpan = workshop ? Math.max(1, Math.ceil((toMinutes(workshop.end) - slotStart) / 60)) : 1;
+              const rowSpan = workshop ? Math.max(1, Math.ceil((toMinutes(workshop.endTime) - slotStart) / 60)) : 1;
 
               return (
                 <div

@@ -1,5 +1,6 @@
 import { eventOptions } from "../src/data/events.ts";
 import type { Event } from "../src/lib/types.ts";
+import { ObjectId } from "mongodb";
 import { withDatabase } from "./lib/mongo.js";
 
 await withDatabase(async (database) => {
@@ -7,18 +8,28 @@ await withDatabase(async (database) => {
   const now = new Date();
 
   for (const event of eventOptions satisfies Event[]) {
-    const { _id: _ignoredMongoId, createdAt: _ignoredCreatedAt, updatedAt: _ignoredUpdatedAt, ...fields } = event;
-    const sourceId = event.name.trim();
+    const { _id: _ignoredId, createdAt: _ignoredCreatedAt, updatedAt: _ignoredUpdatedAt, ...fields } = event;
+    const name = event.name.trim();
 
-    if (!sourceId) throw new Error("Every event needs an id or name to use as its source key.");
+    if (!name) throw new Error("Every event needs a name.");
 
-    // Reuse a previous record created before sourceId was introduced, if present.
-    const existing = (await collection.findOne({ sourceId }, { projection: { _id: 1 } })) ?? (await collection.findOne({ name: event.name, sourceId: { $exists: false } }, { projection: { _id: 1 } }));
+    // Static events without an assigned Mongo ID need a unique natural key while
+    // bootstrapping. Name alone is not unique (for example, BJC runs each year).
+    const existing = event._id
+      ? undefined
+      : await collection.findOne(
+          { name, "dates.start": event.dates.start },
+          { projection: { _id: 1 } },
+        );
+
+    const eventId = event._id ? ObjectId.createFromHexString(event._id) : ((existing?._id as ObjectId | undefined) ?? new ObjectId());
 
     const savedEvent = await collection.findOneAndUpdate(
-      existing ? { _id: existing._id } : { sourceId },
+      { _id: eventId },
       {
-        $set: { ...fields, sourceId, updatedAt: now, ...(existing ? {} : { createdAt: now }) },
+        $set: { ...fields, name, updatedAt: now },
+        $setOnInsert: { createdAt: now },
+        $unset: { sourceId: "" },
       },
       { upsert: true, returnDocument: "after" },
     );

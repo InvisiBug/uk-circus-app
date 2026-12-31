@@ -2,8 +2,8 @@ import { useWorkshopContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
 
 const InfoPage = () => {
-  const { dates, allWorkshops } = useWorkshopContext();
-  const locations = [...new Set(allWorkshops.map((workshop) => workshop.location).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const { dates, workshops } = useWorkshopContext();
+  const locations = [...new Set(workshops.map((workshop) => workshop.location).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="info-title">

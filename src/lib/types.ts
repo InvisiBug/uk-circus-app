@@ -7,21 +7,6 @@ export interface LightboxImage {
   id: string;
 }
 
-export type Workshop = {
-  id: string;
-  date: Date;
-  start: string;
-  end: string;
-  title: string;
-  host: string;
-  category: string;
-  icon?: string;
-  description?: string;
-  location: string;
-  cancelled?: boolean;
-  cancelledNotes?: string;
-};
-
 export type EventWorkshop = {
   day?: string;
   name: string;
@@ -35,6 +20,15 @@ export type EventWorkshop = {
   description: string;
   cancelled?: boolean;
   cancelledNotes?: string;
+};
+
+/** Workshop response as serialized over HTTP (Date values arrive as ISO strings). */
+export type ApiWorkshop = Omit<EventWorkshop, "date" | "startTime" | "endTime"> & {
+  id: string;
+  eventId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
 };
 
 export type EventVendor = {

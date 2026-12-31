@@ -3,13 +3,13 @@ import { dateKey, formatDayNumber, formatWeekday, formatDate } from "@/lib/helpe
 import { useWorkshopContext } from "@/lib/context";
 
 const DatePicker: FC = () => {
-  const { setActiveDate, allWorkshops, dates, selectedDate, dailyWorkshops } = useWorkshopContext();
+  const { setActiveDate, workshops, dates, selectedDate } = useWorkshopContext();
 
   return (
     <>
       <nav aria-label="Choose a festival day" className="mx-auto mb-8 flex w-full max-w-4xl flex-nowrap gap-1 rounded-2xl border border-[#d8deeb] bg-white p-1.5 shadow-sm dark:border-[#353535] dark:bg-[#1a1a1a] sm:gap-3 sm:p-2">
         {dates.map((date) => {
-          const count = allWorkshops.filter((event) => dateKey(event.date) === dateKey(date)).length;
+          const count = workshops.filter((event) => dateKey(new Date(event.date)) === dateKey(date)).length;
           const isActive = selectedDate !== null && dateKey(date) === dateKey(selectedDate);
 
           return (

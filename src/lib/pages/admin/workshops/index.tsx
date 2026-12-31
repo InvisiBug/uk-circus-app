@@ -1,55 +1,24 @@
 import { useEffect, useState } from "react";
-import { workshopsApi } from "@/lib/api";
-import { useAppContext } from "@/lib/context";
+import { useAppContext, useWorkshopContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
 import { FormButton, FormCheckbox, FormInput, FormLabel, FormMessage, FormSection, FormSelect, FormTextarea } from "@/lib/components";
-import { emptyForm, type ApiWorkshop, type WorkshopForm, parseWorkshop, toTimeInput, change, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
+import { emptyForm, type WorkshopForm, toTimeInput, change, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
 
 const AdminWorkshopsPage = () => {
   const { event, setEvent, events, isLoadingEvents } = useAppContext();
+  const { workshops, setWorkshops, isLoadingWorkshops, refreshWorkshops } = useWorkshopContext();
   const eventId = event._id ?? "";
-  const [workshops, setWorkshops] = useState<ApiWorkshop[]>([]);
   const [editingId, setEditingId] = useState("");
   const [form, setForm] = useState<WorkshopForm>(emptyForm());
-  const [isLoadingWorkshops, setIsLoadingWorkshops] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const selectedEvent = events.find((option) => option._id === eventId);
-  const workshopActionState = { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops };
+  const workshopActionState = { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops };
 
   useEffect(() => {
     if (!isLoadingEvents && events.length === 0) setError("Create an event first, then add its workshops here.");
   }, [events.length, isLoadingEvents]);
-
-  useEffect(() => {
-    if (!eventId) {
-      setWorkshops([]);
-      setIsLoadingWorkshops(false);
-      setForm(emptyForm());
-      return;
-    }
-
-    let isMounted = true;
-    setIsLoadingWorkshops(true);
-    setError("");
-
-    workshopsApi
-      .getWorkshops(eventId)
-      .then((results) => {
-        if (isMounted) setWorkshops(results.map(parseWorkshop));
-      })
-      .catch((loadError: unknown) => {
-        if (isMounted) setError(loadError instanceof Error ? loadError.message : "Could not load workshops from the API.");
-      })
-      .finally(() => {
-        if (isMounted) setIsLoadingWorkshops(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [eventId]);
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="workshop-admin-title">
@@ -71,7 +40,7 @@ const AdminWorkshopsPage = () => {
             disabled={isLoadingEvents || events.length === 0}
             onChange={(event) => {
               const selected = events.find((option) => option._id === event.target.value);
-              if (selected) setEvent(selected.name);
+              if (selected?._id) setEvent(selected._id);
               setEditingId("");
               setForm(emptyForm());
               setError("");
@@ -122,7 +91,7 @@ const AdminWorkshopsPage = () => {
                   <span className="block font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{workshop.name}</span>
 
                   <span className="mt-1 block text-xs text-[#64748b] dark:text-[#a3a3a3]">
-                    {formatDate(workshop.date)} · {toTimeInput(workshop.startTime)}–{toTimeInput(workshop.endTime)}
+                    {formatDate(new Date(workshop.date))} · {toTimeInput(workshop.startTime)}–{toTimeInput(workshop.endTime)}
                   </span>
 
                   {workshop.cancelled && <span className="mt-1 inline-block text-xs font-bold text-red-700 dark:text-red-400">Cancelled</span>}

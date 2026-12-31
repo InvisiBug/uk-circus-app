@@ -52,8 +52,8 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
     deleteCookie(SELECTED_EVENT_COOKIE);
   }, [event, events]);
 
-  const setEvent = (eventName: string) => {
-    const selectedEvent = events.find((option) => option.name === eventName);
+  const setEvent = (eventId: string) => {
+    const selectedEvent = events.find((option) => (option._id ?? option.id) === eventId);
 
     if (selectedEvent) {
       setSelectedEvent(selectedEvent);

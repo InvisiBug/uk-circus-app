@@ -1,9 +1,8 @@
 import type { ChangeEvent, Dispatch, SetStateAction, SubmitEvent } from "react";
 import { workshopsApi } from "@/lib/api";
 import { dateToInputValue } from "@/lib/helpers";
-import type { Event, EventWorkshop } from "@/lib/types";
+import type { ApiWorkshop, Event, EventWorkshop } from "@/lib/types";
 
-export type ApiWorkshop = EventWorkshop & { id: string; eventId: string };
 export type WorkshopForm = {
   day: string;
   name: string;
@@ -60,7 +59,7 @@ function workshopToForm(workshop: ApiWorkshop): WorkshopForm {
     name: workshop.name,
     prop: workshop.prop,
     instructor: workshop.instructor,
-    date: dateToInputValue(workshop.date),
+    date: dateToInputValue(parseDate(workshop.date)),
     startTime: toTimeInput(workshop.startTime),
     endTime: toTimeInput(workshop.endTime),
     level: workshop.level,
@@ -81,10 +80,11 @@ type WorkshopActionState = {
   setForm: Setter<WorkshopForm>;
   setEditingId: Setter<string>;
   setWorkshops: Setter<ApiWorkshop[]>;
+  refreshWorkshops: () => void;
 };
 
 export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, state: WorkshopActionState) {
-  const { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops } = state;
+  const { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops } = state;
   submitEvent.preventDefault();
   if (!eventId) return;
   setIsSaving(true);
@@ -110,7 +110,7 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
   };
 
   try {
-    const savedWorkshop = parseWorkshop(await workshopsApi.saveWorkshop(eventId, editingId || undefined, payload));
+    const savedWorkshop = await workshopsApi.saveWorkshop(eventId, editingId || undefined, payload);
     setWorkshops((current) => {
       const index = current.findIndex((workshop) => workshop.id === savedWorkshop.id);
       if (index < 0) return [...current, savedWorkshop].sort(compareWorkshops);
@@ -119,6 +119,7 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
     setEditingId(savedWorkshop.id);
     setForm(workshopToForm(savedWorkshop));
     setNotice(editingId ? "Workshop updated." : "Workshop created.");
+    refreshWorkshops();
   } catch (saveError: unknown) {
     setError(saveError instanceof Error ? saveError.message : "Could not save this workshop.");
   } finally {
@@ -127,7 +128,7 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
 }
 
 export async function deleteWorkshop(state: WorkshopActionState & { selectedEvent: Event | undefined }) {
-  const { eventId, editingId, form, selectedEvent, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops } = state;
+  const { eventId, editingId, form, selectedEvent, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops } = state;
   if (!eventId || !editingId) return;
   if (!window.confirm(`Delete “${form.name || "this workshop"}”? This cannot be undone.`)) return;
 
@@ -142,6 +143,7 @@ export async function deleteWorkshop(state: WorkshopActionState & { selectedEven
     setEditingId("");
     setForm(emptyForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
     setNotice("Workshop deleted.");
+    refreshWorkshops();
   } catch (deleteError: unknown) {
     setError(deleteError instanceof Error ? deleteError.message : "Could not delete this workshop.");
   } finally {
@@ -160,15 +162,6 @@ export function parseEvent(event: Event): Event {
   };
 }
 
-export function parseWorkshop(workshop: ApiWorkshop): ApiWorkshop {
-  return {
-    ...workshop,
-    date: parseDate(workshop.date) ?? new Date(NaN),
-    startTime: parseDate(workshop.startTime) ?? new Date(NaN),
-    endTime: parseDate(workshop.endTime) ?? new Date(NaN),
-  };
-}
-
 export function parseDate(value: Date | string | null | undefined): Date | null {
   if (!value) return null;
   const date = value instanceof Date ? value : new Date(value);
@@ -179,10 +172,11 @@ export function atTime(date: string, time: string) {
   return new Date(`${date}T${time}:00.000Z`);
 }
 
-export function toTimeInput(date: Date) {
+export function toTimeInput(value: Date | string) {
+  const date = value instanceof Date ? value : new Date(value);
   return `${String(date.getUTCHours()).padStart(2, "0")}:${String(date.getUTCMinutes()).padStart(2, "0")}`;
 }
 
 export function compareWorkshops(left: ApiWorkshop, right: ApiWorkshop) {
-  return left.date.getTime() - right.date.getTime() || left.startTime.getTime() - right.startTime.getTime() || left.name.localeCompare(right.name);
+  return left.date.localeCompare(right.date) || left.startTime.localeCompare(right.startTime) || left.name.localeCompare(right.name);
 }

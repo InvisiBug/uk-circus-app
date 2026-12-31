@@ -1,4 +1,4 @@
-import type { Workshop } from "@/lib/types";
+import type { ApiWorkshop } from "@/lib/types";
 import { useAppContext, useWorkshopContext } from "@/lib/context";
 
 const categoryColours: Record<string, string> = {
@@ -58,12 +58,12 @@ const categoryIcons: Record<string, string> = {
 
 const DESCRIPTION_LIMIT = 50;
 
-const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?: boolean }) => {
+const EventCard = ({ workshop, compact = false }: { workshop: ApiWorkshop; compact?: boolean }) => {
   const { theme } = useAppContext();
   const { setSelectedWorkshop } = useWorkshopContext();
 
-  const icon = workshop.icon ?? categoryIcons[workshop.category.toLowerCase()] ?? "🎪";
-  const categoryColour = categoryColours[workshop.category.trim().toLowerCase()] ?? "#a87950";
+  const icon = categoryIcons[workshop.prop.toLowerCase()] ?? "🎪";
+  const categoryColour = categoryColours[workshop.prop.trim().toLowerCase()] ?? "#a87950";
   const categoryStyle = {
     color: categoryColour,
     backgroundColor: `color-mix(in srgb, ${categoryColour} 10%, transparent)`,
@@ -80,11 +80,11 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
           {icon}
         </span>
         <div className="min-w-0 w-full flex-1">
-          <h3 className="wrap-break-word text-xs font-extrabold leading-tight text-[#14213d] dark:text-[#f5f5f5] sm:text-sm">{workshop.title}</h3>
-          <p className="mt-1 wrap-break-word text-[0.65rem] text-[#4f5d75] dark:text-[#bdbdbd] sm:text-xs">{workshop.host}</p>
+          <h3 className="wrap-break-word text-xs font-extrabold leading-tight text-[#14213d] dark:text-[#f5f5f5] sm:text-sm">{workshop.name}</h3>
+          <p className="mt-1 wrap-break-word text-[0.65rem] text-[#4f5d75] dark:text-[#bdbdbd] sm:text-xs">{workshop.instructor}</p>
         </div>
         <span style={categoryStyle} className="max-w-full shrink rounded-full border px-1.5 py-0.5 text-[0.6rem] font-bold sm:px-2 sm:py-1 sm:text-[0.65rem]">
-          {workshop.category}
+          {workshop.prop}
         </span>
       </button>
     );
@@ -100,14 +100,14 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
 
       <div className="mb-3 flex items-start justify-between gap-3">
         <span style={categoryStyle} className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]">
-          {workshop.category}
+          {workshop.prop}
         </span>
         <span aria-hidden="true" className="text-3xl leading-none">
           {icon}
         </span>
       </div>
 
-      <h3 className="text-lg font-extrabold leading-tight tracking-[-0.03em] sm:text-xl">{workshop.title}</h3>
+      <h3 className="text-lg font-extrabold leading-tight tracking-[-0.03em] sm:text-xl">{workshop.name}</h3>
       {description && <p className="mt-2 text-sm leading-5 text-[#4f5d75] dark:text-[#bdbdbd]">{description}</p>}
 
       <div className="mt-auto pt-3">
@@ -122,7 +122,7 @@ const EventCard = ({ workshop, compact = false }: { workshop: Workshop; compact?
           )}
         </div>
         <p className="mt-2 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">
-          Led by <span className="font-bold text-[#14213d] dark:text-[#f5f5f5]">{workshop.host}</span>
+          Led by <span className="font-bold text-[#14213d] dark:text-[#f5f5f5]">{workshop.instructor}</span>
         </p>
       </div>
     </button>

@@ -17,7 +17,7 @@ interface AppContextValue {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
   event: Event;
-  setEvent: (eventName: string) => void;
+  setEvent: (eventId: string) => void;
   events: Event[];
   setEvents: Dispatch<SetStateAction<Event[]>>;
   isLoadingEvents: boolean;

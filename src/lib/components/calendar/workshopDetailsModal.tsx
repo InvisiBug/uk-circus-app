@@ -31,8 +31,8 @@ const WorkshopDetailsModal = () => {
       <div className="relative p-5 sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#80649a] dark:text-[#c5a9dc]">{selectedWorkshop.category}</p>
-            <h2 id="workshop-dialog-title" className="text-2xl font-extrabold leading-tight sm:text-3xl">{selectedWorkshop.title}</h2>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.14em] text-[#80649a] dark:text-[#c5a9dc]">{selectedWorkshop.prop}</p>
+            <h2 id="workshop-dialog-title" className="text-2xl font-extrabold leading-tight sm:text-3xl">{selectedWorkshop.name}</h2>
           </div>
           <button
             type="button"
@@ -47,11 +47,11 @@ const WorkshopDetailsModal = () => {
         <dl className="grid grid-cols-1 gap-3 rounded-xl bg-[#f4f6fb] p-4 text-sm sm:grid-cols-2 dark:bg-[#242424]">
           <div>
             <dt className="font-bold text-[#4f5d75] dark:text-[#bdbdbd]">Date</dt>
-            <dd className="mt-0.5">{formatDate(selectedWorkshop.date)}</dd>
+            <dd className="mt-0.5">{formatDate(new Date(selectedWorkshop.date))}</dd>
           </div>
           <div>
             <dt className="font-bold text-[#4f5d75] dark:text-[#bdbdbd]">Time</dt>
-            <dd className="mt-0.5">{selectedWorkshop.start}–{selectedWorkshop.end}</dd>
+            <dd className="mt-0.5">{formatTime(selectedWorkshop.startTime)}–{formatTime(selectedWorkshop.endTime)}</dd>
           </div>
           <div>
             <dt className="font-bold text-[#4f5d75] dark:text-[#bdbdbd]">Location</dt>
@@ -59,7 +59,7 @@ const WorkshopDetailsModal = () => {
           </div>
           <div>
             <dt className="font-bold text-[#4f5d75] dark:text-[#bdbdbd]">Instructor</dt>
-            <dd className="mt-0.5">{selectedWorkshop.host || "To be announced"}</dd>
+            <dd className="mt-0.5">{selectedWorkshop.instructor || "To be announced"}</dd>
           </div>
         </dl>
 
@@ -75,3 +75,8 @@ const WorkshopDetailsModal = () => {
 };
 
 export default WorkshopDetailsModal;
+
+function formatTime(value: string) {
+  const date = new Date(value);
+  return `${String(date.getUTCHours()).padStart(2, "0")}:${String(date.getUTCMinutes()).padStart(2, "0")}`;
+}

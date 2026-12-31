@@ -1,24 +1,56 @@
 import { useAppContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
+import type { Event } from "@/lib/types";
+
+type EventGroup = "Past" | "Current" | "Upcoming";
+
+const eventGroupOrder: EventGroup[] = ["Current", "Upcoming", "Past"];
+
+function calendarDay(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+function getEventGroup(option: Event, today: number): EventGroup {
+  const start = option.dates.start ? calendarDay(option.dates.start) : undefined;
+  const finish = option.dates.finish ? calendarDay(option.dates.finish) : start;
+
+  if (finish !== undefined && finish < today) return "Past";
+  if (start !== undefined && start > today) return "Upcoming";
+  if (start !== undefined && start <= today) return "Current";
+  return "Upcoming";
+}
 
 const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelect?: () => void }) => {
   const { event, setEvent, events } = useAppContext();
+  const today = calendarDay(new Date());
+  const groupedEvents = eventGroupOrder
+    .map((group) => ({
+      group,
+      events: events.filter((option) => getEventGroup(option, today) === group),
+    }))
+    .filter(({ events: groupEvents }) => groupEvents.length > 0);
 
   return (
     <div className={compact ? "grid gap-1" : "grid gap-4"}>
-      {events.map((option) => {
+      {groupedEvents.map(({ group, events: groupEvents }) => (
+        <section key={group} className={compact ? "grid gap-1" : "grid gap-3"} aria-label={`${group} events`}>
+          <h2 className={compact ? "px-3 pt-3 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-white/50" : "text-sm font-extrabold uppercase tracking-[0.16em] text-[#80649a] dark:text-[#c5a9dc]"}>
+            {group}
+          </h2>
+          {groupEvents.map((option) => {
+        const optionId = option._id ?? option.id;
         const start = option.dates.start;
         const finish = option.dates.finish;
         const dateSummary = start && finish ? (start.getTime() === finish.getTime() ? formatDate(start) : `${formatDate(start)} – ${formatDate(finish)}`) : start ? formatDate(start) : finish ? formatDate(finish) : "Dates to be announced";
-        const isSelected = option.name === event.name;
+        const isSelected = Boolean(optionId && optionId === event._id);
 
         return (
           <button
-            key={option._id ?? option.name}
+            key={optionId ?? option.name}
             type="button"
             aria-pressed={isSelected}
             onClick={() => {
-              setEvent(option.name);
+              if (optionId) setEvent(optionId);
               onSelect?.();
             }}
             className={
@@ -39,7 +71,9 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
             {!compact && <span className="mt-3 block text-xs font-bold text-[#80649a] dark:text-[#c5a9dc]">{dateSummary}</span>}
           </button>
         );
-      })}
+          })}
+        </section>
+      ))}
     </div>
   );
 };

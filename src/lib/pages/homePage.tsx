@@ -5,8 +5,8 @@ import { formatDate } from "@/lib/helpers";
 
 const HomePage = () => {
   const { event } = useAppContext();
-  const { allWorkshops, dates } = useWorkshopContext();
-  const locations = [...new Set(allWorkshops.map((workshop) => workshop.location).filter(Boolean))];
+  const { workshops, dates } = useWorkshopContext();
+  const locations = [...new Set(workshops.map((workshop) => workshop.location).filter(Boolean))];
   const eventDates = dates.length === 0 ? "Dates to be announced" : dates.length === 1 ? formatDate(dates[0]) : `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`;
 
   return (
@@ -37,7 +37,7 @@ const HomePage = () => {
         </article>
         <article className="rounded-2xl border border-[#d8deeb] bg-white/70 p-5 dark:border-[#353535] dark:bg-[#1a1a1a]/70">
           <h2 className="text-sm font-extrabold uppercase tracking-wide text-[#4f5d75] dark:text-[#bdbdbd]">Explore</h2>
-          <p className="mt-2 text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{allWorkshops.length} scheduled sessions</p>
+          <p className="mt-2 text-xl font-extrabold text-[#14213d] dark:text-[#f5f5f5]">{workshops.length} scheduled sessions</p>
           <p className="mt-1 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">Across {locations.length} listed spaces</p>
         </article>
       </div>

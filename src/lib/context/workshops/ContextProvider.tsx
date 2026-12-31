@@ -1,45 +1,59 @@
-import { useState, type FC, type PropsWithChildren } from "react";
-import type { EventWorkshop, Workshop } from "@/lib/types";
+import { useEffect, useState, type FC, type PropsWithChildren } from "react";
+import { workshopsApi } from "@/lib/api";
+import type { ApiWorkshop } from "@/lib/types";
 import { useAppContext } from "../app/useContext";
 import { WorkshopContext } from "./useContext";
 import WorkshopDetailsModal from "@/lib/components/calendar/workshopDetailsModal";
-import { eventWorkshops as bjcWorkshops } from "@/data/bjc";
-import { eventWorkshops as slackfestWorkshops } from "@/data/slackfest";
-import { eventWorkshops as sampleWorkshops } from "@/data/workshops";
 import { dateKey } from "@/lib/helpers";
 
 export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [activeDate, setActiveDate] = useState<Date | null>(null);
-  const [selectedWorkshop, setSelectedWorkshop] = useState<Workshop | null>(null);
+  const [selectedWorkshop, setSelectedWorkshop] = useState<ApiWorkshop | null>(null);
   const { event } = useAppContext();
+  const [workshops, setWorkshops] = useState<ApiWorkshop[]>([]);
+  const [isLoadingWorkshops, setIsLoadingWorkshops] = useState(false);
+  const [workshopsRefreshKey, setWorkshopsRefreshKey] = useState(0);
+  const refreshWorkshops = () => setWorkshopsRefreshKey((current) => current + 1);
 
-  const workshopsByEventName: Record<string, EventWorkshop[]> = {
-    "BJC 2026": bjcWorkshops,
-    Slackfest: slackfestWorkshops,
-    "Workshop Demo": sampleWorkshops,
-  };
-  const workshops = workshopsByEventName[event.name] ?? [];
+  useEffect(() => {
+    const eventId = event._id;
+    let isCurrent = true;
 
-  const allWorkshops: Workshop[] = workshops.map((workshop) => ({
-    id: `${workshop.date}-${workshop.startTime}-${workshop.location}-${workshop.name}`,
-    date: workshop.date,
-    start: formatTime(workshop.startTime),
-    end: formatTime(workshop.endTime),
-    title: workshop.name,
-    host: workshop.instructor,
-    category: workshop.prop,
-    description: workshop.description.trim() || undefined,
-    location: workshop.location,
-    cancelled: workshop.cancelled,
-    cancelledNotes: workshop.cancelledNotes,
-  }));
+    if (!eventId) {
+      setWorkshops([]);
+      setIsLoadingWorkshops(false);
+      return;
+    }
 
-  const dates = [...new Map(allWorkshops.map((workshop) => [dateKey(workshop.date), workshop.date])).values()].sort((a, b) => a.getTime() - b.getTime());
-  const selectedDate = activeDate && dates.some((date) => dateKey(date) === dateKey(activeDate))
-    ? activeDate
-    : (dates[0] ?? null);
+    setIsLoadingWorkshops(true);
 
-  const dailyWorkshops = allWorkshops.filter((workshop) => selectedDate && dateKey(workshop.date) === dateKey(selectedDate)).sort((a, b) => a.start.localeCompare(b.start));
+    workshopsApi
+      .getWorkshops(eventId)
+      .then((results) => {
+        if (isCurrent) setWorkshops(results);
+      })
+      .catch(() => {
+        if (isCurrent) setWorkshops([]);
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoadingWorkshops(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [event._id, workshopsRefreshKey]);
+
+  useEffect(() => {
+    setWorkshops([]);
+    setActiveDate(null);
+    setSelectedWorkshop(null);
+  }, [event._id]);
+
+  const dates = [...new Map(workshops.map((workshop) => parseDate(workshop.date)).filter((date): date is Date => date !== null).map((date) => [dateKey(date), date])).values()].sort((a, b) => a.getTime() - b.getTime());
+  const selectedDate = activeDate && dates.some((date) => dateKey(date) === dateKey(activeDate)) ? activeDate : (dates[0] ?? null);
+
+  const dailyWorkshops = workshops.filter((workshop) => selectedDate && parseDate(workshop.date) && dateKey(parseDate(workshop.date)!) === dateKey(selectedDate)).sort((a, b) => a.startTime.localeCompare(b.startTime));
 
   const rooms = [...new Set(dailyWorkshops.map((workshop) => workshop.location ?? "Room TBA"))].sort((a, b) => {
     const aIsNumberedRoom = /^room\s+\d+/i.test(a);
@@ -49,17 +63,15 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
     return roomOrder.compare(a, b);
   });
 
-  const firstMinute = dailyWorkshops.length ? Math.floor(Math.min(...dailyWorkshops.map((workshop) => toMinutes(workshop.start))) / 60) * 60 : 0;
-  const lastMinute = dailyWorkshops.length ? Math.ceil(Math.max(...dailyWorkshops.map((workshop) => toMinutes(workshop.end))) / 60) * 60 : 0;
+  const firstMinute = dailyWorkshops.length ? Math.floor(Math.min(...dailyWorkshops.map((workshop) => toMinutes(workshop.startTime))) / 60) * 60 : 0;
+  const lastMinute = dailyWorkshops.length ? Math.ceil(Math.max(...dailyWorkshops.map((workshop) => toMinutes(workshop.endTime))) / 60) * 60 : 0;
   const timeSlots = Array.from({ length: Math.max(0, (lastMinute - firstMinute) / 60) }, (_, index) => ({
     start: fromMinutes(firstMinute + index * 60),
     end: fromMinutes(firstMinute + (index + 1) * 60),
   }));
 
-  const initialDate = new Date("2025-01-25T00:00:00.000Z");
-
   return (
-    <WorkshopContext.Provider value={{ activeDate, setActiveDate, allWorkshops, initialDate, rooms, dates, timeSlots, selectedDate, dailyWorkshops, selectedWorkshop, setSelectedWorkshop }}>
+    <WorkshopContext.Provider value={{ activeDate, setActiveDate, workshops, setWorkshops, isLoadingWorkshops, rooms, dates, timeSlots, selectedDate, dailyWorkshops, selectedWorkshop, setSelectedWorkshop, refreshWorkshops }}>
       {children}
       <WorkshopDetailsModal />
     </WorkshopContext.Provider>
@@ -69,10 +81,13 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
 const roomOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
+  const date = new Date(time);
+  return date.getUTCHours() * 60 + date.getUTCMinutes();
 };
 
 const fromMinutes = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
-const formatTime = (date: Date) => `${String(date.getUTCHours()).padStart(2, "0")}:${String(date.getUTCMinutes()).padStart(2, "0")}`;
+function parseDate(value: string): Date | null {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}

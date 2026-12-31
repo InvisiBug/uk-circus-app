@@ -2,8 +2,7 @@ import type { Event } from "@/lib/types";
 
 export const eventOptions: Event[] = [
   {
-    _id: "6b358e542f24b107b81026d1",
-    name: "BJC",
+    name: "BJC 2027",
     createdAt: new Date("2026-12-30T23:05:56.188Z"),
     dates: {
       start: new Date("2027-03-26T00:00:00.000Z"),
@@ -11,6 +10,17 @@ export const eventOptions: Event[] = [
     },
     description:
       "The British Juggling Convention is one of the biggest, and longest running, juggling and circus conventions in the world. There is a 24-hour juggling hall, multiple high-ceiling workshop spaces, an on-site professional theatre, Kidbrooke Mansion, forest walks, a stream and lots more beautiful outdoor spaces all set on a 100-acre site.",
+    updatedAt: new Date("2026-12-30T23:05:56.188Z"),
+    vendors: [],
+  },
+  {
+    name: "Meersbrook Fire Jam",
+    createdAt: new Date("2026-12-30T23:05:56.188Z"),
+    dates: {
+      start: new Date("2026-12-31T00:00:00.000Z"),
+      finish: new Date("2027-01-01T23:00:00.000Z"),
+    },
+    description: "The newyears meersbrook park jam",
     updatedAt: new Date("2026-12-30T23:05:56.188Z"),
     vendors: [],
   },

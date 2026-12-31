@@ -10,10 +10,10 @@ import { withDatabases } from "./lib/mongo.js";
 
 type EventKey = Document & { _id: ObjectId };
 
-const workshopSets: Array<{ eventId: string; items: EventWorkshop[] }> = [
-  { eventId: "BJC 2026", items: bjcWorkshops },
-  { eventId: "Slackfest", items: slackfestWorkshops },
-  { eventId: "Workshop Demo", items: demoWorkshops },
+const workshopSets: Array<{ eventName: string; items: EventWorkshop[] }> = [
+  { eventName: "BJC 2026", items: bjcWorkshops },
+  { eventName: "Slackfest", items: slackfestWorkshops },
+  { eventName: "Workshop Demo", items: demoWorkshops },
 ];
 
 await withDatabases(async (database, workshopsDatabase) => {
@@ -21,15 +21,15 @@ await withDatabases(async (database, workshopsDatabase) => {
   const now = new Date();
   let loadedCount = 0;
 
-  for (const { eventId, items } of workshopSets) {
-    const event = await events.findOne({ sourceId: eventId }, { projection: { _id: 0, name: 1 } });
+  for (const { eventName, items } of workshopSets) {
+    const event = await events.findOne({ name: eventName }, { projection: { _id: 1 } });
     if (!event) {
-      throw new Error(`Cannot load workshops: event '${eventId}' does not exist. Run db:load:events first.`);
+      throw new Error(`Cannot load workshops: no event named '${eventName}' exists. Create it in the admin page or run db:load:events first.`);
     }
-    const workshops = workshopsDatabase.collection(event.name);
+    const workshops = workshopsDatabase.collection(event._id.toHexString());
 
     const operations = items.map((workshop, index) => {
-      const sourceId = stableWorkshopKey(eventId, workshop, index);
+      const sourceId = stableWorkshopKey(eventName, workshop, index);
       const {
         _id: _ignoredMongoId,
         id: _ignoredPublicId,
