@@ -1,7 +1,19 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { type PropsWithChildren } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppMenu, NavigationBar, ScrollToTop, ThemePersister } from "@/lib/components";
-import { AppContextProvider, WorkshopContextProvider } from "@/lib/context";
+import { AppContextProvider, WorkshopContextProvider, useAppContext } from "@/lib/context";
 import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
+
+const EventSelectionRouteGuard = ({ children }: PropsWithChildren) => {
+  const { event, isLoadingEvents } = useAppContext();
+  const location = useLocation();
+  const isRootPage = location.pathname === "/";
+
+  if (!isRootPage && isLoadingEvents) return null;
+  if (!isRootPage && !(event._id ?? event.id)) return <Navigate to="/" replace />;
+
+  return children;
+};
 
 function App() {
   return (
@@ -17,23 +29,25 @@ function App() {
                 <AppMenu />
               </div>
               <div className="pb-24 md:pb-0">
-                <WorkshopContextProvider>
-                  <Routes>
-                    <Route path="/" element={<LandingPage />} />
-                    <Route path="/home" element={<HomePage />} />
-                    <Route path="/info" element={<InfoPage />} />
-                    <Route path="/workshops" element={<WorkshopBoard />} />
-                    <Route path="/stores" element={<StoresPage />} />
-                    <Route path="/login" element={<LoginPage />} />
+                <EventSelectionRouteGuard>
+                  <WorkshopContextProvider>
+                    <Routes>
+                      <Route path="/" element={<LandingPage />} />
+                      <Route path="/home" element={<HomePage />} />
+                      <Route path="/info" element={<InfoPage />} />
+                      <Route path="/workshops" element={<WorkshopBoard />} />
+                      <Route path="/stores" element={<StoresPage />} />
+                      <Route path="/login" element={<LoginPage />} />
 
-                    <Route path="/admin" element={<AdminPage />} />
-                    <Route path="/admin/events" element={<EventPage />} />
-                    <Route path="/admin/workshops" element={<AdminWorkshopsPage />} />
-                    <Route path="/admin/users" element={<AdminUsersPage />} />
-                    <Route path="/admin/messages" element={<AdminMessagesPage />} />
-                    <Route path="*" element={<NotFoundPage />} />
-                  </Routes>
-                </WorkshopContextProvider>
+                      <Route path="/admin" element={<AdminPage />} />
+                      <Route path="/admin/events" element={<EventPage />} />
+                      <Route path="/admin/workshops" element={<AdminWorkshopsPage />} />
+                      <Route path="/admin/users" element={<AdminUsersPage />} />
+                      <Route path="/admin/messages" element={<AdminMessagesPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </WorkshopContextProvider>
+                </EventSelectionRouteGuard>
               </div>
             </div>
           </main>

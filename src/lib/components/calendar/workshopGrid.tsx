@@ -50,7 +50,7 @@ const WorkshopGrid: FC = () => {
   }
 
   return (
-    <div ref={scrollContainerRef} className="max-h-[75vh] overflow-auto overscroll-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[100vh]">
+    <div ref={scrollContainerRef} className="-mx-4 max-h-[75vh] overflow-auto overscroll-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:max-h-[90vh] lg:-mx-10">
       <table aria-label="Workshop timetable" className="table-fixed w-max min-w-140 border-separate border-spacing-0 sm:min-w-208 sm:w-full">
         <colgroup>
           <col className="w-10 min-w-10 max-w-10 sm:w-12 sm:min-w-12 sm:max-w-12" />

@@ -80,7 +80,7 @@ const EventCard = ({ workshop, compact = false }: { workshop: ApiWorkshop; compa
           {icon}
         </span>
         <div className="min-w-0 w-full flex-1">
-          <h3 className="wrap-break-word text-xs font-extrabold leading-tight text-[#14213d] dark:text-[#f5f5f5] sm:text-sm">{workshop.name}</h3>
+          <h3 className="wrap-break-word text-[0.65rem] font-semibold leading-tight text-[#14213d] dark:text-[#f5f5f5] sm:text-xs">{workshop.name}</h3>
           <p className="mt-1 wrap-break-word text-[0.65rem] text-[#4f5d75] dark:text-[#bdbdbd] sm:text-xs">{workshop.instructor}</p>
         </div>
         <span style={categoryStyle} className="max-w-full shrink rounded-full border px-1.5 py-0.5 text-[0.6rem] font-bold sm:px-2 sm:py-1 sm:text-[0.65rem]">
@@ -107,20 +107,10 @@ const EventCard = ({ workshop, compact = false }: { workshop: ApiWorkshop; compa
         </span>
       </div>
 
-      <h3 className="text-lg font-extrabold leading-tight tracking-[-0.03em] sm:text-xl">{workshop.name}</h3>
+      <h3 className="text-base font-semibold leading-tight tracking-[-0.03em] sm:text-lg">{workshop.name}</h3>
       {description && <p className="mt-2 text-sm leading-5 text-[#4f5d75] dark:text-[#bdbdbd]">{description}</p>}
 
-      <div className="mt-auto pt-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#d8deeb] pt-4 text-sm font-semibold dark:border-[#353535]">
-          {workshop.location && (
-            <span className="inline-flex items-center gap-2 text-[#4f5d75] dark:text-[#bdbdbd]">
-              <span aria-hidden="true" className="text-[#d96800] dark:text-[#ff9d2f]">
-                ⌖
-              </span>
-              {workshop.location}
-            </span>
-          )}
-        </div>
+      <div className="mt-auto border-t border-[#d8deeb] pt-3 dark:border-[#353535]">
         <p className="mt-2 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">
           Led by <span className="font-bold text-[#14213d] dark:text-[#f5f5f5]">{workshop.instructor}</span>
         </p>
