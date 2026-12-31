@@ -22,7 +22,7 @@ interface WorkshopContextValue {
   setWorkshops: Dispatch<SetStateAction<ApiWorkshop[]>>;
   isLoadingWorkshops: boolean;
   rooms: string[];
-  eventDays: Date[] | undefined;
+
   todaysWorkshops: ApiWorkshop[];
   timeSlots: Timeslot[];
   selectedWorkshop: ApiWorkshop | null;

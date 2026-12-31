@@ -14,7 +14,7 @@ const toMinutes = (time: string) => {
 
 const WorkshopGrid: FC = () => {
   const { todaysWorkshops, rooms, timeSlots } = useWorkshopContext();
-  const { event } = useAppContext();
+
   const isMobile = useIsMobile();
 
   if (todaysWorkshops.length === 0) {
@@ -62,6 +62,7 @@ const WorkshopGrid: FC = () => {
               </span>
               <time dateTime={end}>{end}</time>
             </div>
+
             {rooms.map((room, roomIndex) => {
               const slotStart = toMinutes(start);
               const slotEnd = toMinutes(end);

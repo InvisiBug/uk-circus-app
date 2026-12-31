@@ -15,12 +15,9 @@ const SELECTED_EVENT_DAY_COOKIE = "uk-circus-selected-event-day";
 
 */
 export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => {
-  const { event } = useAppContext();
+  const { event, eventDays } = useAppContext();
   const eventId = event._id;
-  const eventStart = event.dates.start;
-  const eventFinish = event.dates.finish;
 
-  const [eventDays, setEventDays] = useState<Date[]>();
   const [selectedEventDay, setSelectedEventDay] = useState<Date | null>(null);
 
   const [workshops, setWorkshops] = useState<ApiWorkshop[]>([]);
@@ -47,8 +44,9 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
     setWorkshops([]);
     setSelectedEventDay(null);
     setSelectedWorkshop(null);
-  }, [eventId, eventStart, eventFinish]);
+  }, [eventId]);
 
+  // Workshops and selected day
   useEffect(() => {
     let isCurrent = true;
 
@@ -73,33 +71,33 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
         if (isCurrent) setIsLoadingWorkshops(false);
       });
 
-    return () => {
-      isCurrent = false;
-    };
-  }, [eventId, eventStart, eventFinish, workshopsRefreshKey]);
-
-  useEffect(() => {
-    // Save event days
-    setEventDays(generateEventDays(eventStart, eventFinish)); // They are actually dates at this point ( i think that comes form the mongo doc having actual dates in place)
-
-    if (!eventDays) return;
+    if (!eventDays || !eventId) return;
 
     const cookieName = `${SELECTED_EVENT_DAY_COOKIE}-${eventId}`;
     const savedDay = getCookie(cookieName);
 
-    if (savedDay) {
-      setSelectedEventDay(new Date(JSON.parse(savedDay)));
-    } else {
-      setSelectedEventDay(eventDays[0]);
-    }
+    if (savedDay) setSelectedEventDay(new Date(JSON.parse(savedDay)));
+    else setSelectedEventDay(eventDays[0] ?? null);
 
-    // Now process the workshop data
-    // Extract only todays workshops
-    setTodaysWorkshops(workshops.filter((workshop) => selectedEventDay && parseDate(workshop.date) && dateKey(parseDate(workshop.date)!) === dateKey(selectedEventDay)).sort((a, b) => a.startTime.localeCompare(b.startTime)));
+    return () => {
+      isCurrent = false;
+    };
+  }, [eventId, workshopsRefreshKey, eventDays]);
+
+  // process workshop data for the grid
+  useEffect(() => {
+    setTodaysWorkshops(
+      workshops
+        .filter((workshop) => {
+          const workshopDate = parseDate(workshop.date);
+          return selectedEventDay && workshopDate && dateKey(workshopDate) === dateKey(selectedEventDay);
+        })
+        .sort((a, b) => a.startTime.localeCompare(b.startTime)),
+    );
 
     // Extract rooms
     setRooms(
-      [...new Set(todaysWorkshops.map((workshop) => workshop.location ?? "Room TBA"))].sort((a, b) => {
+      [...new Set(workshops.map((workshop) => workshop.location ?? "Room TBA"))].sort((a, b) => {
         const aIsNumberedRoom = /^room\s+\d+/i.test(a);
         const bIsNumberedRoom = /^room\s+\d+/i.test(b);
 
@@ -108,9 +106,8 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
       }),
     );
 
-    const firstMinute = todaysWorkshops.length ? Math.floor(Math.min(...todaysWorkshops.map((workshop) => toMinutes(workshop.startTime))) / 60) * 60 : 0;
-    const lastMinute = todaysWorkshops.length ? Math.ceil(Math.max(...todaysWorkshops.map((workshop) => toMinutes(workshop.endTime))) / 60) * 60 : 0;
-    console.log("🚀 ~ WorkshopContextProvider ~ lastMinute:", lastMinute);
+    const firstMinute = workshops.length ? Math.floor(Math.min(...workshops.map((workshop) => toMinutes(workshop.startTime))) / 60) * 60 : 0;
+    const lastMinute = workshops.length ? Math.ceil(Math.max(...workshops.map((workshop) => toMinutes(workshop.endTime))) / 60) * 60 : 0;
 
     setTimeSlots(
       Array.from({ length: Math.max(0, (lastMinute - firstMinute) / 60) }, (_, index) => ({
@@ -118,17 +115,10 @@ export const WorkshopContextProvider: FC<PropsWithChildren> = ({ children }) => 
         end: fromMinutes(firstMinute + (index + 1) * 60),
       })),
     );
-
-    // setSelectedEventDay(defaultDate);
-
-    // if (defaultDate) setCookie(cookieName, dateKey(defaultDate), { maxAge: 31536000, sameSite: "Lax" });
-    // else if (savedDay) deleteCookie(cookieName);
-  }, [workshops]);
-
-  console.log("🚀 ~ WorkshopContextProvider ~ timeSlots:", timeSlots);
+  }, [selectedEventDay, workshops]);
 
   return (
-    <WorkshopContext.Provider value={{ selectedEventDay, setSelectedEventDay: saveSelectedEventDay, workshops, setWorkshops, isLoadingWorkshops, rooms, eventDays, timeSlots, todaysWorkshops, selectedWorkshop, setSelectedWorkshop, refreshWorkshops }}>
+    <WorkshopContext.Provider value={{ selectedEventDay, setSelectedEventDay: saveSelectedEventDay, workshops, setWorkshops, isLoadingWorkshops, rooms, timeSlots, todaysWorkshops, selectedWorkshop, setSelectedWorkshop, refreshWorkshops }}>
       {children}
       <WorkshopDetailsModal />
     </WorkshopContext.Provider>

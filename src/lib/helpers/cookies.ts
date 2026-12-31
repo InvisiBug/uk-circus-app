@@ -23,7 +23,6 @@ export function getCookie(name: string): string | undefined {
         return cookieName === encodedName;
       }
     });
-  console.log("🚀 ~ getCookie ~ cookie:", cookie);
   if (!cookie) return undefined;
 
   const valueStart = cookie.indexOf("=") + 1;

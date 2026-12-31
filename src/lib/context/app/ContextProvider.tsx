@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC, type PropsWithChildren } from "react";
-import { deleteCookie, getCookie, getInitialTheme, setCookie } from "@/lib/helpers";
+import { deleteCookie, getCookie, getInitialTheme, setCookie, generateEventDays } from "@/lib/helpers";
 import type { Event, Theme } from "@/lib/types";
 import { eventsApi } from "@/lib/api";
 import { AppContext } from "./useContext";
@@ -11,6 +11,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [event, setSelectedEvent] = useState<Event>(() => ({ name: "", description: "", dates: { start: null, finish: null }, vendors: [] }));
   const [events, setEvents] = useState<Event[]>([]);
   const [isLoadingEvents, setIsLoadingEvents] = useState(true);
+  const [eventDays, setEventDays] = useState<Date[]>();
 
   useEffect(() => {
     let isMounted = true;
@@ -41,6 +42,10 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    setEventDays(generateEventDays(event.dates.start, event.dates.finish));
+  }, [event.dates.finish, event.dates.start]);
+
+  useEffect(() => {
     if (!event._id) return;
     const latestEvent = events.find((option) => option._id === event._id);
     if (latestEvent) {
@@ -63,7 +68,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
     }
   };
 
-  return <AppContext.Provider value={{ theme, setTheme, event, setEvent, events, setEvents, isLoadingEvents }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ theme, setTheme, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
 };
 
 function parseEvent(event: Event): Event {

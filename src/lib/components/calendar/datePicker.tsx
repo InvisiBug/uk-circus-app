@@ -1,9 +1,10 @@
 import { type FC } from "react";
 import { dateKey, formatDayNumber, formatWeekday, formatDate } from "@/lib/helpers";
-import { useWorkshopContext } from "@/lib/context";
+import { useWorkshopContext, useAppContext } from "@/lib/context";
 
 const DatePicker: FC = () => {
-  const { setSelectedEventDay, workshops, eventDays, selectedEventDay } = useWorkshopContext();
+  const { eventDays } = useAppContext();
+  const { setSelectedEventDay, workshops, selectedEventDay } = useWorkshopContext();
 
   return (
     <>

@@ -4,9 +4,11 @@ import EventPicker from "@/lib/components/eventPicker";
 import { formatDate } from "@/lib/helpers";
 
 const HomePage = () => {
-  const { event } = useAppContext();
-  const { workshops, dates } = useWorkshopContext();
+  const { event, eventDays } = useAppContext();
+  const { workshops } = useWorkshopContext();
   const locations = [...new Set(workshops.map((workshop) => workshop.location).filter(Boolean))];
+
+  const dates = eventDays ?? [];
   const eventDates = dates.length === 0 ? "Dates to be announced" : dates.length === 1 ? formatDate(dates[0]) : `${formatDate(dates[0])} – ${formatDate(dates[dates.length - 1])}`;
 
   return (
