@@ -6,7 +6,7 @@ import { emptyForm, type WorkshopForm, toTimeInput, change, startNew, editWorksh
 
 const AdminWorkshopsPage = () => {
   const { event, setEvent, events, isLoadingEvents } = useAppContext();
-  const { workshops, setWorkshops, isLoadingWorkshops, refreshWorkshops } = useWorkshopContext();
+  const { workshops, setWorkshops, isLoadingWorkshops } = useWorkshopContext();
   const eventId = event._id ?? "";
   const [editingId, setEditingId] = useState("");
   const [form, setForm] = useState<WorkshopForm>(emptyForm());
@@ -14,7 +14,7 @@ const AdminWorkshopsPage = () => {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const selectedEvent = events.find((option) => option._id === eventId);
-  const workshopActionState = { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops };
+  const workshopActionState = { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops };
 
   useEffect(() => {
     if (!isLoadingEvents && events.length === 0) setError("Create an event first, then add its workshops here.");

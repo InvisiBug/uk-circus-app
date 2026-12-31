@@ -6,14 +6,32 @@ export type CookieOptions = {
 };
 
 export function getCookie(name: string): string | undefined {
-  const prefix = `${encodeURIComponent(name)}=`;
-  const cookie = document.cookie.split(";").map((value) => value.trim()).find((value) => value.startsWith(prefix));
+  if (typeof document === "undefined") return undefined;
+
+  const encodedName = encodeURIComponent(name);
+  const cookie = document.cookie
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => {
+      const separator = part.indexOf("=");
+      if (separator < 0) return false;
+
+      const cookieName = part.slice(0, separator);
+      try {
+        return decodeURIComponent(cookieName) === name || cookieName === encodedName;
+      } catch {
+        return cookieName === encodedName;
+      }
+    });
+  console.log("🚀 ~ getCookie ~ cookie:", cookie);
   if (!cookie) return undefined;
 
+  const valueStart = cookie.indexOf("=") + 1;
+
   try {
-    return decodeURIComponent(cookie.slice(prefix.length));
+    return decodeURIComponent(cookie.slice(valueStart));
   } catch {
-    return undefined;
+    return cookie.slice(valueStart);
   }
 }
 

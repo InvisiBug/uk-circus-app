@@ -13,11 +13,11 @@ const toMinutes = (time: string) => {
 };
 
 const WorkshopGrid: FC = () => {
-  const { dailyWorkshops, rooms, timeSlots } = useWorkshopContext();
+  const { todaysWorkshops, rooms, timeSlots } = useWorkshopContext();
   const { event } = useAppContext();
   const isMobile = useIsMobile();
 
-  if (dailyWorkshops.length === 0) {
+  if (todaysWorkshops.length === 0) {
     return <p className="rounded-2xl border border-dashed border-[#d8deeb] bg-white px-6 py-12 text-center text-[#4f5d75] dark:border-[#353535] dark:bg-[#1a1a1a] dark:text-[#bdbdbd]">No workshops are scheduled for this day yet.</p>;
   }
 
@@ -65,8 +65,8 @@ const WorkshopGrid: FC = () => {
             {rooms.map((room, roomIndex) => {
               const slotStart = toMinutes(start);
               const slotEnd = toMinutes(end);
-              const workshop = dailyWorkshops.find((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) >= slotStart && toMinutes(item.startTime) < slotEnd);
-              const occupiedByEarlierWorkshop = dailyWorkshops.some((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) < slotStart && toMinutes(item.endTime) > slotStart);
+              const workshop = todaysWorkshops.find((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) >= slotStart && toMinutes(item.startTime) < slotEnd);
+              const occupiedByEarlierWorkshop = todaysWorkshops.some((item) => (item.location ?? "Room TBA") === room && toMinutes(item.startTime) < slotStart && toMinutes(item.endTime) > slotStart);
 
               if (!workshop && occupiedByEarlierWorkshop) return null;
 

@@ -55,3 +55,8 @@ export type Event = {
   };
   vendors?: EventVendor[];
 };
+
+export type Timeslot = {
+  start: string;
+  end: string;
+};

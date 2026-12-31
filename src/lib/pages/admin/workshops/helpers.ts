@@ -80,11 +80,10 @@ type WorkshopActionState = {
   setForm: Setter<WorkshopForm>;
   setEditingId: Setter<string>;
   setWorkshops: Setter<ApiWorkshop[]>;
-  refreshWorkshops: () => void;
 };
 
 export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, state: WorkshopActionState) {
-  const { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops } = state;
+  const { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops } = state;
   submitEvent.preventDefault();
   if (!eventId) return;
   setIsSaving(true);
@@ -119,7 +118,6 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
     setEditingId(savedWorkshop.id);
     setForm(workshopToForm(savedWorkshop));
     setNotice(editingId ? "Workshop updated." : "Workshop created.");
-    refreshWorkshops();
   } catch (saveError: unknown) {
     setError(saveError instanceof Error ? saveError.message : "Could not save this workshop.");
   } finally {
@@ -128,7 +126,7 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
 }
 
 export async function deleteWorkshop(state: WorkshopActionState & { selectedEvent: Event | undefined }) {
-  const { eventId, editingId, form, selectedEvent, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops, refreshWorkshops } = state;
+  const { eventId, editingId, form, selectedEvent, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops } = state;
   if (!eventId || !editingId) return;
   if (!window.confirm(`Delete “${form.name || "this workshop"}”? This cannot be undone.`)) return;
 
@@ -143,7 +141,6 @@ export async function deleteWorkshop(state: WorkshopActionState & { selectedEven
     setEditingId("");
     setForm(emptyForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
     setNotice("Workshop deleted.");
-    refreshWorkshops();
   } catch (deleteError: unknown) {
     setError(deleteError instanceof Error ? deleteError.message : "Could not delete this workshop.");
   } finally {
