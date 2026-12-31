@@ -22,7 +22,7 @@ const WorkshopGrid: FC = () => {
   }
 
   return (
-    <div className="max-h-[70vh] overflow-auto overscroll-contain scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[75vh] border border-red-700">
+    <div className="max-h-[70vh] overflow-auto scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[75vh] border border-red-700">
       <div
         role="table"
         aria-label="Workshop timetable"

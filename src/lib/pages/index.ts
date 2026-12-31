@@ -4,5 +4,6 @@ export { default as HomePage } from "./homePage";
 export { default as InfoPage } from "./infoPage";
 export { default as StoresPage } from "./storesPage";
 export { default as LandingPage } from "./landingPage";
+export { default as AdminPage } from "./adminPage";
 
-export * from "./admin";
+export * from "./adminPages";

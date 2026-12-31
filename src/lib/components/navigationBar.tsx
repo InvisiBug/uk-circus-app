@@ -1,13 +1,12 @@
 import { NavLink } from "react-router-dom";
-import { EditWorkshopsIcon, EventsIcon, HomeIcon, InfoIcon, StoresIcon, WorkshopsIcon } from "./icons";
+import { AdminIcon, HomeIcon, InfoIcon, StoresIcon, WorkshopsIcon } from "./icons";
 
 const links = [
   { to: "/home", label: "Home", end: true, icon: HomeIcon },
   { to: "/info", label: "Info", end: false, icon: InfoIcon },
   { to: "/workshops", label: "Workshops", end: false, icon: WorkshopsIcon },
   { to: "/stores", label: "Stores", end: false, icon: StoresIcon },
-  { to: "/admin/events", label: "Events", end: true, icon: EventsIcon },
-  { to: "/admin/workshops", label: "Edit workshops", end: false, icon: EditWorkshopsIcon },
+  { to: "/admin", label: "Admin", end: true, icon: AdminIcon },
 ];
 
 const NavigationBar = () => (
