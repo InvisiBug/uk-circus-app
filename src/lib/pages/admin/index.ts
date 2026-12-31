@@ -1,2 +1,2 @@
-export { default as EventPage } from "./adminPage";
-export { default as AdminWorkshopsPage } from "./adminWorkshopsPage";
+export { default as EventPage } from "./events/";
+export { default as AdminWorkshopsPage } from "./workshops";

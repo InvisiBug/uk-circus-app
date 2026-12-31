@@ -19,4 +19,6 @@ interface AppContextValue {
   event: Event;
   setEvent: (eventName: string) => void;
   events: Event[];
+  setEvents: Dispatch<SetStateAction<Event[]>>;
+  isLoadingEvents: boolean;
 }

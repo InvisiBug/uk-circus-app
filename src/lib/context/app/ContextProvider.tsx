@@ -1,19 +1,85 @@
-import { useState, type FC, type PropsWithChildren } from "react";
-import { getInitialTheme } from "@/lib/helpers";
+import { useEffect, useState, type FC, type PropsWithChildren } from "react";
+import { deleteCookie, getCookie, getInitialTheme, setCookie } from "@/lib/helpers";
 import type { Event, Theme } from "@/lib/types";
+import { eventsApi } from "@/lib/api";
 import { AppContext } from "./useContext";
-import { eventOptions } from "@/data/events";
+
+const SELECTED_EVENT_COOKIE = "uk-circus-selected-event";
 
 export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
-  const [event, setSelectedEvent] = useState<Event>(() => eventOptions.find((option) => option.name === "BJC 2026") ?? eventOptions[0]);
+  const [event, setSelectedEvent] = useState<Event>(() => ({ name: "", description: "", dates: { start: null, finish: null }, vendors: [] }));
+  const [events, setEvents] = useState<Event[]>([]);
+  const [isLoadingEvents, setIsLoadingEvents] = useState(true);
 
-  const events = eventOptions;
+  useEffect(() => {
+    let isMounted = true;
+
+    eventsApi
+      .getEvents()
+      .then((results) => {
+        if (!isMounted) return;
+
+        const loadedEvents = results.map(parseEvent);
+        setEvents(loadedEvents);
+
+        const savedEventId = getCookie(SELECTED_EVENT_COOKIE);
+        const savedEvent = loadedEvents.find((option) => option._id === savedEventId);
+        if (savedEventId && !savedEvent) deleteCookie(SELECTED_EVENT_COOKIE);
+        setSelectedEvent((current) => savedEvent ?? loadedEvents.find((option) => option._id && option._id === current._id) ?? loadedEvents.find((option) => option.name === current.name) ?? current);
+      })
+      .catch(() => {
+        // Keep the empty selection when the API is unavailable.
+      })
+      .finally(() => {
+        if (isMounted) setIsLoadingEvents(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!event._id) return;
+    const latestEvent = events.find((option) => option._id === event._id);
+    if (latestEvent) {
+      if (latestEvent !== event) setSelectedEvent(latestEvent);
+      return;
+    }
+
+    setSelectedEvent({ name: "", description: "", dates: { start: null, finish: null }, vendors: [] });
+    deleteCookie(SELECTED_EVENT_COOKIE);
+  }, [event, events]);
 
   const setEvent = (eventName: string) => {
     const selectedEvent = events.find((option) => option.name === eventName);
-    if (selectedEvent) setSelectedEvent(selectedEvent);
+
+    if (selectedEvent) {
+      setSelectedEvent(selectedEvent);
+      if (selectedEvent._id) {
+        setCookie(SELECTED_EVENT_COOKIE, selectedEvent._id, { maxAge: 31536000, sameSite: "Lax" });
+      }
+    }
   };
 
-  return <AppContext.Provider value={{ theme, setTheme, event, setEvent, events }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ theme, setTheme, event, setEvent, events, setEvents, isLoadingEvents }}>{children}</AppContext.Provider>;
 };
+
+function parseEvent(event: Event): Event {
+  const parseDate = (value: Date | string | null | undefined) => {
+    if (!value) return null;
+
+    const date = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  };
+
+  return {
+    ...event,
+    _id: event._id ?? event.id,
+    dates: {
+      start: parseDate(event.dates?.start),
+      finish: parseDate(event.dates?.finish),
+    },
+  };
+}

@@ -1,11 +1,8 @@
-import { useNavigate } from "react-router-dom";
 import { useAppContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
 
 const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelect?: () => void }) => {
   const { event, setEvent, events } = useAppContext();
-  const navigate = useNavigate();
-  const test = new Date("2026-12-30T23:05:56.188Z");
 
   return (
     <div className={compact ? "grid gap-1" : "grid gap-4"}>
@@ -17,12 +14,11 @@ const EventPicker = ({ compact = false, onSelect }: { compact?: boolean; onSelec
 
         return (
           <button
-            key={option._id}
+            key={option._id ?? option.name}
             type="button"
             aria-pressed={isSelected}
             onClick={() => {
               setEvent(option.name);
-              navigate("/home");
               onSelect?.();
             }}
             className={

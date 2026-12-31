@@ -18,7 +18,7 @@ const WorkshopGrid: FC = () => {
   }
 
   return (
-    <div className="max-h-[70vh] overflow-auto overscroll-contain scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[75vh]">
+    <div className="max-h-[70vh] overflow-auto overscroll-contain scrollbar-none [&::-webkit-scrollbar]:hidden sm:max-h-[75vh] border border-red-700">
       <div
         role="table"
         aria-label="Workshop timetable"
@@ -34,7 +34,12 @@ const WorkshopGrid: FC = () => {
             Time
           </div>
           {rooms.map((room, roomIndex) => (
-            <div key={room} role="columnheader" style={{ gridRow: 1, gridColumn: roomIndex + 2 }} className="sticky top-0 z-20 flex items-center justify-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]">
+            <div
+              key={room}
+              role="columnheader"
+              style={{ gridRow: 1, gridColumn: roomIndex + 2 }}
+              className="sticky top-0 z-20 flex items-center justify-center border-b border-r border-[#14213d]/10 bg-[#eef2ff] px-2 py-2 text-center text-sm font-extrabold leading-tight tracking-wide text-[#14213d] sm:px-3 sm:py-3 dark:border-white/10 dark:bg-[#242424] dark:text-[#f5f5f5]"
+            >
               {room}
             </div>
           ))}

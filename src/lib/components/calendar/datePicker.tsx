@@ -34,12 +34,11 @@ const DatePicker: FC = () => {
         })}
       </nav>
 
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+      {/* <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-[#14213d] dark:text-[#f5f5f5]">{formatDate(selectedDate)}</h2>
-          <p className="mt-1 text-sm text-[#4f5d75] dark:text-[#bdbdbd]">{dailyWorkshops.length} all Workshops scheduled</p>
         </div>
-      </div>
+      </div> */}
     </>
   );
 };
