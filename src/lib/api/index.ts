@@ -77,12 +77,12 @@ export const usersApi = {
 
   getUserByUsername: async (username: string) => (await request(`/api/users/by-username/${encodeURIComponent(username)}`)).json() as Promise<User>,
 
-  setAdminStatus: async (username: string, isAdmin: boolean) => {
-    const response = await request(`/api/users/${encodeURIComponent(username)}`, jsonRequest("PATCH", { isAdmin }));
+  setAdminStatus: async (_id: string, isAdmin: boolean) => {
+    const response = await request(`/api/users/${encodeURIComponent(_id)}`, jsonRequest("PATCH", { isAdmin }));
     return (await response.json()) as User;
   },
-  deleteUser: async (userId: string) => {
-    await request(`/api/users/${userId}`, { method: "DELETE" });
+  deleteUser: async (_id: string) => {
+    await request(`/api/users/${_id}`, { method: "DELETE" });
   },
 };
 

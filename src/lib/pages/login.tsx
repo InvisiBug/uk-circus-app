@@ -1,11 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { usersApi } from "@/lib/api";
 import { FormButton, FormInput, FormLabel, FormMessage, FormSection } from "@/lib/components";
 import { useAppContext } from "@/lib/context";
 import type { User } from "@/lib/types";
-import { deleteCookie, setCookie } from "@/lib/helpers";
-import { USERNAME_COOKIE_NAME } from "@/lib/context/app/useContext";
+import { createDifferentUser, createUser, loginAsUser, logout } from "@/lib/helpers";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -14,42 +12,12 @@ const LoginPage = () => {
   const [existingUser, setExistingUser] = useState<User | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const loginAsUser = (user: User) => {
-    setUsername(user.username);
-    setIsAdmin(user.isAdmin);
-    setIsLoggedIn(true);
-    setCookie(USERNAME_COOKIE_NAME, user.username, { maxAge: 31536000, sameSite: "Lax" });
-    navigate(-1);
-  };
-
-  const createUser = async (submitEvent: FormEvent<HTMLFormElement>) => {
-    submitEvent.preventDefault();
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      const result = await usersApi.createUser(username ?? "");
-      if (result.created) loginAsUser(result.user);
-      else setExistingUser(result.user);
-    } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Could not create user.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const logout = () => {
-    setUsername(null);
-    setIsAdmin(false);
-    setIsLoggedIn(false);
-    deleteCookie(USERNAME_COOKIE_NAME);
-  };
-
-  const createDifferentUser = () => {
-    setExistingUser(null);
-    setUsername("");
-    setError("");
-  };
+  const loginState = { setUsername, setIsAdmin, setIsLoggedIn, navigate };
+  const handleLogin = (user: User) => loginAsUser(user, loginState);
+  const handleCreateUser = (submitEvent: SubmitEvent<HTMLFormElement>) =>
+    void createUser(submitEvent, { ...loginState, username, setError, setIsSubmitting, setExistingUser });
+  const handleLogout = () => logout({ setUsername, setIsAdmin, setIsLoggedIn });
+  const handleCreateDifferentUser = () => createDifferentUser(setExistingUser, setUsername, setError);
 
   if (isLoggedIn && username) {
     return (
@@ -64,7 +32,7 @@ const LoginPage = () => {
           <p className="font-bold text-ink dark:text-ink">
             You are logged in as <strong>{username}</strong>.
           </p>
-          <FormButton type="button" variant="primary" className="mx-auto mt-5 block" onClick={logout}>
+          <FormButton type="button" variant="primary" className="mx-auto mt-5 block" onClick={handleLogout}>
             Log out
           </FormButton>
         </FormSection>
@@ -84,7 +52,7 @@ const LoginPage = () => {
       </header>
 
       <FormSection>
-        <form onSubmit={createUser}>
+        <form onSubmit={handleCreateUser}>
           <FormLabel htmlFor="username">Username</FormLabel>
           <FormInput
             id="username"
@@ -107,11 +75,11 @@ const LoginPage = () => {
             <div className="mt-4 space-y-3">
               <FormMessage kind="notice">This user exists. Is this you?</FormMessage>
               <div className="flex flex-wrap gap-3">
-                <FormButton type="button" onClick={createDifferentUser}>
+                <FormButton type="button" onClick={handleCreateDifferentUser}>
                   Create a new user
                 </FormButton>
-                <FormButton type="button" variant="primary" onClick={() => loginAsUser(existingUser)}>
-                  Yes it's me
+                <FormButton type="button" variant="primary" onClick={() => handleLogin(existingUser)}>
+                  Yes that's me
                 </FormButton>
               </div>
             </div>

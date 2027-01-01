@@ -34,14 +34,16 @@ const AdminUsersPage = () => {
   }, []);
 
   const changeAdminStatus = async (user: User, isAdmin: boolean) => {
-    setUpdatingUserId(user.id);
+    setUpdatingUserId(user._id);
     setError("");
     setNotice("");
 
     try {
-      const updatedUser = await usersApi.setAdminStatus(user.username, isAdmin);
-      setUsers((current) => current.map((item) => (item.id === updatedUser.id ? updatedUser : item)));
+      const updatedUser = await usersApi.setAdminStatus(user._id, isAdmin);
+      setUsers((current) => current.map((item) => (item._id === updatedUser._id ? updatedUser : item)));
+
       if (updatedUser.username === username) setIsAdmin(updatedUser.isAdmin);
+
       setNotice(`${updatedUser.username} is ${updatedUser.isAdmin ? "now an admin" : "no longer an admin"}.`);
     } catch (updateError: unknown) {
       setError(updateError instanceof Error ? updateError.message : "Could not update admin status.");
@@ -53,13 +55,13 @@ const AdminUsersPage = () => {
   const deleteUser = async (user: User) => {
     if (!window.confirm(`Delete user “${user.username}”? This cannot be undone.`)) return;
 
-    setDeletingUserId(user.id);
+    setDeletingUserId(user._id);
     setError("");
     setNotice("");
 
     try {
-      await usersApi.deleteUser(user.id);
-      setUsers((current) => current.filter((item) => item.id !== user.id));
+      await usersApi.deleteUser(user._id);
+      setUsers((current) => current.filter((item) => item._id !== user._id));
       if (user.username === username) {
         setUsername(null);
         setIsAdmin(false);
@@ -104,7 +106,7 @@ const AdminUsersPage = () => {
         <ul className="mt-4 space-y-3">
           {users.map((user) => (
             <li
-              key={user.id}
+              key={user._id}
               className={`flex flex-col gap-4 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${user.isAdmin ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line dark:border-line"}`}
             >
               <div className="min-w-0">
@@ -120,15 +122,15 @@ const AdminUsersPage = () => {
                   <FormSelect
                     aria-label={`Admin status for ${user.username}`}
                     value={String(user.isAdmin)}
-                    disabled={updatingUserId === user.id || deletingUserId === user.id}
+                    disabled={updatingUserId === user._id || deletingUserId === user._id}
                     onChange={(changeEvent) => void changeAdminStatus(user, changeEvent.target.value === "true")}
                   >
                     <option value="false">Not admin</option>
                     <option value="true">Admin</option>
                   </FormSelect>
                 </FormLabel>
-                <FormButton type="button" disabled={deletingUserId === user.id || updatingUserId === user.id} onClick={() => void deleteUser(user)} className="text-danger hover:bg-danger-surface dark:text-danger dark:hover:bg-danger-surface/40">
-                  {deletingUserId === user.id ? "Deleting…" : "Delete user"}
+                <FormButton type="button" disabled={deletingUserId === user._id || updatingUserId === user._id} onClick={() => void deleteUser(user)} className="text-danger hover:bg-danger-surface dark:text-danger dark:hover:bg-danger-surface/40">
+                  {deletingUserId === user._id ? "Deleting…" : "Delete user"}
                 </FormButton>
               </div>
             </li>

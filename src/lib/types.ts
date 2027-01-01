@@ -1,7 +1,7 @@
 export type Theme = "light" | "dark";
 
 export type User = {
-  id: string;
+  _id: string;
   username: string;
   isAdmin: boolean;
   favouriteWorkshopIds: string[];
