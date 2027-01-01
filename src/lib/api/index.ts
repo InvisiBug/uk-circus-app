@@ -43,7 +43,8 @@ export const eventsApi = {
   getEvents: async () => (await request("/api/events")).json() as Promise<Event[]>,
 
   saveEvent: async (event: Event) => {
-    const response = await request(event._id ? `/api/events/${event._id}` : "/api/events", jsonRequest(event._id ? "PUT" : "POST", event));
+    const response = await request(`/api/events/`, jsonRequest(event._id ? "PUT" : "POST", event));
+
     return { event: (await response.json()) as Event, status: response.status };
   },
 
@@ -76,8 +77,8 @@ export const usersApi = {
 
   getUserByUsername: async (username: string) => (await request(`/api/users/by-username/${encodeURIComponent(username)}`)).json() as Promise<User>,
 
-  setAdminStatus: async (userId: string, isAdmin: boolean) => {
-    const response = await request(`/api/users/${userId}`, jsonRequest("PATCH", { isAdmin }));
+  setAdminStatus: async (username: string, isAdmin: boolean) => {
+    const response = await request(`/api/users/${encodeURIComponent(username)}`, jsonRequest("PATCH", { isAdmin }));
     return (await response.json()) as User;
   },
   deleteUser: async (userId: string) => {
@@ -91,5 +92,9 @@ export const adminMessagesApi = {
   createMessage: async (eventId: string, message: string) => {
     const response = await request(`/api/events/${eventId}/messages`, jsonRequest("POST", { message }));
     return (await response.json()) as AdminMessage;
+  },
+
+  deleteMessage: async (eventId: string, messageId: string) => {
+    await request(`/api/events/${eventId}/messages/${messageId}`, { method: "DELETE" });
   },
 };

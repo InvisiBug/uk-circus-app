@@ -4,7 +4,7 @@ export type User = {
   id: string;
   username: string;
   isAdmin: boolean;
-  favoriteWorkshopIds: string[];
+  favouriteWorkshopIds: string[];
 };
 
 export type AdminMessage = {
@@ -61,6 +61,7 @@ export type Event = {
   _id?: string;
   name: string;
   createdAt?: Date;
+  location?: string;
   updatedAt?: Date;
   description: string;
   dates: {
@@ -68,9 +69,12 @@ export type Event = {
     finish: Date | null;
   };
   vendors?: EventVendor[];
+  locationLink?: string;
 };
 
 export type Timeslot = {
   start: string;
   end: string;
 };
+
+export type EventGroup = "Past" | "Current" | "Upcoming";

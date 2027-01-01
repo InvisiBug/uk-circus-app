@@ -39,7 +39,7 @@ const AdminUsersPage = () => {
     setNotice("");
 
     try {
-      const updatedUser = await usersApi.setAdminStatus(user.id, isAdmin);
+      const updatedUser = await usersApi.setAdminStatus(user.username, isAdmin);
       setUsers((current) => current.map((item) => (item.id === updatedUser.id ? updatedUser : item)));
       if (updatedUser.username === username) setIsAdmin(updatedUser.isAdmin);
       setNotice(`${updatedUser.username} is ${updatedUser.isAdmin ? "now an admin" : "no longer an admin"}.`);
@@ -77,15 +77,27 @@ const AdminUsersPage = () => {
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="users-admin-title">
       <header className="mb-8">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">User management</p>
-        <h1 id="users-admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">User admin</h1>
+        <h1 id="users-admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
+          User admin
+        </h1>
         <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">View registered users and change their admin access.</p>
       </header>
 
-      {error && <FormMessage kind="error" className="mb-5">{error}</FormMessage>}
-      {notice && <FormMessage kind="notice" className="mb-5">{notice}</FormMessage>}
+      {error && (
+        <FormMessage kind="error" className="mb-5">
+          {error}
+        </FormMessage>
+      )}
+      {notice && (
+        <FormMessage kind="notice" className="mb-5">
+          {notice}
+        </FormMessage>
+      )}
 
       <FormSection aria-labelledby="users-list-title">
-        <h2 id="users-list-title" className="text-xl font-extrabold text-ink dark:text-ink">Users</h2>
+        <h2 id="users-list-title" className="text-xl font-extrabold text-ink dark:text-ink">
+          Users
+        </h2>
         {isLoading && <p className="mt-4 text-sm text-subtle dark:text-subtle">Loading users…</p>}
         {!isLoading && users.length === 0 && !error && <p className="mt-4 text-sm text-subtle dark:text-subtle">No users have been created yet.</p>}
 
@@ -96,8 +108,10 @@ const AdminUsersPage = () => {
               className={`flex flex-col gap-4 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${user.isAdmin ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line dark:border-line"}`}
             >
               <div className="min-w-0">
-                <p className="wrap-break-word font-extrabold text-ink dark:text-ink">{user.username}</p>
-                <p className="mt-1 text-sm text-subtle dark:text-subtle">{user.favoriteWorkshopIds.length} favourite {user.favoriteWorkshopIds.length === 1 ? "workshop" : "workshops"}</p>
+                <p className="break-words font-extrabold text-ink dark:text-ink">{user.username}</p>
+                <p className="mt-1 text-sm text-subtle dark:text-subtle">
+                  {user.favouriteWorkshopIds.length} favourite {user.favouriteWorkshopIds.length === 1 ? "workshop" : "workshops"}
+                </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

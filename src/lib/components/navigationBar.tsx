@@ -27,6 +27,7 @@ const NavigationBar = () => {
         <NavLink to="/" end className="hidden py-3 text-sm font-black uppercase tracking-[0.18em] text-ink hover:text-brand-hover dark:text-ink dark:hover:text-brand-highlight md:block">
           UK Circus
         </NavLink>
+
         <div className="flex w-full items-stretch justify-around gap-1 md:w-auto md:gap-2">
           {visibleLinks.map(({ to, label, end, icon: Icon }) => (
             <NavLink
@@ -38,6 +39,7 @@ const NavigationBar = () => {
               }
             >
               <Icon />
+
               <span>{label}</span>
             </NavLink>
           ))}

@@ -29,8 +29,8 @@ export function FormSection({ className = "", ...props }: HTMLAttributes<HTMLEle
 
 export function FormButton({ variant = "secondary", className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" }) {
   const variantClass = variant === "primary"
-    ? "rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-inverse transition hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60 dark:bg-brand dark:text-brand-foreground dark:hover:bg-brand-hover"
-    : "rounded-xl border border-control-line px-4 py-2.5 text-sm font-extrabold text-ink transition hover:bg-surface-hover disabled:opacity-50 dark:border-control-line dark:text-ink dark:hover:bg-surface-hover";
+    ? "cursor-pointer rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-inverse transition hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60 dark:bg-brand dark:text-brand-foreground dark:hover:bg-brand-hover"
+    : "cursor-pointer rounded-xl border border-control-line px-4 py-2.5 text-sm font-extrabold text-ink transition hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50 dark:border-control-line dark:text-ink dark:hover:bg-surface-hover";
   return <button {...props} className={`${variantClass} ${className}`.trim()} />;
 }
 

@@ -1,3 +1,5 @@
+import type { Event, EventGroup } from "@/lib/types";
+
 export function dateKey(date: Date) {
   return date.toISOString().slice(0, 10);
 }
@@ -43,6 +45,20 @@ export function generateEventDays(startDate: Date | null, finishDate: Date | nul
   if (finish < start) return [];
 
   return Array.from({ length: Math.floor((finish - start) / 86_400_000) + 1 }, (_, index) => new Date(start + index * 86_400_000));
+}
+
+export function calendarDay(date: Date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+}
+
+export function getEventGroup(option: Event, today: number): EventGroup {
+  const start = option.dates.start ? calendarDay(option.dates.start) : undefined;
+  const finish = option.dates.finish ? calendarDay(option.dates.finish) : start;
+
+  if (finish !== undefined && finish < today) return "Past";
+  if (start !== undefined && start > today) return "Upcoming";
+  if (start !== undefined && start <= today) return "Current";
+  return "Upcoming";
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {

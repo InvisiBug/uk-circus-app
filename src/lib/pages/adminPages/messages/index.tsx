@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { adminMessagesApi } from "@/lib/api";
 import { FormButton, FormLabel, FormMessage, FormSection, FormTextarea } from "@/lib/components";
 import { useAppContext } from "@/lib/context";
 import type { AdminMessage } from "@/lib/types";
+import { deleteMessage, sendMessage } from "./helpers";
 
 const AdminMessagesPage = () => {
   const { event } = useAppContext();
@@ -14,6 +15,7 @@ const AdminMessagesPage = () => {
   const [messages, setMessages] = useState<AdminMessage[]>([]);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [messagesError, setMessagesError] = useState("");
+  const [deletingMessageId, setDeletingMessageId] = useState<string | null>(null);
   const [pushNoticeVersions, setPushNoticeVersions] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -45,26 +47,6 @@ const AdminMessagesPage = () => {
     return () => { isCurrent = false; };
   }, [eventId]);
 
-  const sendMessage = async (submitEvent: FormEvent<HTMLFormElement>) => {
-    submitEvent.preventDefault();
-    if (!eventId) return;
-
-    setIsSending(true);
-    setError("");
-    setNotice("");
-
-    try {
-      const savedMessage = await adminMessagesApi.createMessage(eventId, message);
-      setMessage("");
-      setMessages((currentMessages) => [savedMessage, ...currentMessages]);
-      setNotice(`Message saved for ${event.name}. Message ID: ${savedMessage.id}`);
-    } catch (sendError: unknown) {
-      setError(sendError instanceof Error ? sendError.message : "Could not save the message.");
-    } finally {
-      setIsSending(false);
-    }
-  };
-
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="admin-messages-title">
       <header className="mb-8">
@@ -78,7 +60,16 @@ const AdminMessagesPage = () => {
           Current event: <strong className="text-ink dark:text-ink">{event.name || "No event selected"}</strong>
         </p>
 
-        <form onSubmit={sendMessage} className="space-y-5">
+        <form onSubmit={(submitEvent) => void sendMessage(submitEvent, {
+          eventId,
+          eventName: event.name,
+          message,
+          setMessage,
+          setIsSending,
+          setError,
+          setNotice,
+          setMessages,
+        })} className="space-y-5">
           <FormLabel htmlFor="admin-message">Message</FormLabel>
           <FormTextarea
             id="admin-message"
@@ -120,16 +111,34 @@ const AdminMessagesPage = () => {
                     <time className="text-xs text-subtle dark:text-subtle" dateTime={sentMessage.createdAt}>
                       {new Date(sentMessage.createdAt).toLocaleString()}
                     </time>
-                    <FormButton
-                      type="button"
-                      variant="secondary"
-                      onClick={() => setPushNoticeVersions((currentVersions) => ({
-                        ...currentVersions,
-                        [sentMessage.id]: (currentVersions[sentMessage.id] ?? 0) + 1,
-                      }))}
-                    >
-                      Push
-                    </FormButton>
+                    <div className="flex flex-wrap gap-2">
+                      <FormButton
+                        type="button"
+                        variant="secondary"
+                        disabled={deletingMessageId === sentMessage.id}
+                        onClick={() => setPushNoticeVersions((currentVersions) => ({
+                          ...currentVersions,
+                          [sentMessage.id]: (currentVersions[sentMessage.id] ?? 0) + 1,
+                        }))}
+                      >
+                        Push
+                      </FormButton>
+                      <FormButton
+                        type="button"
+                        disabled={deletingMessageId === sentMessage.id}
+                        onClick={() => void deleteMessage(sentMessage, {
+                          eventId,
+                          setDeletingMessageId,
+                          setError,
+                          setNotice,
+                          setMessages,
+                          setPushNoticeVersions,
+                        })}
+                        className="text-danger hover:bg-danger-surface dark:text-danger dark:hover:bg-danger-surface/40"
+                      >
+                        {deletingMessageId === sentMessage.id ? "Deleting…" : "Delete"}
+                      </FormButton>
+                    </div>
                   </div>
                   {pushNoticeVersion !== undefined && (
                     <FormMessage key={pushNoticeVersion} kind="notice" className="mt-4">

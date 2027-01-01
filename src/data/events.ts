@@ -12,6 +12,8 @@ export const eventOptions: Event[] = [
       "The British Juggling Convention is one of the biggest, and longest running, juggling and circus conventions in the world. There is a 24-hour juggling hall, multiple high-ceiling workshop spaces, an on-site professional theatre, Kidbrooke Mansion, forest walks, a stream and lots more beautiful outdoor spaces all set on a 100-acre site.",
     updatedAt: new Date("2026-12-30T23:05:56.188Z"),
     vendors: [],
+    location: "Michael Hall School, Forest Row, East Sussex",
+    locationLink: "https://maps.app.goo.gl/7qWQWFE81o3KBmn47",
   },
   {
     name: "Meersbrook Fire Jam",

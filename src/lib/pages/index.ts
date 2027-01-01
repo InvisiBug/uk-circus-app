@@ -1,10 +1,10 @@
-export { default as NotFoundPage } from "./NotFoundPage";
-export { default as WorkshopBoard } from "./workshopBoard";
-export { default as HomePage } from "./homePage";
-export { default as InfoPage } from "./infoPage";
-export { default as StoresPage } from "./storesPage";
-export { default as LandingPage } from "./landingPage";
-export { default as LoginPage } from "./loginPage";
-export { default as AdminPage } from "./adminPage";
+export { default as NotFoundPage } from "./NotFound";
+export { default as WorkshopBoard } from "./workshop";
+export { default as HomePage } from "./home";
+export { default as InfoPage } from "./info";
+export { default as StoresPage } from "./stores";
+export { default as LandingPage } from "./landing";
+export { default as LoginPage } from "./login";
+export { default as AdminPage } from "./admin";
 
 export * from "./adminPages";

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAppContext } from "@/lib/context";
 import { getToggledTheme } from "@/lib/helpers";
 import { UserIcon } from "./icons";
@@ -8,6 +8,7 @@ import EventPicker from "./eventPicker";
 const AppMenu: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { event, theme, setTheme, username, isLoggedIn } = useAppContext();
+  const { pathname } = useLocation();
   const nextTheme = getToggledTheme(theme);
 
   useEffect(() => {
@@ -91,7 +92,7 @@ const AppMenu: FC = () => {
           <h3 id="menu-events-title" className="mb-3 text-xs font-extrabold uppercase tracking-[0.18em] text-inverse/60">
             Events
           </h3>
-          <EventPicker compact onSelect={() => setIsOpen(false)} />
+          <EventPicker compact onSelect={() => setIsOpen(false)} navigateOnSelect={pathname === "/"} />
         </section>
 
         <div className="mt-5 border-t border-inverse/15 pt-4">
