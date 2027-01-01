@@ -2,15 +2,16 @@ import { type PropsWithChildren } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppMenu, NavigationBar, ScrollToTop, ThemePersister } from "@/lib/components";
 import { AppContextProvider, WorkshopContextProvider, useAppContext } from "@/lib/context";
-import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
+import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, AddWorkshopPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
 
 const EventSelectionRouteGuard = ({ children }: PropsWithChildren) => {
   const { event, isLoadingEvents } = useAppContext();
   const location = useLocation();
   const isRootPage = location.pathname === "/";
+  const isAddWorkshopPage = location.pathname.startsWith("/add-workshop/");
 
-  if (!isRootPage && isLoadingEvents) return null;
-  if (!isRootPage && !(event._id ?? event.id)) return <Navigate to="/" replace />;
+  if (!isRootPage && !isAddWorkshopPage && isLoadingEvents) return null;
+  if (!isRootPage && !isAddWorkshopPage && !(event._id ?? event.id)) return <Navigate to="/" replace />;
 
   return children;
 };
@@ -38,6 +39,7 @@ function App() {
                       <Route path="/workshops" element={<WorkshopBoard />} />
                       <Route path="/stores" element={<StoresPage />} />
                       <Route path="/login" element={<LoginPage />} />
+                      <Route path="/add-workshop/:eventId" element={<AddWorkshopPage />} />
 
                       <Route path="/admin" element={<AdminPage />} />
                       <Route path="/admin/events" element={<EventPage />} />
