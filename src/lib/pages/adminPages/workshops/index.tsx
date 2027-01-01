@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { useAppContext, useWorkshopContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
-import { FormButton, FormCheckbox, FormInput, FormLabel, FormMessage, FormSection, FormSelect, FormTextarea } from "@/lib/components";
-import { emptyForm, type WorkshopForm, toTimeInput, change, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
+import { FormButton, FormLabel, FormMessage, FormSection, FormSelect, WorkshopForm as WorkshopFormFields } from "@/lib/components";
+import { emptyWorkshopForm, type WorkshopForm, toTimeInput, change, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
 
 const AdminWorkshopsPage = () => {
   const { event, setEvent, events, isLoadingEvents } = useAppContext();
   const { workshops, setWorkshops, isLoadingWorkshops } = useWorkshopContext();
   const eventId = event._id ?? "";
   const [editingId, setEditingId] = useState("");
-  const [form, setForm] = useState<WorkshopForm>(emptyForm());
+  const [form, setForm] = useState<WorkshopForm>(emptyWorkshopForm());
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -42,7 +42,7 @@ const AdminWorkshopsPage = () => {
               const selected = events.find((option) => option._id === event.target.value);
               if (selected?._id) setEvent(selected._id);
               setEditingId("");
-              setForm(emptyForm());
+              setForm(emptyWorkshopForm());
               setError("");
               setNotice("");
             }}
@@ -56,7 +56,7 @@ const AdminWorkshopsPage = () => {
         </FormLabel>
 
         <FormButton type="button" onClick={() => startNew(selectedEvent, setEditingId, setForm, setError, setNotice)} disabled={!eventId}>
-          ＋ New workshop
+          + New workshop
         </FormButton>
       </div>
 
@@ -107,74 +107,7 @@ const AdminWorkshopsPage = () => {
             {editingId && <p className="mt-1 break-all text-xs text-subtle dark:text-subtle">Workshop ID: {editingId}</p>}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormLabel>
-              Workshop name <span className="text-danger">*</span>
-              <FormInput required value={form.name} onChange={change("name", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Prop / category
-              <FormInput required value={form.prop} onChange={change("prop", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Instructor
-              <FormInput value={form.instructor} onChange={change("instructor", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Day label (optional)
-              <FormInput value={form.day} onChange={change("day", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Date <span className="text-danger">*</span>
-              <FormInput required type="date" value={form.date} onChange={change("date", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Level <span className="text-danger">*</span>
-              <FormSelect required value={form.level} onChange={change("level", setForm)}>
-                <option value="">Select a level</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-              </FormSelect>
-            </FormLabel>
-
-            <FormLabel>
-              Starts <span className="text-danger">*</span>
-              <FormInput required type="time" value={form.startTime} onChange={change("startTime", setForm)} />
-            </FormLabel>
-
-            <FormLabel>
-              Ends <span className="text-danger">*</span>
-              <FormInput required type="time" value={form.endTime} onChange={change("endTime", setForm)} />
-            </FormLabel>
-
-            <FormLabel className="sm:col-span-2">
-              Location
-              <FormInput required value={form.location} onChange={change("location", setForm)} />
-            </FormLabel>
-
-            <FormLabel className="sm:col-span-2">
-              Description
-              <FormTextarea rows={4} value={form.description} onChange={change("description", setForm)} />
-            </FormLabel>
-
-            <label className="flex items-center gap-3 text-sm font-bold text-ink dark:text-ink sm:col-span-2">
-              <FormCheckbox checked={form.cancelled} onChange={(event) => setForm((current) => ({ ...current, cancelled: event.target.checked }))} />
-              Cancelled
-            </label>
-
-            {form.cancelled && (
-              <FormLabel className="sm:col-span-2">
-                Cancellation notes
-                <FormTextarea rows={2} value={form.cancelledNotes} onChange={change("cancelledNotes", setForm)} />
-              </FormLabel>
-            )}
-          </div>
+          <WorkshopFormFields value={form} showAdminFields onChange={(field, value) => setForm((current) => ({ ...current, [field]: value }))} />
 
           {error && <FormMessage kind="error">{error}</FormMessage>}
           {notice && <FormMessage kind="notice">{notice}</FormMessage>}

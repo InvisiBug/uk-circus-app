@@ -2,25 +2,13 @@ import type { ChangeEvent, Dispatch, SetStateAction, SubmitEvent } from "react";
 import { workshopsApi } from "@/lib/api";
 import { dateToInputValue } from "@/lib/helpers";
 import type { ApiWorkshop, Event, EventWorkshop } from "@/lib/types";
+import type { WorkshopFormValues } from "@/lib/components";
 
-export type WorkshopForm = {
-  day: string;
-  name: string;
-  prop: string;
-  instructor: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  level: string;
-  location: string;
-  description: string;
-  cancelled: boolean;
-  cancelledNotes: string;
-};
+export type WorkshopForm = WorkshopFormValues;
 type Setter<T> = Dispatch<SetStateAction<T>>;
 type WorkshopField = Exclude<keyof WorkshopForm, "cancelled">;
 
-export const emptyForm = (date = ""): WorkshopForm => ({
+export const emptyWorkshopForm = (date = ""): WorkshopForm => ({
   day: "",
   name: "",
   prop: "",
@@ -41,7 +29,7 @@ export const change = (field: WorkshopField, setForm: Setter<WorkshopForm>) => (
 
 export const startNew = (selectedEvent: Event | undefined, setEditingId: Setter<string>, setForm: Setter<WorkshopForm>, setError: Setter<string>, setNotice: Setter<string>) => {
   setEditingId("");
-  setForm(emptyForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
+  setForm(emptyWorkshopForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
   setError("");
   setNotice("");
 };
@@ -139,7 +127,7 @@ export async function deleteWorkshop(state: WorkshopActionState & { selectedEven
 
     setWorkshops((current) => current.filter((workshop) => workshop.id !== editingId));
     setEditingId("");
-    setForm(emptyForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
+    setForm(emptyWorkshopForm(dateToInputValue(selectedEvent?.dates.start ?? null)));
     setNotice("Workshop deleted.");
   } catch (deleteError: unknown) {
     setError(deleteError instanceof Error ? deleteError.message : "Could not delete this workshop.");
