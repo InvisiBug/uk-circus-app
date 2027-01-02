@@ -12,6 +12,22 @@ const EventPage = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [copiedEventLink, setCopiedEventLink] = useState<"select" | "workshop" | null>(null);
+  const eventUrlBase = typeof window === "undefined" ? "" : window.location.origin;
+  const selectEventUrl = form._id ? `${eventUrlBase}/select-event?eventId=${encodeURIComponent(form._id)}` : "";
+  const addWorkshopUrl = form._id ? `${eventUrlBase}/add-workshop/${encodeURIComponent(form._id)}` : "";
+
+  const copyEventLink = async (link: string, kind: "select" | "workshop") => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopiedEventLink(kind);
+      setNotice("URL copied to clipboard.");
+      setError("");
+    } catch {
+      setError("Could not copy the URL. Select and copy it from the field instead.");
+      setNotice("");
+    }
+  };
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14" aria-labelledby="admin-title">
@@ -19,7 +35,7 @@ const EventPage = () => {
       <header className="mb-8">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Event management</p>
         <h1 id="admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
-          Admin
+          Add or edit an event
         </h1>
         <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">Add an event or select an existing event to update it. Changes are sent to the events API.</p>
       </header>
@@ -157,6 +173,38 @@ const EventPage = () => {
 
             {(form.vendors ?? []).length === 0 && <p className="rounded-xl bg-surface-muted p-4 text-sm text-subtle dark:bg-surface-hover dark:text-body">No vendors added.</p>}
           </div>
+        </FormSection>
+
+        <FormSection aria-labelledby="event-links-title">
+          <h2 id="event-links-title" className="text-xl font-extrabold text-ink dark:text-ink">
+            Event links
+          </h2>
+          <p className="mt-1 text-sm text-body dark:text-body">Use the event selection link for a QR code, or share the workshop submission link with people who want to add a workshop.</p>
+
+          {form._id ? (
+            <div className="mt-5 space-y-4">
+              <label className="block text-sm font-bold text-ink dark:text-ink">
+                Select this event
+                <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+                  <FormInput readOnly value={selectEventUrl} onFocus={(focusEvent) => focusEvent.currentTarget.select()} />
+                  <FormButton type="button" className="shrink-0" onClick={() => void copyEventLink(selectEventUrl, "select")}>
+                    {copiedEventLink === "select" ? "Copied!" : "Copy URL"}
+                  </FormButton>
+                </div>
+              </label>
+              <label className="block text-sm font-bold text-ink dark:text-ink">
+                Add a workshop
+                <div className="mt-1 flex flex-col gap-2 sm:flex-row">
+                  <FormInput readOnly value={addWorkshopUrl} onFocus={(focusEvent) => focusEvent.currentTarget.select()} />
+                  <FormButton type="button" className="shrink-0" onClick={() => void copyEventLink(addWorkshopUrl, "workshop")}>
+                    {copiedEventLink === "workshop" ? "Copied!" : "Copy URL"}
+                  </FormButton>
+                </div>
+              </label>
+            </div>
+          ) : (
+            <p className="mt-4 rounded-xl bg-surface-muted p-4 text-sm text-subtle dark:bg-surface-hover dark:text-body">Save the event first to generate its links.</p>
+          )}
         </FormSection>
 
         {/* //* Form messages */}

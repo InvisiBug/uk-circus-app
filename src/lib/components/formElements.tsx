@@ -34,13 +34,13 @@ export function FormButton({ variant = "secondary", className = "", ...props }: 
   return <button {...props} className={`${variantClass} ${className}`.trim()} />;
 }
 
-export function FormMessage({ kind, children, className = "" }: { kind: "error" | "notice"; children: ReactNode; className?: string }) {
+export function FormMessage({ kind, children, className = "", persistent = false }: { kind: "error" | "notice"; children: ReactNode; className?: string; persistent?: boolean }) {
   const isError = kind === "error";
   const [isVisible, setIsVisible] = useState(true);
   const [isRendered, setIsRendered] = useState(true);
 
   useEffect(() => {
-    if (isError) {
+    if (isError || persistent) {
       setIsVisible(true);
       setIsRendered(true);
       return;
@@ -54,7 +54,7 @@ export function FormMessage({ kind, children, className = "" }: { kind: "error" 
       window.clearTimeout(fadeTimeoutId);
       window.clearTimeout(removeTimeoutId);
     };
-  }, [isError, children]);
+  }, [isError, persistent, children]);
 
   if (!isError && !isRendered) return null;
 
@@ -62,7 +62,7 @@ export function FormMessage({ kind, children, className = "" }: { kind: "error" 
     <p
       role={isError ? "alert" : "status"}
       aria-hidden={!isError && !isVisible}
-      className={`${isError ? "rounded-xl border border-danger-line bg-danger-surface px-4 py-3 text-sm font-semibold text-danger dark:border-danger-line dark:bg-danger-surface/40 dark:text-danger" : `rounded-xl border border-success-line bg-success-surface px-4 py-3 text-sm font-semibold text-success transition-opacity duration-1000 ease-in-out dark:border-success-line dark:bg-success-surface/40 dark:text-success ${isVisible ? "opacity-100" : "opacity-0"}`} ${className}`.trim()}
+      className={`${isError ? "rounded-xl border border-danger-line bg-danger-surface px-4 py-3 text-sm font-semibold text-danger dark:border-danger-line dark:bg-danger-surface/40 dark:text-danger" : `rounded-xl border border-success-line bg-success-surface px-4 py-3 text-sm font-semibold text-success ${persistent ? "" : `transition-opacity duration-1000 ease-in-out ${isVisible ? "opacity-100" : "opacity-0"}`} dark:border-success-line dark:bg-success-surface/40 dark:text-success`} ${className}`.trim()}
     >
       {children}
     </p>

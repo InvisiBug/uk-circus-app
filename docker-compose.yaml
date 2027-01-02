@@ -1,14 +1,4 @@
 services:
-  # uk-circus-app:
-    # image: uk-circus-app
-    # build:
-    #   context: .
-    #   dockerfile: ./Dockerfile.argo.live
-    # # environment:
-    #   # NODE_ENV: production
-    # ports:
-    #   - 3000:80
-
   mongodb:
     image: mongo:8.0-noble
     restart: unless-stopped

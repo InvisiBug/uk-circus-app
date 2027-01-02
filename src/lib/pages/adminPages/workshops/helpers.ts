@@ -9,7 +9,6 @@ type Setter<T> = Dispatch<SetStateAction<T>>;
 type WorkshopField = Exclude<keyof WorkshopForm, "cancelled">;
 
 export const emptyWorkshopForm = (date = ""): WorkshopForm => ({
-  day: "",
   name: "",
   prop: "",
   instructor: "",
@@ -43,7 +42,6 @@ export const editWorkshop = (workshop: ApiWorkshop, setEditingId: Setter<string>
 
 function workshopToForm(workshop: ApiWorkshop): WorkshopForm {
   return {
-    day: workshop.day ?? "",
     name: workshop.name,
     prop: workshop.prop,
     instructor: workshop.instructor,
@@ -82,7 +80,6 @@ export async function submitWorkshop(submitEvent: SubmitEvent<HTMLFormElement>, 
   const endTime = atTime(form.date, form.endTime);
   if (endTime <= startTime) endTime.setUTCDate(endTime.getUTCDate() + 1);
   const payload: EventWorkshop = {
-    day: form.day.trim() || undefined,
     name: form.name.trim(),
     prop: form.prop.trim(),
     instructor: form.instructor.trim(),

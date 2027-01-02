@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAppContext, useWorkshopContext } from "@/lib/context";
 import { formatDate } from "@/lib/helpers";
 import { FormButton, FormLabel, FormMessage, FormSection, FormSelect, WorkshopForm as WorkshopFormFields } from "@/lib/components";
-import { emptyWorkshopForm, type WorkshopForm, toTimeInput, change, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
+import { emptyWorkshopForm, type WorkshopForm, toTimeInput, startNew, editWorkshop, submitWorkshop, deleteWorkshop } from "./helpers";
 
 const AdminWorkshopsPage = () => {
   const { event, setEvent, events, isLoadingEvents } = useAppContext();
@@ -13,6 +13,7 @@ const AdminWorkshopsPage = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const workshopFormRef = useRef<HTMLFormElement>(null);
   const selectedEvent = events.find((option) => option._id === eventId);
   const workshopActionState = { eventId, editingId, form, setIsSaving, setError, setNotice, setForm, setEditingId, setWorkshops };
 
@@ -26,7 +27,7 @@ const AdminWorkshopsPage = () => {
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand dark:text-brand">Workshop management</p>
 
         <h1 id="workshop-admin-title" className="mt-2 text-4xl font-black tracking-tight text-ink dark:text-ink">
-          Workshop admin
+          Add or edit a workshop
         </h1>
 
         <p className="mt-3 max-w-2xl leading-7 text-body dark:text-body">Select an event to add a workshop or update one of its existing entries.</p>
@@ -54,22 +55,12 @@ const AdminWorkshopsPage = () => {
             ))}
           </FormSelect>
         </FormLabel>
-
-        <FormButton type="button" onClick={() => startNew(selectedEvent, setEditingId, setForm, setError, setNotice)} disabled={!eventId}>
-          + New workshop
-        </FormButton>
       </div>
-
-      {selectedEvent && (
-        <p className="mb-5 text-sm text-subtle dark:text-subtle">
-          Editing entries for <strong>{selectedEvent.name}</strong>.
-        </p>
-      )}
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)]">
         <FormSection className="order-2 p-5 lg:order-1" aria-labelledby="workshop-list-title">
           <h2 id="workshop-list-title" className="text-xl font-extrabold text-ink dark:text-ink">
-            Workshop entries
+            Scheduled Workshops
           </h2>
 
           {isLoadingWorkshops && <p className="mt-4 text-sm text-subtle dark:text-subtle">Loading workshops…</p>}
@@ -83,7 +74,7 @@ const AdminWorkshopsPage = () => {
                   type="button"
                   onClick={() => {
                     editWorkshop(workshop, setEditingId, setForm, setError, setNotice);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    workshopFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
                   aria-pressed={editingId === workshop.id}
                   className={`w-full rounded-xl border px-3 py-3 text-left transition ${editingId === workshop.id ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line hover:bg-surface-muted dark:border-line dark:hover:bg-surface-hover"}`}
@@ -101,7 +92,7 @@ const AdminWorkshopsPage = () => {
           </ul>
         </FormSection>
 
-        <form onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="order-1 space-y-5 rounded-2xl border border-line bg-surface/85 p-5 sm:p-7 lg:order-2 dark:border-line dark:bg-surface/85">
+        <form ref={workshopFormRef} onSubmit={(submitEvent) => submitWorkshop(submitEvent, workshopActionState)} className="order-1 scroll-mt-24 space-y-5 rounded-2xl border border-line bg-surface/85 p-5 sm:p-7 lg:order-2 dark:border-line dark:bg-surface/85">
           <div>
             <h2 className="text-xl font-extrabold text-ink dark:text-ink">{editingId ? "Update workshop" : "Add workshop"}</h2>
             {editingId && <p className="mt-1 break-all text-xs text-subtle dark:text-subtle">Workshop ID: {editingId}</p>}

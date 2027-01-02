@@ -7,7 +7,6 @@ import { dateToInputValue } from "@/lib/helpers";
 import type { Event, EventWorkshop } from "@/lib/types";
 
 const emptyWorkshopForm: WorkshopFormValues = {
-  day: "",
   name: "",
   prop: "",
   instructor: "",
@@ -33,6 +32,7 @@ const AddWorkshopPage = () => {
 
   useEffect(() => {
     if (!eventId || isLoadingEvents) return;
+
     if (events.some((option) => option._id === eventId)) setSelectedEvent(eventId);
   }, [eventId, events, isLoadingEvents, setSelectedEvent]);
 

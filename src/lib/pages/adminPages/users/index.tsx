@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { usersApi } from "@/lib/api";
 import type { User } from "@/lib/types";
-import { FormButton, FormLabel, FormMessage, FormSection, FormSelect } from "@/lib/components";
+import { FormButton, FormCheckbox, FormInput, FormLabel, FormMessage, FormSection, FormSelect } from "@/lib/components";
 import { useAppContext } from "@/lib/context";
 
 const AdminUsersPage = () => {
@@ -10,6 +10,9 @@ const AdminUsersPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
+  const [newUsername, setNewUsername] = useState("");
+  const [newUserIsAdmin, setNewUserIsAdmin] = useState(false);
+  const [isCreatingUser, setIsCreatingUser] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -32,6 +35,40 @@ const AdminUsersPage = () => {
       isCurrent = false;
     };
   }, []);
+
+  const createUser = async (submitEvent: SubmitEvent<HTMLFormElement>) => {
+    submitEvent.preventDefault();
+    const requestedUsername = newUsername.trim();
+    if (!requestedUsername) return;
+
+    setIsCreatingUser(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const result = await usersApi.createUser(requestedUsername);
+      if (!result.created) {
+        setNotice(`A user named ${result.user.username} already exists; no changes were made.`);
+        return;
+      }
+
+      setUsers((current) => [...current, result.user].sort((a, b) => a.username.localeCompare(b.username)));
+      let createdUser = result.user;
+
+      if (newUserIsAdmin) {
+        createdUser = await usersApi.setAdminStatus(createdUser._id, true);
+        setUsers((current) => current.map((user) => (user._id === createdUser._id ? createdUser : user)));
+      }
+
+      setNewUsername("");
+      setNewUserIsAdmin(false);
+      setNotice(`${createdUser.username} was created${createdUser.isAdmin ? " as an admin" : ""}.`);
+    } catch (createError: unknown) {
+      setError(createError instanceof Error ? createError.message : "Could not create user.");
+    } finally {
+      setIsCreatingUser(false);
+    }
+  };
 
   const changeAdminStatus = async (user: User, isAdmin: boolean) => {
     setUpdatingUserId(user._id);
@@ -96,6 +133,25 @@ const AdminUsersPage = () => {
         </FormMessage>
       )}
 
+      <FormSection aria-labelledby="create-user-title" className="mb-6">
+        <h2 id="create-user-title" className="text-xl font-extrabold text-ink dark:text-ink">
+          Create user
+        </h2>
+        <form className="mt-4 space-y-4" onSubmit={createUser}>
+          <FormLabel htmlFor="new-username">
+            Username
+            <FormInput id="new-username" name="username" autoComplete="off" maxLength={64} required value={newUsername} onChange={(changeEvent) => setNewUsername(changeEvent.target.value)} />
+          </FormLabel>
+          <label className="flex items-center gap-3 text-sm font-bold text-ink dark:text-ink">
+            <FormCheckbox checked={newUserIsAdmin} onChange={(changeEvent) => setNewUserIsAdmin(changeEvent.target.checked)} />
+            Make this user an admin
+          </label>
+          <FormButton type="submit" variant="primary" disabled={isCreatingUser}>
+            {isCreatingUser ? "Creating…" : "Create user"}
+          </FormButton>
+        </form>
+      </FormSection>
+
       <FormSection aria-labelledby="users-list-title">
         <h2 id="users-list-title" className="text-xl font-extrabold text-ink dark:text-ink">
           Users
@@ -110,7 +166,7 @@ const AdminUsersPage = () => {
               className={`flex flex-col gap-4 rounded-xl border p-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${user.isAdmin ? "border-brand bg-brand-soft/70 dark:border-brand dark:bg-brand-soft/70" : "border-line dark:border-line"}`}
             >
               <div className="min-w-0">
-                <p className="break-words font-extrabold text-ink dark:text-ink">{user.username}</p>
+                <p className="wrap-break-word font-extrabold text-ink dark:text-ink">{user.username}</p>
                 <p className="mt-1 text-sm text-subtle dark:text-subtle">
                   {user.favouriteWorkshopIds.length} favourite {user.favouriteWorkshopIds.length === 1 ? "workshop" : "workshops"}
                 </p>

@@ -4,7 +4,7 @@ import { SummaryCard } from "@/lib/components";
 import { formatDate } from "@/lib/helpers";
 
 const HomePage = () => {
-  const { event, eventDays } = useAppContext();
+  const { event, eventDays, isLoggedIn } = useAppContext();
   const { workshops } = useWorkshopContext();
 
   const locations = [...new Set(workshops.map((workshop) => workshop.location).filter(Boolean))];
@@ -36,8 +36,18 @@ const HomePage = () => {
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <SummaryCard title="When" value={eventDates} description={`${dates.length} event days`} />
-        <SummaryCard title="Where" value={event.location} description="South London" href={event.locationLink} />
+        <SummaryCard title="Where" value={event.location} href={event.locationLink} />
         <SummaryCard title="Explore" value={`${workshops.length} scheduled sessions`} description={`Across ${locations.length} listed spaces`} href="/workshops" />
+        {!isLoggedIn && (
+          <article className="rounded-2xl border border-line bg-surface/70 p-5 dark:border-line dark:bg-surface/70">
+            <h2 className="text-sm font-extrabold uppercase tracking-wide text-body dark:text-body">Save your schedule</h2>
+            <p className="mt-2 text-xl font-extrabold text-ink dark:text-ink">Don’t forget to log in</p>
+            <p className="mt-1 text-sm text-body dark:text-body">Log in to save your favourite workshops to your schedule.</p>
+            <Link to="/login" className="mt-4 inline-flex rounded-xl bg-brand px-4 py-2 text-sm font-extrabold text-inverse transition hover:bg-brand-hover dark:bg-brand dark:text-brand-foreground dark:hover:bg-brand-hover">
+              Login
+            </Link>
+          </article>
+        )}
       </div>
     </section>
   );
