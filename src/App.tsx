@@ -5,13 +5,19 @@ import { AppContextProvider, WorkshopContextProvider, useAppContext } from "@/li
 import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, AddWorkshopPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage } from "@/lib/pages";
 
 const EventSelectionRouteGuard = ({ children }: PropsWithChildren) => {
-  const { event, isLoadingEvents } = useAppContext();
-  const location = useLocation();
-  const isRootPage = location.pathname === "/";
-  const isAddWorkshopPage = location.pathname.startsWith("/add-workshop/");
+  // const { event, events, isLoadingEvents } = useAppContext();
+  // console.log("🚀 ~ EventSelectionRouteGuard ~ event:", event);
+  // const location = useLocation();
 
-  if (!isRootPage && !isAddWorkshopPage && isLoadingEvents) return null;
-  if (!isRootPage && !isAddWorkshopPage && !(event._id ?? event.id)) return <Navigate to="/" replace />;
+  // const isRootPage = location.pathname === "/";
+  // const isLoginPage = location.pathname === "/login";
+  // const isAddEventPage = location.pathname === "/admin/events";
+  // const isAddWorkshopPage = location.pathname.startsWith("/add-workshop/");
+  // const isEventIndependentPage = isRootPage || isLoginPage || isAddEventPage || isAddWorkshopPage;
+
+  // if (!isLoginPage && !isAddWorkshopPage && isLoadingEvents) return null;
+  // if (!isLoginPage && !isAddWorkshopPage && !isAddEventPage && events.length === 0) return <Navigate to="/admin/events" replace />;
+  // if (!isEventIndependentPage && !(event._id ?? event.id)) return <Navigate to="/" replace />;
 
   return children;
 };

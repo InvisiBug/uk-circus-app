@@ -5,9 +5,8 @@ import { MongoClient, type Db, type MongoClientOptions } from "mongodb";
 const environment = dotenv.config();
 dotenvExpand.expand(environment);
 
-const mongoUrl =
-  process.env.MONGO ?? process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/";
-const databaseName = process.env.MONGO_DB ?? process.env.MONGODB_DB ?? "uk_circus";
+const mongoUrl = process.env.MONGO ?? process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/";
+const configDatabaseName = process.env.MONGO_DB ?? process.env.MONGODB_DB ?? "app_config";
 const workshopsDatabaseName = process.env.MONGO_WORKSHOPS_DB ?? "workshops";
 
 const options: MongoClientOptions = {
@@ -36,8 +35,12 @@ export default class Mongo {
     return this.client.db(database).collection(collection);
   }
 
-  getDatabase(name = databaseName): Db {
+  getDatabase(name: string): Db {
     return this.client.db(name);
+  }
+
+  getConfigDatabase(): Db {
+    return this.getDatabase(configDatabaseName);
   }
 
   getWorkshopsDatabase(): Db {
@@ -57,7 +60,7 @@ export async function withDatabases<T>(operation: (database: Db, workshopsDataba
   const mongo = new Mongo();
   try {
     await mongo.connect();
-    return await operation(mongo.getDatabase(), mongo.getWorkshopsDatabase());
+    return await operation(mongo.getConfigDatabase(), mongo.getWorkshopsDatabase());
   } finally {
     await mongo.close();
   }
