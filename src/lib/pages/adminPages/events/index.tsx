@@ -184,7 +184,7 @@ const EventPage = () => {
           {form._id ? (
             <div className="mt-5 space-y-4">
               <label className="block text-sm font-bold text-ink dark:text-ink">
-                Select this event
+                Open Event
                 <div className="mt-1 flex flex-col gap-2 sm:flex-row">
                   <FormInput readOnly value={selectEventUrl} onFocus={(focusEvent) => focusEvent.currentTarget.select()} />
                   <FormButton type="button" className="shrink-0" onClick={() => void copyEventLink(selectEventUrl, "select")}>

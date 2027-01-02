@@ -1,14 +1,23 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FormMessage } from "@/lib/components";
+import { FavouriteWorkshopCard, FormMessage } from "@/lib/components";
 import { useAppContext, useWorkshopContext } from "@/lib/context";
-import { formatDate } from "@/lib/helpers";
+import { dateKey, formatDate } from "@/lib/helpers";
 
-const formatTime = (value: string) => {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return `${String(date.getUTCHours()).padStart(2, "0")}:${String(date.getUTCMinutes()).padStart(2, "0")}`;
-};
+const roomColourClasses = [
+  "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  "border-lime-500/40 bg-lime-500/10 text-lime-700 dark:text-lime-300",
+  "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+  "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+  "border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+  "border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300",
+  "border-pink-500/40 bg-pink-500/10 text-pink-700 dark:text-pink-300",
+  "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300",
+  "border-teal-500/40 bg-teal-500/10 text-teal-700 dark:text-teal-300",
+];
 
 const FavouritesPage = () => {
   const { event, user, setWorkshopFavourite } = useAppContext();
@@ -17,9 +26,25 @@ const FavouritesPage = () => {
   const [removingId, setRemovingId] = useState<string | null>(null);
 
   const selectedEventId = event._id ?? event.id ?? "";
+
   const favouriteIds = new Set(user?.favouriteWorkshopIds[selectedEventId] ?? []);
   const favouriteWorkshops = workshops.filter((workshop) => favouriteIds.has(workshop.id));
+
   const hasSelectedEvent = Boolean(selectedEventId);
+
+  const roomNames = [...new Set(workshops.map((workshop) => workshop.location?.trim() || "Room TBA"))].sort((left, right) => left.localeCompare(right));
+  const roomColours = new Map(roomNames.map((room, index) => [room, roomColourClasses[index % roomColourClasses.length]]));
+  const workshopsByDay = new Map<string, { date: Date; workshops: typeof favouriteWorkshops }>();
+
+  for (const workshop of favouriteWorkshops) {
+    const date = new Date(workshop.date);
+    const key = dateKey(date);
+    const group = workshopsByDay.get(key) ?? { date, workshops: [] };
+    group.workshops.push(workshop);
+    workshopsByDay.set(key, group);
+  }
+
+  const dayGroups = [...workshopsByDay.values()].sort((left, right) => left.date.getTime() - right.date.getTime());
 
   const removeFavourite = async (workshopId: string) => {
     setRemovingId(workshopId);
@@ -45,37 +70,44 @@ const FavouritesPage = () => {
 
       {!user && (
         <FormMessage kind="notice">
-          <Link to="/login" className="underline underline-offset-4">Log in</Link> to save and view your favourite workshops.
+          <Link to="/login" className="underline underline-offset-4">
+            Log in
+          </Link>{" "}
+          to save and view your favourite workshops.
         </FormMessage>
       )}
       {error && <FormMessage kind="error">{error}</FormMessage>}
       {user && isLoadingWorkshops && <p className="text-sm text-subtle dark:text-subtle">Loading workshops…</p>}
-      {user && !isLoadingWorkshops && !hasSelectedEvent && <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-10 text-center text-body dark:border-line dark:bg-surface dark:text-body">Select an event to view its favourite workshops.</p>}
-      {user && !isLoadingWorkshops && hasSelectedEvent && favouriteWorkshops.length === 0 && <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-10 text-center text-body dark:border-line dark:bg-surface dark:text-body">You haven’t saved any workshops for this event yet.</p>}
+      {user && !isLoadingWorkshops && !hasSelectedEvent && (
+        <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-10 text-center text-body dark:border-line dark:bg-surface dark:text-body">Select an event to view its favourite workshops.</p>
+      )}
+      {user && !isLoadingWorkshops && hasSelectedEvent && favouriteWorkshops.length === 0 && (
+        <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-10 text-center text-body dark:border-line dark:bg-surface dark:text-body">You haven’t saved any workshops for this event yet.</p>
+      )}
 
-      {user && favouriteWorkshops.length > 0 && (
-        <ul className="space-y-3">
-          {favouriteWorkshops.map((workshop) => (
-            <li key={workshop.id} className="flex flex-col gap-4 rounded-2xl border border-brand bg-surface/85 p-4 ring-1 ring-brand/40 sm:flex-row sm:items-center sm:justify-between sm:p-5 dark:bg-surface/85">
-              <div className="min-w-0">
-                <h2 className="wrap-break-word text-lg font-extrabold text-ink dark:text-ink">{workshop.name}</h2>
-                <p className="mt-1 text-sm text-body dark:text-body">
-                  {formatDate(new Date(workshop.date))} · {formatTime(workshop.startTime)}–{formatTime(workshop.endTime)} · {workshop.location}
-                </p>
-                {workshop.instructor && <p className="mt-1 text-sm text-subtle dark:text-subtle">Led by {workshop.instructor}</p>}
-              </div>
-              <button
-                type="button"
-                aria-label={`Remove ${workshop.name} from favourites`}
-                disabled={removingId === workshop.id}
-                onClick={() => void removeFavourite(workshop.id)}
-                className="shrink-0 self-start rounded-xl border border-control-line px-4 py-2 text-sm font-extrabold text-rose-500 transition hover:bg-surface-hover disabled:cursor-wait disabled:opacity-60 sm:self-auto dark:border-control-line dark:hover:bg-surface-hover"
-              >
-                {removingId === workshop.id ? "Removing…" : "♥ Saved"}
-              </button>
-            </li>
+      {user && dayGroups.length > 0 && (
+        <div className="space-y-8">
+          {dayGroups.map(({ date, workshops: dayWorkshops }) => (
+            <section key={dateKey(date)} aria-labelledby={`favourites-day-${dateKey(date)}`}>
+              <h2 id={`favourites-day-${dateKey(date)}`} className="mb-3 text-xl font-extrabold text-ink dark:text-ink">
+                {formatDate(date)}
+              </h2>
+              <ul className="space-y-3">
+                {dayWorkshops
+                  .sort((left, right) => left.startTime.localeCompare(right.startTime) || left.name.localeCompare(right.name))
+                  .map((workshop) => (
+                    <FavouriteWorkshopCard
+                      key={workshop.id}
+                      workshop={workshop}
+                      roomColourClass={roomColours.get(workshop.location?.trim() || "Room TBA") ?? roomColourClasses[0]}
+                      isRemoving={removingId === workshop.id}
+                      onRemove={() => void removeFavourite(workshop.id)}
+                    />
+                  ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );
