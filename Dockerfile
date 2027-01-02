@@ -8,9 +8,8 @@ COPY . .
 RUN npm install
 RUN npm run build
 
-FROM node
-WORKDIR /app
-COPY --from=builder /app/dist ./dist
-COPY server.mjs ./server.mjs
-EXPOSE 80
-CMD ["node", "server.mjs"]
+FROM nginx
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY nginx.conf  /etc/nginx/conf.d
+EXPOSE 3000
+CMD ["nginx", "-g", "daemon off;"]

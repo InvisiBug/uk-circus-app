@@ -1,5 +1,10 @@
-function resolveApiBaseUrl() {
-  const configuredUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
+const resolveApiBaseUrl = () => {
+  const configuredUrl = import.meta.env.VITE_API_BASE_URL;
+  if (!configuredUrl) {
+    console.error("VITE_API_BASE_URL is not configured.");
+    return;
+  }
+
   const url = new URL(configuredUrl);
   const isLocalhostApi = url.hostname === "localhost" || url.hostname === "127.0.0.1";
 
@@ -10,7 +15,7 @@ function resolveApiBaseUrl() {
   }
 
   return url.href.replace(/\/+$/, "");
-}
+};
 
 export const apiBaseUrl = resolveApiBaseUrl();
 

@@ -11,7 +11,7 @@ export const parseEvent = (event: Event): Event => {
 
   return {
     ...event,
-    _id: event._id ?? event.id,
+    _id: event._id,
     dates: {
       start: dateValue(event.dates?.start),
       finish: dateValue(event.dates?.finish),

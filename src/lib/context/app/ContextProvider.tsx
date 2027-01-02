@@ -81,7 +81,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   }, [event, events]);
 
   const setEvent = (eventId: string) => {
-    const selectedEvent = events.find((option) => (option._id ?? option.id) === eventId);
+    const selectedEvent = events.find((option) => option._id === eventId);
 
     if (selectedEvent) {
       setSelectedEvent(selectedEvent);
@@ -111,7 +111,7 @@ function parseEvent(event: Event): Event {
 
   return {
     ...event,
-    _id: event._id ?? event.id,
+    _id: event._id,
     dates: {
       start: parseDate(event.dates?.start),
       finish: parseDate(event.dates?.finish),

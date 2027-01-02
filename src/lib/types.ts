@@ -55,9 +55,6 @@ export type EventVendor = {
 };
 
 export type Event = {
-  /** Public API identity. */
-  id?: string;
-  /** Legacy/local identity used by static event data and admin forms. */
   _id?: string;
   name: string;
   createdAt?: Date;

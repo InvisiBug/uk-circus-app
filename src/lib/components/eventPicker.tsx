@@ -24,7 +24,7 @@ const EventPicker = ({ compact = false, onSelect, navigateOnSelect = false, show
           <h2 className={compact ? "px-3 pt-3 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-inverse/50" : "text-sm font-extrabold uppercase tracking-[0.16em] text-accent-muted dark:text-accent-muted"}>{group}</h2>
 
           {groupEvents.map((option) => {
-            const optionId = option._id ?? option.id;
+            const optionId = option._id;
             const isSelected = Boolean(optionId && optionId === event._id);
 
             return (

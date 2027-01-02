@@ -11,7 +11,7 @@ const SelectEventPage = () => {
   useEffect(() => {
     if (isLoadingEvents) return;
 
-    if (eventId && events.some((event) => (event._id ?? event.id) === eventId)) {
+    if (eventId && events.some((event) => event._id === eventId)) {
       setEvent(eventId);
     }
 

@@ -25,7 +25,7 @@ const FavouritesPage = () => {
   const [error, setError] = useState("");
   const [removingId, setRemovingId] = useState<string | null>(null);
 
-  const selectedEventId = event._id ?? event.id ?? "";
+  const selectedEventId = event._id ?? "";
 
   const favouriteIds = new Set(user?.favouriteWorkshopIds[selectedEventId] ?? []);
   const favouriteWorkshops = workshops.filter((workshop) => favouriteIds.has(workshop.id));
