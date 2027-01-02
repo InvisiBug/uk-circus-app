@@ -7,7 +7,7 @@ export const eventsApi = {
   getEvent: async (eventId: string) => (await request(`/api/events/${eventId}`)).json() as Promise<Event>,
 
   saveEvent: async (event: Event) => {
-    const response = await request(`/api/events/`, jsonRequest(event._id ? "PUT" : "POST", event));
+    const response = await request("/api/events", jsonRequest("POST", event));
     return { event: (await response.json()) as Event, status: response.status };
   },
 

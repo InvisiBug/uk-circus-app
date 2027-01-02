@@ -40,7 +40,7 @@ export const editWorkshop = (workshop: ApiWorkshop, setEditingId: Setter<string>
   setNotice("");
 };
 
-function workshopToForm(workshop: ApiWorkshop): WorkshopForm {
+export function workshopToForm(workshop: ApiWorkshop): WorkshopForm {
   return {
     name: workshop.name,
     prop: workshop.prop,
