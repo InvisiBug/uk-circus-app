@@ -9,17 +9,11 @@ type Setter<T> = Dispatch<SetStateAction<T>>;
 
 type LoginState = {
   setUser: Setter<User | null>;
-  setUsername: Setter<string | null>;
-  setIsAdmin: Setter<boolean>;
-  setIsLoggedIn: Setter<boolean>;
   navigate: NavigateFunction;
 };
 
-export const loginAsUser = (user: User, { setUser, setUsername, setIsAdmin, setIsLoggedIn, navigate }: LoginState) => {
+export const loginAsUser = (user: User, { setUser, navigate }: LoginState) => {
   setUser(user);
-  setUsername(user.username);
-  setIsAdmin(user.isAdmin);
-  setIsLoggedIn(true);
   setCookie(USERNAME_COOKIE_NAME, user.username, { maxAge: 31536000, sameSite: "Lax" });
   navigate(-1);
 };
@@ -51,20 +45,14 @@ export const createUser = async (submitEvent: SubmitEvent<HTMLFormElement>, stat
 
 type LogoutState = {
   setUser: Setter<User | null>;
-  setUsername: Setter<string | null>;
-  setIsAdmin: Setter<boolean>;
-  setIsLoggedIn: Setter<boolean>;
 };
 
-export const logout = ({ setUser, setUsername, setIsAdmin, setIsLoggedIn }: LogoutState) => {
+export const logout = ({ setUser }: LogoutState) => {
   setUser(null);
-  setUsername(null);
-  setIsAdmin(false);
-  setIsLoggedIn(false);
   deleteCookie(USERNAME_COOKIE_NAME);
 };
 
-export const createDifferentUser = (setExistingUser: Setter<User | null>, setUsername: Setter<string | null>, setError: Setter<string>) => {
+export const createDifferentUser = (setExistingUser: Setter<User | null>, setUsername: Setter<string>, setError: Setter<string>) => {
   setExistingUser(null);
   setUsername("");
   setError("");

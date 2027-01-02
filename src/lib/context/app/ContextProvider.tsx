@@ -10,9 +10,6 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   const [user, setUser] = useState<User | null>(null);
-  const [username, setUsername] = useState<string | null>(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
 
   const [event, setSelectedEvent] = useState<Event>(() => ({ name: "", description: "", dates: { start: null, finish: null }, vendors: [] }));
   const [events, setEvents] = useState<Event[]>([]);
@@ -57,9 +54,6 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
       .then((user) => {
         if (!isMounted) return;
         setUser(user);
-        setUsername(user.username);
-        setIsAdmin(user.isAdmin);
-        setIsLoggedIn(true);
       })
       .catch(() => {
         if (isMounted) deleteCookie(USERNAME_COOKIE_NAME);
@@ -104,7 +98,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
     setUser((current) => (current?._id === updatedUser._id ? updatedUser : current));
   };
 
-  return <AppContext.Provider value={{ theme, setTheme, user, setUser, setWorkshopFavourite, username, setUsername, isLoggedIn, setIsLoggedIn, isAdmin, setIsAdmin, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
+  return <AppContext.Provider value={{ theme, setTheme, user, setUser, setWorkshopFavourite, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
 };
 
 function parseEvent(event: Event): Event {

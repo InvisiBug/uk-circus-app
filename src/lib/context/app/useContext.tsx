@@ -21,12 +21,6 @@ interface AppContextValue {
   user: User | null;
   setUser: Dispatch<SetStateAction<User | null>>;
   setWorkshopFavourite: (eventId: string, workshopId: string, isFavourite: boolean) => Promise<void>;
-  username: string | null;
-  setUsername: Dispatch<SetStateAction<string | null>>;
-  isLoggedIn: boolean;
-  setIsLoggedIn: Dispatch<SetStateAction<boolean>>;
-  isAdmin: boolean;
-  setIsAdmin: Dispatch<SetStateAction<boolean>>;
   event: Event;
   setEvent: (eventId: string) => void;
   events: Event[];

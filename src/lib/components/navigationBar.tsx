@@ -12,12 +12,12 @@ const links = [
 ];
 
 const NavigationBar = () => {
-  const { isAdmin } = useAppContext();
+  const { user } = useAppContext();
   const { pathname } = useLocation();
 
-  const visibleLinks = links.filter((link) => (link.to !== "/admin" || isAdmin) && (pathname !== "/" || link.to === "/admin"));
+  const visibleLinks = links.filter((link) => (link.to !== "/admin" || user?.isAdmin) && (pathname !== "/" || link.to === "/admin"));
 
-  if (pathname === "/" && !isAdmin) return null;
+  if (pathname === "/" && !user?.isAdmin) return null;
 
   return (
     <nav

@@ -7,7 +7,7 @@ import EventPicker from "./eventPicker";
 
 const AppMenu: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { event, theme, setTheme, username, isLoggedIn } = useAppContext();
+  const { event, theme, setTheme, user } = useAppContext();
   const { pathname } = useLocation();
   const nextTheme = getToggledTheme(theme);
 
@@ -84,7 +84,7 @@ const AppMenu: FC = () => {
             className="mt-3 flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-bold text-inverse/85 transition-colors hover:bg-inverse/10 hover:text-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-highlight"
           >
             <UserIcon />
-            {isLoggedIn && username ? username : "Log in"}
+            {user?.username ?? "Log in"}
           </Link>
         </header>
 

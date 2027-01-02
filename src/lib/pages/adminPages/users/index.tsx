@@ -3,9 +3,10 @@ import { usersApi } from "@/lib/api";
 import type { User } from "@/lib/types";
 import { FormButton, FormCheckbox, FormInput, FormLabel, FormMessage, FormSection, FormSelect } from "@/lib/components";
 import { useAppContext } from "@/lib/context";
+import { logout } from "@/lib/helpers";
 
 const AdminUsersPage = () => {
-  const { user: currentUser, setUser, username, setUsername, setIsAdmin, setIsLoggedIn } = useAppContext();
+  const { user: currentUser, setUser } = useAppContext();
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
@@ -81,7 +82,6 @@ const AdminUsersPage = () => {
 
       if (updatedUser._id === currentUser?._id) {
         setUser(updatedUser);
-        setIsAdmin(updatedUser.isAdmin);
       }
 
       setNotice(`${updatedUser.username} is ${updatedUser.isAdmin ? "now an admin" : "no longer an admin"}.`);
@@ -102,12 +102,7 @@ const AdminUsersPage = () => {
     try {
       await usersApi.deleteUser(user._id);
       setUsers((current) => current.filter((item) => item._id !== user._id));
-      if (user.username === username) {
-        setUser(null);
-        setUsername(null);
-        setIsAdmin(false);
-        setIsLoggedIn(false);
-      }
+      if (user._id === currentUser?._id) logout({ setUser });
       setNotice(`${user.username} was deleted.`);
     } catch (deleteError: unknown) {
       setError(deleteError instanceof Error ? deleteError.message : "Could not delete user.");
