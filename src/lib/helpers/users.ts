@@ -8,13 +8,15 @@ import { USERNAME_COOKIE_NAME } from "@/lib/context/app/useContext";
 type Setter<T> = Dispatch<SetStateAction<T>>;
 
 type LoginState = {
+  setUser: Setter<User | null>;
   setUsername: Setter<string | null>;
   setIsAdmin: Setter<boolean>;
   setIsLoggedIn: Setter<boolean>;
   navigate: NavigateFunction;
 };
 
-export const loginAsUser = (user: User, { setUsername, setIsAdmin, setIsLoggedIn, navigate }: LoginState) => {
+export const loginAsUser = (user: User, { setUser, setUsername, setIsAdmin, setIsLoggedIn, navigate }: LoginState) => {
+  setUser(user);
   setUsername(user.username);
   setIsAdmin(user.isAdmin);
   setIsLoggedIn(true);
@@ -48,12 +50,14 @@ export const createUser = async (submitEvent: SubmitEvent<HTMLFormElement>, stat
 };
 
 type LogoutState = {
+  setUser: Setter<User | null>;
   setUsername: Setter<string | null>;
   setIsAdmin: Setter<boolean>;
   setIsLoggedIn: Setter<boolean>;
 };
 
-export const logout = ({ setUsername, setIsAdmin, setIsLoggedIn }: LogoutState) => {
+export const logout = ({ setUser, setUsername, setIsAdmin, setIsLoggedIn }: LogoutState) => {
+  setUser(null);
   setUsername(null);
   setIsAdmin(false);
   setIsLoggedIn(false);

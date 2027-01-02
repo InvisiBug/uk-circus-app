@@ -1,6 +1,6 @@
 import { useEffect, useState, type FC, type PropsWithChildren } from "react";
 import { deleteCookie, getCookie, getInitialTheme, setCookie, generateEventDays } from "@/lib/helpers";
-import type { Event, Theme } from "@/lib/types";
+import type { Event, Theme, User } from "@/lib/types";
 import { eventsApi, usersApi } from "@/lib/api";
 import { AppContext, USERNAME_COOKIE_NAME } from "./useContext";
 
@@ -9,6 +9,7 @@ const SELECTED_EVENT_COOKIE = "uk-circus-selected-event";
 export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
+  const [user, setUser] = useState<User | null>(null);
   const [username, setUsername] = useState<string | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -55,6 +56,7 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
       .getUserByUsername(savedUsername)
       .then((user) => {
         if (!isMounted) return;
+        setUser(user);
         setUsername(user.username);
         setIsAdmin(user.isAdmin);
         setIsLoggedIn(true);
@@ -95,7 +97,14 @@ export const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
     }
   };
 
-  return <AppContext.Provider value={{ theme, setTheme, username, setUsername, isLoggedIn, setIsLoggedIn, isAdmin, setIsAdmin, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
+  const setWorkshopFavourite = async (eventId: string, workshopId: string, isFavourite: boolean) => {
+    if (!user) throw new Error("Log in to save favourite workshops.");
+
+    const updatedUser = await usersApi.setWorkshopFavourite(user.username, eventId, workshopId, isFavourite);
+    setUser((current) => (current?._id === updatedUser._id ? updatedUser : current));
+  };
+
+  return <AppContext.Provider value={{ theme, setTheme, user, setUser, setWorkshopFavourite, username, setUsername, isLoggedIn, setIsLoggedIn, isAdmin, setIsAdmin, event, setEvent, events, setEvents, isLoadingEvents, eventDays }}>{children}</AppContext.Provider>;
 };
 
 function parseEvent(event: Event): Event {

@@ -4,7 +4,7 @@ export type User = {
   _id: string;
   username: string;
   isAdmin: boolean;
-  favouriteWorkshopIds: string[];
+  favouriteWorkshopIds: Record<string, string[]>;
 };
 
 export type AdminMessage = {

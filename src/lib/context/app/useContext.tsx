@@ -1,5 +1,5 @@
 import { createContext, useContext as useReactContext, type Dispatch, type SetStateAction } from "react";
-import type { Event, Theme } from "@/lib/types";
+import type { Event, Theme, User } from "@/lib/types";
 
 export const USERNAME_COOKIE_NAME = "uk-circus-username";
 
@@ -18,6 +18,9 @@ export const useAppContext = () => {
 interface AppContextValue {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
+  user: User | null;
+  setUser: Dispatch<SetStateAction<User | null>>;
+  setWorkshopFavourite: (eventId: string, workshopId: string, isFavourite: boolean) => Promise<void>;
   username: string | null;
   setUsername: Dispatch<SetStateAction<string | null>>;
   isLoggedIn: boolean;

@@ -22,6 +22,10 @@ export function WorkshopsIcon(props: IconProps) {
   return <Icon {...props}><path d="M4 19 20 5M6 5l12 14" /><circle cx="4.5" cy="19.5" r="2" /><circle cx="19.5" cy="4.5" r="2" /></Icon>;
 }
 
+export function FavouritesIcon(props: IconProps) {
+  return <Icon {...props}><path d="M20.8 8.7c0 5.3-8.8 11.3-8.8 11.3S3.2 14 3.2 8.7a4.5 4.5 0 0 1 8.8-1.4 4.5 4.5 0 0 1 8.8 1.4Z" /></Icon>;
+}
+
 export function StoresIcon(props: IconProps) {
   return <Icon {...props}><path d="M4 10h16l-1-6H5zM5 10v10h14V10" /><path d="M9 20v-6h6v6M4 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0" /></Icon>;
 }

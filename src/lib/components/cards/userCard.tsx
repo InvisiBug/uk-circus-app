@@ -14,7 +14,7 @@ const UserCard = ({ user, isUpdating, isDeleting, onAdminStatusChange, onDelete 
     <div className="min-w-0">
       <p className="wrap-break-word font-extrabold text-ink dark:text-ink">{user.username}</p>
       <p className="mt-1 text-sm text-subtle dark:text-subtle">
-        {user.favouriteWorkshopIds.length} favourite {user.favouriteWorkshopIds.length === 1 ? "workshop" : "workshops"}
+        {Object.values(user.favouriteWorkshopIds).reduce((total, workshopIds) => total + workshopIds.length, 0)} favourite workshops
       </p>
     </div>
 

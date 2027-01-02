@@ -7,16 +7,16 @@ import { createDifferentUser, createUser, loginAsUser, logout } from "@/lib/help
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const { username, setUsername, isLoggedIn, setIsLoggedIn, setIsAdmin } = useAppContext();
+  const { user, setUser, username, setUsername, isLoggedIn, setIsLoggedIn, setIsAdmin } = useAppContext();
   const [error, setError] = useState("");
   const [existingUser, setExistingUser] = useState<User | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const loginState = { setUsername, setIsAdmin, setIsLoggedIn, navigate };
+  const loginState = { setUser, setUsername, setIsAdmin, setIsLoggedIn, navigate };
   const handleLogin = (user: User) => loginAsUser(user, loginState);
   const handleCreateUser = (submitEvent: SubmitEvent<HTMLFormElement>) =>
     void createUser(submitEvent, { ...loginState, username, setError, setIsSubmitting, setExistingUser });
-  const handleLogout = () => logout({ setUsername, setIsAdmin, setIsLoggedIn });
+  const handleLogout = () => logout({ setUser, setUsername, setIsAdmin, setIsLoggedIn });
   const handleCreateDifferentUser = () => createDifferentUser(setExistingUser, setUsername, setError);
 
   if (isLoggedIn && username) {
@@ -30,7 +30,7 @@ const LoginPage = () => {
         </header>
         <FormSection>
           <p className="font-bold text-ink dark:text-ink">
-            You are logged in as <strong>{username}</strong>.
+            You are logged in as <strong>{user?.username ?? username}</strong>.
           </p>
           <FormButton type="button" variant="primary" className="mx-auto mt-5 block" onClick={handleLogout}>
             Log out

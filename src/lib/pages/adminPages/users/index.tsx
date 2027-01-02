@@ -5,7 +5,7 @@ import { FormButton, FormCheckbox, FormInput, FormLabel, FormMessage, FormSectio
 import { useAppContext } from "@/lib/context";
 
 const AdminUsersPage = () => {
-  const { username, setUsername, setIsAdmin, setIsLoggedIn } = useAppContext();
+  const { user: currentUser, setUser, username, setUsername, setIsAdmin, setIsLoggedIn } = useAppContext();
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
@@ -79,7 +79,10 @@ const AdminUsersPage = () => {
       const updatedUser = await usersApi.setAdminStatus(user._id, isAdmin);
       setUsers((current) => current.map((item) => (item._id === updatedUser._id ? updatedUser : item)));
 
-      if (updatedUser.username === username) setIsAdmin(updatedUser.isAdmin);
+      if (updatedUser._id === currentUser?._id) {
+        setUser(updatedUser);
+        setIsAdmin(updatedUser.isAdmin);
+      }
 
       setNotice(`${updatedUser.username} is ${updatedUser.isAdmin ? "now an admin" : "no longer an admin"}.`);
     } catch (updateError: unknown) {
@@ -100,6 +103,7 @@ const AdminUsersPage = () => {
       await usersApi.deleteUser(user._id);
       setUsers((current) => current.filter((item) => item._id !== user._id));
       if (user.username === username) {
+        setUser(null);
         setUsername(null);
         setIsAdmin(false);
         setIsLoggedIn(false);
@@ -168,7 +172,7 @@ const AdminUsersPage = () => {
               <div className="min-w-0">
                 <p className="wrap-break-word font-extrabold text-ink dark:text-ink">{user.username}</p>
                 <p className="mt-1 text-sm text-subtle dark:text-subtle">
-                  {user.favouriteWorkshopIds.length} favourite {user.favouriteWorkshopIds.length === 1 ? "workshop" : "workshops"}
+                  {Object.values(user.favouriteWorkshopIds).reduce((total, workshopIds) => total + workshopIds.length, 0)} favourite workshops
                 </p>
               </div>
 

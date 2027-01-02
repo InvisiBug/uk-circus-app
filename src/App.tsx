@@ -2,7 +2,7 @@ import { type PropsWithChildren } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppMenu, NavigationBar, ScrollToTop, ThemePersister } from "@/lib/components";
 import { AppContextProvider, WorkshopContextProvider, useAppContext } from "@/lib/context";
-import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, AddWorkshopPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage, SelectEventPage } from "@/lib/pages";
+import { EventPage, AdminPage, AdminMessagesPage, AdminUsersPage, AdminWorkshopsPage, AddWorkshopPage, HomePage, InfoPage, LoginPage, NotFoundPage, StoresPage, WorkshopBoard, LandingPage, SelectEventPage, FavouritesPage } from "@/lib/pages";
 
 const EventSelectionRouteGuard = ({ children }: PropsWithChildren) => {
   // const { event, events, isLoadingEvents } = useAppContext();
@@ -43,6 +43,7 @@ function App() {
                       <Route path="/home" element={<HomePage />} />
                       <Route path="/info" element={<InfoPage />} />
                       <Route path="/workshops" element={<WorkshopBoard />} />
+                      <Route path="/favourites" element={<FavouritesPage />} />
                       <Route path="/stores" element={<StoresPage />} />
                       <Route path="/login" element={<LoginPage />} />
                       <Route path="/select-event" element={<SelectEventPage />} />

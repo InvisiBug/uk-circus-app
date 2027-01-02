@@ -1,11 +1,12 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useAppContext } from "@/lib/context";
-import { AdminIcon, HomeIcon, InfoIcon, StoresIcon, WorkshopsIcon } from "./icons";
+import { AdminIcon, FavouritesIcon, HomeIcon, InfoIcon, StoresIcon, WorkshopsIcon } from "./icons";
 
 const links = [
   { to: "/home", label: "Home", end: true, icon: HomeIcon },
   { to: "/info", label: "Info", end: false, icon: InfoIcon },
   { to: "/workshops", label: "Workshops", end: false, icon: WorkshopsIcon },
+  { to: "/favourites", label: "Favourites", end: false, icon: FavouritesIcon },
   { to: "/stores", label: "Stores", end: false, icon: StoresIcon },
   { to: "/admin", label: "Admin", end: true, icon: AdminIcon },
 ];
